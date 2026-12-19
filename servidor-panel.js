@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 
 const root = __dirname;
+const port = Number(process.env.PORT || 8080);
 const mime = {
   '.html':'text/html',
   '.js':'application/javascript',
@@ -10,7 +11,8 @@ const mime = {
   '.png':'image/png',
   '.jpg':'image/jpeg',
   '.svg':'image/svg+xml',
-  '.ico':'image/x-icon'
+  '.ico':'image/x-icon',
+  '.webp':'image/webp'
 };
 
 http.createServer((req,res)=>{
@@ -33,6 +35,6 @@ http.createServer((req,res)=>{
     });
     res.end(d);
   });
-}).listen(8080,'0.0.0.0',()=>{
-  console.log('Panel disponible en http://localhost:8080');
+}).listen(port,'0.0.0.0',()=>{
+  console.log('Panel escuchando en el puerto ' + port);
 });
