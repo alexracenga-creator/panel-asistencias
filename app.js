@@ -1,5 +1,6 @@
 const $=id=>document.getElementById(id);
-const S={base:'https://asistencia-acceso.asisteciastecnicas.workers.dev',token:'',user:null,assist:[],drivers:[],users:[],sites:[],assistanceLocations:[],vehicles:[],resources:[],history:[],maps:{},markers:{dash:[],live:[]},routes:{
+const PANEL_API_BASE = String(window.PANEL_CONFIG?.API_BASE || '').trim().replace(/\/+$/, '');
+const S={base:'PANEL_API_BASE',token:'',user:null,assist:[],drivers:[],users:[],sites:[],assistanceLocations:[],vehicles:[],resources:[],history:[],maps:{},markers:{dash:[],live:[]},routes:{
 login:{method:'POST',path:'/api/panel/auth/login',body:'{"username":{{cedula}},"password":{{password}}}'},
 resources:{method:'GET',path:'/api/resources'},locations:{method:'GET',path:'/api/locations/drivers/manager'},
 assist:{method:'GET',path:'/api/assistances/mine'},createAssist:{method:'POST',path:'',body:'{}'},assign:{method:'POST',path:'/api/assistances/{{id}}/assign',body:'{"conductorId":{{conductorId}}}'},state:{method:'POST',path:'/api/assistances/{{id}}/status',body:'{"status":"{{status}}"}'},cancel:{method:'POST',path:'/api/assistances/{{id}}/cancel',body:'{"reason":"{{reason}}"}'},
@@ -11,7 +12,7 @@ function restoreSavedConfig() {
     try {
         const saved = JSON.parse(localStorage.getItem(CONFIG_STORAGE_KEY) || 'null');
         if (!saved || typeof saved !== 'object') return;
-        S.base = 'https://asistencia-acceso.asisteciastecnicas.workers.dev';
+        S.base = 'PANEL_API_BASE';
         if (saved.routes && typeof saved.routes === 'object') {
             for (const [key, value] of Object.entries(saved.routes)) {
                 if (S.routes[key] && value && typeof value === 'object') {
@@ -83,7 +84,7 @@ async function api(k,vars={},extra={}){const r=S.routes[k];if(!r?.path?.trim())t
 const v=vars[k];
 if(v===undefined)throw Error('Falta el dato requerido: '+k);
 return encodeURIComponent(String(v));
-});const method=extra.method||r.method||'GET';let body=extra.body;if(body===undefined&&r.body&&method!=='GET')body=subst(r.body,vars);const headers={Accept:'application/json',...(S.token?{Authorization:'Bearer '+S.token}:{}),...(body!==undefined?{'Content-Type':'application/json'}:{})};const resp=await fetch(S.base.replace(/\/$/,'')+path,{method,headers,...(body!==undefined?{body:typeof body==='string'?body:JSON.stringify(body)}:{})});const raw=await resp.text();let d;try{d=raw?JSON.parse(raw):{}}catch{d={message:raw}}if(!resp.ok){const error=new Error(`HTTP ${resp.status}: ${d.message||d.error||raw||resp.statusText}`);error.status=resp.status;error.data=d;throw error}return d}
+});const method=extra.method||r.method||'GET';let body=extra.body;if(body===undefined&&r.body&&method!=='GET')body=subst(r.body,vars);if(!S.base)throw Error('Backend no configurado. Define API_BASE en config.js con la URL pública de Railway.');const headers={Accept:'application/json',...(S.token?{Authorization:'Bearer '+S.token}:{}),...(body!==undefined?{'Content-Type':'application/json'}:{})};const resp=await fetch(S.base.replace(/\/$/,'')+path,{method,headers,...(body!==undefined?{body:typeof body==='string'?body:JSON.stringify(body)}:{})});const raw=await resp.text();let d;try{d=raw?JSON.parse(raw):{}}catch{d={message:raw}}if(!resp.ok){const error=new Error(`HTTP ${resp.status}: ${d.message||d.error||raw||resp.statusText}`);error.status=resp.status;error.data=d;throw error}return d}
 async function load(k){return arr(await api(k))}
 // CLIENTE SSE: recibe cambios del backend y actualiza solo los datos afectados.
 let realtimeAbort = null;
@@ -2214,7 +2215,7 @@ async function verifyApiPermissions(){
 }
 // API_PERMISSIONS_GATE_V2
 $('nav').onclick=async e=>{let b=e.target.closest('[data-page]');if(!b)return;let k=b.dataset.page;if(k==='settings' && !(await verifyApiPermissions()))return;showPage(k)};
-$('loginForm').onsubmit=async e=>{e.preventDefault();S.apiPermissionsToken=null;S.base = 'https://asistencia-acceso.asisteciastecnicas.workers.dev'; apiBase.value = 'https://asistencia-acceso.asisteciastecnicas.workers.dev';$('loginError').textContent='Autenticando…';try{let d=await api('login',{cedula:$('cedula').value.trim(),password:$('password').value});S.token=d.token||d.accessToken||d.access_token||d.jwt||d.data?.token||'';S.user=d.user||d.usuario||d.data?.user||d.data?.usuario||{};if(!S.token)throw Error('El endpoint respondió sin token reconocido. Ajusta el parser al formato real del backend.');sessionStorage.setItem("panel_auth_session_v1",JSON.stringify({token:S.token,user:S.user,base:S.base}));$('login').classList.add('hidden');$('shell').classList.remove('hidden');$('userLabel').textContent=`${val(S.user,'nombre_completo','nombre','cedula')} · ${val(S.user,'rol_nombre','rol','rol_id')}`;$('sessionInfo').textContent=JSON.stringify({usuario:S.user,base:S.base,rutas:Object.fromEntries(Object.entries(S.routes).map(([k,v])=>[k,{method:v.method,path:v.path}]))},null,2);assistDate.value=colombiaToday();await refreshAll()}catch(err){$('loginError').textContent=err.message+' — revisa URL, CORS y contrato de autenticación.'}};
+$('loginForm').onsubmit=async e=>{e.preventDefault();S.apiPermissionsToken=null;S.base = 'PANEL_API_BASE'; apiBase.value = 'PANEL_API_BASE';$('loginError').textContent='Autenticando…';try{let d=await api('login',{cedula:$('cedula').value.trim(),password:$('password').value});S.token=d.token||d.accessToken||d.access_token||d.jwt||d.data?.token||'';S.user=d.user||d.usuario||d.data?.user||d.data?.usuario||{};if(!S.token)throw Error('El endpoint respondió sin token reconocido. Ajusta el parser al formato real del backend.');sessionStorage.setItem("panel_auth_session_v1",JSON.stringify({token:S.token,user:S.user,base:S.base}));$('login').classList.add('hidden');$('shell').classList.remove('hidden');$('userLabel').textContent=`${val(S.user,'nombre_completo','nombre','cedula')} · ${val(S.user,'rol_nombre','rol','rol_id')}`;$('sessionInfo').textContent=JSON.stringify({usuario:S.user,base:S.base,rutas:Object.fromEntries(Object.entries(S.routes).map(([k,v])=>[k,{method:v.method,path:v.path}]))},null,2);assistDate.value=colombiaToday();await refreshAll()}catch(err){$('loginError').textContent=err.message+' — revisa URL, CORS y contrato de autenticación.'}};
 $("logout").onclick=()=>{stopRealtime();sessionStorage.removeItem("panel_auth_session_v1");S.token="";S.user=null;S.apiPermissionsToken=null;$('shell').classList.add('hidden');$('login').classList.remove('hidden');$('password').value=''};
 $('refresh').onclick=refreshAll;
 let assistAutoRefreshBusy=false;
@@ -3990,9 +3991,7 @@ try {
             typeof savedSession.user === 'object') {
             S.token = savedSession.token;
             S.user = savedSession.user;
-            if (typeof savedSession.base === 'string' && savedSession.base) {
-                S.base = savedSession.base;
-            }
+            // La URL del backend se define en config.js; no restaurar una URL antigua de la sesión.
             $('login').classList.add('hidden');
             $('shell').classList.remove('hidden');
             $('userLabel').textContent =
@@ -4879,7 +4878,7 @@ try {
     loginForm.onsubmit = async function (e) {
         e.preventDefault();
         S.apiPermissionsToken = null;
-        S.base = 'https://asistencia-acceso.asisteciastecnicas.workers.dev'; apiBase.value = 'https://asistencia-acceso.asisteciastecnicas.workers.dev';
+        S.base = 'PANEL_API_BASE'; apiBase.value = 'PANEL_API_BASE';
         $('loginError').textContent = 'Autenticando...';
 
         try {
