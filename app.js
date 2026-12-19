@@ -971,7 +971,7 @@ function ensureMapLayerControl(key,map){
  applyMapLayerVisibility(key,m);
 }
 function colombiaToday(){const p=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Bogota",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());const x=Object.fromEntries(p.map(v=>[v.type,v.value]));return `${x.year}-${x.month}-${x.day}`}
-function colombiaDateKey(v){if(v===null||v===undefined||v==="")return "";const s=String(v).trim();if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s;const d=new Date(s);if(Number.isNaN(d.getTime()))return "";const p=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Bogota",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(d);const x=Object.fromEntries(p.map(v=>[v.type,v.value]));return `${x.year}-${x.month}-${x.day}`}
+function colombiaDateKey(v){if(v===null||v===undefined||v==="")return "";const s=String(v).trim();const datePrefix=s.match(/^(\d{4}-\d{2}-\d{2})(?:$|[T\s])/);if(datePrefix)return datePrefix[1];const d=new Date(s);if(Number.isNaN(d.getTime()))return "";const p=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Bogota",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(d);const x=Object.fromEntries(p.map(v=>[v.type,v.value]));return `${x.year}-${x.month}-${x.day}`}
 function assistRecordDate(r){for(const k of ["solicitada_at","created_at","requested_at","createdAt","requestedAt","fecha_hora","fecha_creacion","fecha_solicitud","fecha"])if(r[k])return colombiaDateKey(r[k]);return ""}
 function colombiaDateTime(v){
   if(v===null||v===undefined||v==="")return "";
