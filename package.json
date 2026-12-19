@@ -1,0 +1,12 @@
+{
+  "name": "panel-asistencias",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Panel web de Asistencias",
+  "scripts": {
+    "start": "node servidor-panel.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
