@@ -33,6 +33,6 @@ http.createServer((req,res)=>{
     });
     res.end(d);
   });
-}).listen(8080,'0.0.0.0',()=>{
+}).listen(Number(process.env.PORT || 8080),'0.0.0.0',()=>{
   console.log('Panel disponible en http://localhost:8080');
 });
