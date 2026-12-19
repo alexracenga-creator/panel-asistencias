@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id);
-const S={base:'https://asistencia-acceso.asisteciastecnicas.workers.dev',token:'',user:null,assist:[],drivers:[],users:[],sites:[],assistanceLocations:[],vehicles:[],resources:[],history:[],maps:{},markers:{dash:[],live:[]},routes:{
+const S={base:'https://asistencias-backend-production-813270db.up.railway.app',token:'',user:null,assist:[],drivers:[],users:[],sites:[],assistanceLocations:[],vehicles:[],resources:[],history:[],maps:{},markers:{dash:[],live:[]},routes:{
 login:{method:'POST',path:'/api/panel/auth/login',body:'{"username":{{cedula}},"password":{{password}}}'},
 resources:{method:'GET',path:'/api/resources'},locations:{method:'GET',path:'/api/locations/drivers/manager'},
 assist:{method:'GET',path:'/api/assistances/mine'},createAssist:{method:'POST',path:'',body:'{}'},assign:{method:'POST',path:'/api/assistances/{{id}}/assign',body:'{"conductorId":{{conductorId}}}'},state:{method:'POST',path:'/api/assistances/{{id}}/status',body:'{"status":"{{status}}"}'},cancel:{method:'POST',path:'/api/assistances/{{id}}/cancel',body:'{"reason":"{{reason}}"}'},
@@ -11,7 +11,7 @@ function restoreSavedConfig() {
     try {
         const saved = JSON.parse(localStorage.getItem(CONFIG_STORAGE_KEY) || 'null');
         if (!saved || typeof saved !== 'object') return;
-        S.base = 'https://asistencia-acceso.asisteciastecnicas.workers.dev';
+        S.base = 'https://asistencias-backend-production-813270db.up.railway.app';
         if (saved.routes && typeof saved.routes === 'object') {
             for (const [key, value] of Object.entries(saved.routes)) {
                 if (S.routes[key] && value && typeof value === 'object') {
@@ -2214,7 +2214,7 @@ async function verifyApiPermissions(){
 }
 // API_PERMISSIONS_GATE_V2
 $('nav').onclick=async e=>{let b=e.target.closest('[data-page]');if(!b)return;let k=b.dataset.page;if(k==='settings' && !(await verifyApiPermissions()))return;showPage(k)};
-$('loginForm').onsubmit=async e=>{e.preventDefault();S.apiPermissionsToken=null;S.base = 'https://asistencia-acceso.asisteciastecnicas.workers.dev'; apiBase.value = 'https://asistencia-acceso.asisteciastecnicas.workers.dev';$('loginError').textContent='Autenticando…';try{let d=await api('login',{cedula:$('cedula').value.trim(),password:$('password').value});S.token=d.token||d.accessToken||d.access_token||d.jwt||d.data?.token||'';S.user=d.user||d.usuario||d.data?.user||d.data?.usuario||{};if(!S.token)throw Error('El endpoint respondió sin token reconocido. Ajusta el parser al formato real del backend.');sessionStorage.setItem("panel_auth_session_v1",JSON.stringify({token:S.token,user:S.user,base:S.base}));$('login').classList.add('hidden');$('shell').classList.remove('hidden');$('userLabel').textContent=`${val(S.user,'nombre_completo','nombre','cedula')} · ${val(S.user,'rol_nombre','rol','rol_id')}`;$('sessionInfo').textContent=JSON.stringify({usuario:S.user,base:S.base,rutas:Object.fromEntries(Object.entries(S.routes).map(([k,v])=>[k,{method:v.method,path:v.path}]))},null,2);assistDate.value=colombiaToday();await refreshAll()}catch(err){$('loginError').textContent=err.message+' — revisa URL, CORS y contrato de autenticación.'}};
+$('loginForm').onsubmit=async e=>{e.preventDefault();S.apiPermissionsToken=null;S.base = 'https://asistencias-backend-production-813270db.up.railway.app'; apiBase.value = 'https://asistencias-backend-production-813270db.up.railway.app';$('loginError').textContent='Autenticando…';try{let d=await api('login',{cedula:$('cedula').value.trim(),password:$('password').value});S.token=d.token||d.accessToken||d.access_token||d.jwt||d.data?.token||'';S.user=d.user||d.usuario||d.data?.user||d.data?.usuario||{};if(!S.token)throw Error('El endpoint respondió sin token reconocido. Ajusta el parser al formato real del backend.');sessionStorage.setItem("panel_auth_session_v1",JSON.stringify({token:S.token,user:S.user,base:S.base}));$('login').classList.add('hidden');$('shell').classList.remove('hidden');$('userLabel').textContent=`${val(S.user,'nombre_completo','nombre','cedula')} · ${val(S.user,'rol_nombre','rol','rol_id')}`;$('sessionInfo').textContent=JSON.stringify({usuario:S.user,base:S.base,rutas:Object.fromEntries(Object.entries(S.routes).map(([k,v])=>[k,{method:v.method,path:v.path}]))},null,2);assistDate.value=colombiaToday();await refreshAll()}catch(err){$('loginError').textContent=err.message+' — revisa URL, CORS y contrato de autenticación.'}};
 $("logout").onclick=()=>{stopRealtime();sessionStorage.removeItem("panel_auth_session_v1");S.token="";S.user=null;S.apiPermissionsToken=null;$('shell').classList.add('hidden');$('login').classList.remove('hidden');$('password').value=''};
 $('refresh').onclick=refreshAll;
 let assistAutoRefreshBusy=false;
@@ -4879,7 +4879,7 @@ try {
     loginForm.onsubmit = async function (e) {
         e.preventDefault();
         S.apiPermissionsToken = null;
-        S.base = 'https://asistencia-acceso.asisteciastecnicas.workers.dev'; apiBase.value = 'https://asistencia-acceso.asisteciastecnicas.workers.dev';
+        S.base = 'https://asistencias-backend-production-813270db.up.railway.app'; apiBase.value = 'https://asistencias-backend-production-813270db.up.railway.app';
         $('loginError').textContent = 'Autenticando...';
 
         try {
