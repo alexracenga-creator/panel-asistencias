@@ -1,4 +1,4 @@
-// Configuración pública del panel. Railway: establece aquí la URL pública del backend.
+// Configuración pública del panel. Backend alojado en Railway.
 window.PANEL_CONFIG = Object.freeze({
-  API_BASE: ''
+  API_BASE: 'https://asistencias-backend-production-813270db.up.railway.app'
 });
