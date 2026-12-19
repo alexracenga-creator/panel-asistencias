@@ -1,0 +1,8 @@
+{
+  "name": "panel-asistencias",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node servidor-panel.js"
+  }
+}
