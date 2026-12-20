@@ -1682,33 +1682,45 @@ async function loadDashboardKitOverview(){
   const d=new Date(value);
   return Number.isNaN(d.getTime())?'—':d.toLocaleString('es-CO',{timeZone:'America/Bogota',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
  };
- const humanDetail=value=>{
+ const humanDetail=(value,action)=>{
   let obj=value;
-  if(typeof obj==='string'){
-   try{obj=JSON.parse(obj)}catch{return obj.trim()||'Sin detalle adicional'}
+  if(typeof obj==='string'){try{obj=JSON.parse(obj)}catch{return '<span class="kit-detail-item">'+esc(obj.trim()||'Sin información adicional')+'</span>'}}
+  if(!obj||typeof obj!=='object')return '<span class="kit-detail-item">'+esc(obj==null?'Sin detalle adicional':String(obj))+'</span>';
+  const actionName=String(action||'').toUpperCase();
+  const fields=[];
+  const resource=obj.nombre_recurso||obj.herramienta||obj.recurso||null;
+  if(resource)fields.push(['Recurso',resource]);
+  const unit=obj.numero_unidad??obj.unidad??null;
+  if(unit!==null&&unit!=='')fields.push(['Unidad',unit]);
+  const quantity=obj.cantidad??null;
+  if(quantity!==null&&quantity!=='')fields.push(['Cantidad',quantity]);
+  const state=obj.unidad_estado_final||obj.estado||null;
+  if(state)fields.push(['Estado',String(state).replace(/_/g,' ').toLowerCase()]);
+  let reason=obj.motivo||null;
+  if(reason==='FINALIZACION_ASISTENCIA')reason='Asistencia finalizada';
+  else if(reason==='CANCELADA')reason='Asistencia cancelada';
+  else if(reason==='COMPLETADA')reason='Asistencia completada';
+  if(reason)fields.push(['Motivo',reason]);
+  const note=obj.observacion||obj.nota||null;
+  if(note)fields.push(['Observación',note]);
+  if(!fields.length){
+   const messages={
+    CONDUCTOR_EN_CAMINO_RECOGIDA:'El conductor informó que va en camino a recoger el recurso.',
+    LIBERACION_PENDIENTE_RECOGIDA:'El recurso quedó liberado y pendiente de recogida.'
+   };
+   return '<span class="kit-detail-item">'+esc(messages[actionName]||'Movimiento registrado correctamente.')+'</span>';
   }
-  if(!obj||typeof obj!=='object')return obj==null?'Sin detalle adicional':String(obj);
-  const labels={
-   nombre_recurso:'Recurso',herramienta:'Herramienta',numero_unidad:'Unidad',cantidad:'Cantidad',
-   unidad_estado_final:'Estado final',estado:'Estado',origin:'Origen',origen:'Origen',
-   accuracy_m:'Precisión GPS',latitude:'Latitud',longitude:'Longitud',recogida_id:'Referencia de recogida',
-   recurso_adicional_id:'Referencia de recurso',conductor_nombre:'Conductor',observacion:'Observación',
-   motivo:'Motivo',ubicacion:'Ubicación',sede_nombre:'Sede'
-  };
-  const items=[];
-  for(const [key,raw] of Object.entries(obj)){
-   if(raw===null||raw===undefined||raw==='')continue;
-   const label=labels[key]||key.replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
-   let val=raw;
-   if(key==='latitude'||key==='longitude')val=Number(raw).toFixed(6);
-   else if(key==='accuracy_m')val=Number(raw).toFixed(1)+' m';
-   else if(key==='origin')val=String(raw).replace(/_/g,' ').toLowerCase();
-   else if(key==='unidad_estado_final'||key==='estado')val=String(raw).replace(/_/g,' ');
-   items.push('<span class="kit-detail-item"><b>'+esc(label)+':</b> '+esc(val)+'</span>');
-  }
-  return items.length?'<div class="kit-detail-list">'+items.join('')+'</div>':'Sin detalle adicional';
+  return '<div class="kit-detail-list">'+fields.map(([label,val])=>'<span class="kit-detail-item"><b>'+esc(label)+':</b> '+esc(val)+'</span>').join('')+'</div>';
  };
- const humanAction=value=>String(value||'Movimiento registrado').replace(/_/g,' ').toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+ const actionLabels={
+  RECURSO_RECOGIDO_FISICAMENTE:'Recurso recogido',
+  CONDUCTOR_EN_CAMINO_RECOGIDA:'Conductor va a recoger el recurso',
+  LIBERACION_PENDIENTE_RECOGIDA:'Recurso liberado para recogida',
+  RECURSO_ADICIONAL_OCUPADO:'Recurso adicional asignado',
+  RECURSO_PRINCIPAL_RESERVADO_EN_CAMINO:'Recurso reservado para la asistencia',
+  PRESTAMO_LIBERADO:'Préstamo liberado'
+ };
+ const humanAction=value=>actionLabels[String(value||'').toUpperCase()]||String(value||'Movimiento registrado').replace(/_/g,' ').toLowerCase().replace(/\\b\\w/g,c=>c.toUpperCase());
  if(requestsResult.status==='fulfilled'){
   const rows=Array.isArray(requestsResult.value.solicitudes)?requestsResult.value.solicitudes:[];
   const pending=rows.filter(x=>String(x.estado||'').trim().toUpperCase()==='PENDIENTE');
@@ -1729,8 +1741,8 @@ async function loadDashboardKitOverview(){
   const rows=Array.isArray(historyResult.value.historial)?historyResult.value.historial:[];
   const visible=[...rows].sort((a,b)=>new Date(b.creado_at||0)-new Date(a.creado_at||0)).slice(0,8);
   historyBox.innerHTML=visible.length
-   ?'<table><thead><tr><th>Fecha</th><th>Conductor</th><th>Movimiento</th><th>Información</th></tr></thead><tbody>'+visible.map(x=>{
-      return '<tr><td>'+esc(fecha(x.creado_at))+'</td><td>'+esc(x.conductor_nombre||'No identificado')+'</td><td>'+esc(humanAction(x.accion))+'</td><td>'+humanDetail(x.detalle)+'</td></tr>';
+   ?'<table><thead><tr><th>Fecha</th><th>Conductor</th><th>Qué ocurrió</th><th>Detalle útil</th></tr></thead><tbody>'+visible.map(x=>{
+      return '<tr><td>'+esc(fecha(x.creado_at))+'</td><td>'+esc(x.conductor_nombre||'No identificado')+'</td><td>'+esc(humanAction(x.accion))+'</td><td>'+humanDetail(x.detalle,x.accion)+'</td></tr>';
     }).join('')+'</tbody></table>'
    :'<div class="empty">No hay movimientos de KIT registrados.</div>';
  }else{
