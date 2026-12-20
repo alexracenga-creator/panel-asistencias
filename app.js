@@ -1202,7 +1202,7 @@ if(arrivalMapCard.style.display!=='none'){
   overlay.appendChild(modal);
   document.body.appendChild(overlay);
 }
-function renderAssist(){renderDashboardCommandCenter();
+function renderAssist(){
 const driverSelect=$('assistDriver');
 if(driverSelect){
  const selectedDriver=driverSelect.value;
@@ -1276,28 +1276,7 @@ function driverAssistCell(r, states) {
   const date=r.route_date?colombiaDateKey(r.route_date):'';
   if(!active||(date&&date!==colombiaToday()))return 'NO DISPONIBLE';
   return val(r,'estado','actividad');
-}function renderDashboardCommandCenter(){
- const put=(key,value)=>{const el=document.querySelector('#commandKpis [data-kpi="'+key+'"]');if(el)el.textContent=value};
- const putSub=(key,value)=>{const el=document.querySelector('#commandKpis [data-kpi-sub="'+key+'"]');if(el)el.textContent=value};
- const drivers=Array.isArray(S.drivers)?S.drivers:[];
- const assist=Array.isArray(S.assist)?S.assist:[];
- const routeActive=r=>{
-  const active=r.route_active===true||String(r.route_active).toLowerCase()==='true';
-  const date=r.route_date?colombiaDateKey(r.route_date):'';
-  return active&&(!date||date===colombiaToday());
- };
- put('moving',drivers.filter(routeActive).length);
- const located=drivers.filter(r=>!!coords(r)).length;
- put('gps',located);
- putSub('gps',drivers.length?located+' de '+drivers.length+' conductores':'Sin conductores cargados');
- const terminal=new Set(['COMPLETADA','COMPLETADO','CANCELADA','CANCELADO','CLOSED','CANCELLED']);
- const open=assist.filter(r=>!terminal.has(String(r.estado??r.status??'').trim().toUpperCase()));
- const unassigned=open.filter(r=>!String(r.conductor_id??r.conductorId??r.conductor_nombre??r.driver_id??r.driverId??'').trim()).length;
- const inProgress=new Set(['ASIGNADA','EN_CAMINO','EN_ASISTENCIA']);
- put('unassigned',unassigned);
- put('inprogress',open.filter(r=>inProgress.has(String(r.estado??r.status??'').trim().toUpperCase())).length);
-}
-function renderDashboardDrivers(){
+}function renderDashboardDrivers(){
  const all=S.drivers||[];
  const search=(document.getElementById('dashboardDriverSearch')?.value||'').trim().toLowerCase();
  const state=document.getElementById('dashboardDriverState')?.value||'all';
@@ -1397,7 +1376,7 @@ function renderDashboardDrivers(){
   });
  }
 }
-function renderDrivers(){renderDashboardCommandCenter();let q=($('driverQ')?.value||'').toLowerCase(),rows=S.drivers.filter(r=>JSON.stringify(r).toLowerCase().includes(q));drawMap('dash','dashMap',S.drivers);drawMap('live','liveMap',S.drivers);table('driversTable',rows,[{label:'Conductor',v:r=>val(r,'nombre_completo','nombre','usuario_nombre','usuario_id')},{label:'Estado operativo',html:r=>pill(effectiveDriverStatus(r))},{label:'Ruta',html:r=>{
+function renderDrivers(){let q=($('driverQ')?.value||'').toLowerCase(),rows=S.drivers.filter(r=>JSON.stringify(r).toLowerCase().includes(q));drawMap('dash','dashMap',S.drivers);drawMap('live','liveMap',S.drivers);table('driversTable',rows,[{label:'Conductor',v:r=>val(r,'nombre_completo','nombre','usuario_nombre','usuario_id')},{label:'Estado operativo',html:r=>pill(effectiveDriverStatus(r))},{label:'Ruta',html:r=>{
 const isPanelAdmin=String(S.user?.rol||'').toUpperCase()==='ADMIN'&&String(S.user?.scope||'').toUpperCase()==='PANEL';
 if(!isPanelAdmin)return '';
 const active=(r.route_active===true||String(r.route_active).toLowerCase()==='true')&&(!r.route_date||colombiaDateKey(r.route_date)===colombiaToday());
@@ -1647,7 +1626,6 @@ async function refreshAll(){
    console.warn(marcadorError);
   }
   const errors=[...resultados.filter(Boolean),...(marcadorError?[marcadorError]:[])];
- renderDashboardCommandCenter();
  $('apiStatus').textContent=errors.length?'API con errores':'Consultas finalizadas';
  $('apiDot').style.background=errors.length?'#dc2626':'#16a34a';
  if(errors.length)note(errors.join('\n'),true);
