@@ -4620,123 +4620,6 @@
     height: 15px !important;
 }
 </style><link rel="preload" as="image" href="asistencias-portada.webp">
-
-<style id="PANEL3_INDICADORES_ASISTENCIAS_V1">
-#page-dashboard .metrics{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important}
-#page-dashboard #metrics{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}
-#page-dashboard #metrics>.metric:nth-child(n+5){display:none!important}
-@media(max-width:760px){#page-dashboard #metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
-#page-dashboard .metric{min-height:112px;border-top-width:4px!important;border-radius:15px!important;padding:19px!important;box-shadow:0 5px 18px rgba(25,50,85,.07)!important}
-#page-dashboard .metric .label{font-size:12px!important;letter-spacing:0!important;text-transform:none!important;color:#526781!important}
-#page-dashboard .metric .number{font-size:clamp(32px,2.8vw,42px)!important;color:#ffffff!important;font-weight:900!important;line-height:1.1!important;text-shadow:0 2px 8px rgba(0,0,0,.28)!important;opacity:1!important}
-@media(max-width:760px){#page-dashboard .metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}}
-</style>
-<style id="DASHBOARD_GESTOR_OPERATIVO_V2">
-#page-dashboard .ops-dashboard-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:15px;align-items:start;margin-top:15px}
-#page-dashboard .ops-dashboard-panel{min-width:0;padding:clamp(15px,1.5vw,22px);border:1px solid #dce5f0;border-radius:15px;background:#fff;box-shadow:0 4px 16px rgba(25,50,85,.055)}
-#page-dashboard .ops-panel-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
-#page-dashboard .ops-panel-heading h3{margin:3px 0 0;color:#183657;font-size:17px;font-weight:800}
-#page-dashboard .ops-eyebrow{color:#66809e;font-size:10px;font-weight:850;letter-spacing:.11em}
-#page-dashboard .ops-panel-note{color:#718198;font-size:11px;font-weight:600;text-align:right}
-#page-dashboard .ops-count{display:inline-flex;align-items:center;justify-content:center;min-width:30px;min-height:28px;padding:4px 10px;border-radius:20px;background:#fff3d6;color:#8a5200;font-size:12px;font-weight:850;white-space:nowrap}
-#page-dashboard .ops-feed{overflow:auto}
-#page-dashboard .ops-feed table{width:100%;min-width:0;border-collapse:collapse}
-#page-dashboard .ops-feed th{padding:10px 9px;background:#f1f5fa;color:#536780;font-size:10px;font-weight:850;text-transform:uppercase;letter-spacing:.045em;text-align:left;white-space:nowrap}
-#page-dashboard .ops-feed td{padding:11px 9px;border-bottom:1px solid #edf1f6;color:#304761;font-size:12px;font-weight:550;vertical-align:middle}
-#page-dashboard .ops-feed tr:last-child td{border-bottom:0}
-#page-dashboard .ops-state{display:inline-flex;padding:4px 8px;border-radius:20px;background:#edf2f7;color:#475569;font-size:10px;font-weight:850;white-space:nowrap}
-#page-dashboard .ops-state.pending{background:#fff1d6;color:#945600}
-#page-dashboard .ops-state.approved{background:#dcfce7;color:#166534}
-#page-dashboard .ops-state.rejected{background:#fee2e2;color:#991b1b}
-#page-dashboard .ops-history-panel{margin-top:15px}
-#page-dashboard .ops-kit-inventory-panel{margin-top:15px}
-#page-dashboard .ops-kit-inventory-panel td{text-align:left}
-#page-dashboard .ops-kit-inventory-panel td:nth-child(n+2){white-space:nowrap}
-
-#page-dashboard .ops-feed td:last-child{min-width:210px}
-#page-dashboard .kit-detail-list{display:flex;flex-wrap:wrap;gap:5px 12px;line-height:1.45}
-#page-dashboard .kit-detail-item{display:inline-block;color:#304761;font-size:11px;white-space:normal;overflow-wrap:anywhere}
-#page-dashboard .kit-detail-item b{color:#183657;font-weight:800}
-#page-dashboard .ops-history-panel .ops-feed th:nth-child(4){min-width:220px}
-
-@media(max-width:900px){#page-dashboard .ops-dashboard-grid{grid-template-columns:1fr}}
-@media(max-width:560px){#page-dashboard .ops-panel-heading{align-items:flex-start;flex-direction:column}#page-dashboard .ops-panel-note{text-align:left}#page-dashboard .ops-feed table{min-width:480px}#page-dashboard .ops-dashboard-panel{padding:13px}}
-</style>
-<style id="DASHBOARD_REFERENCE_LAYOUT_V1">
-#page-dashboard .dashboard-status-cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:15px 0}
-#page-dashboard .dashboard-status-card{min-height:88px;box-sizing:border-box;padding:16px 10px;border-radius:13px;background:#142943;border:1px solid #243e5c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;box-shadow:0 3px 10px rgba(10,25,45,.12)}
-#page-dashboard .dashboard-status-card span{font-size:10px;font-weight:850;letter-spacing:.04em;color:#d2deee}
-#page-dashboard .dashboard-status-card strong{font-size:24px;line-height:1;color:#fff;font-weight:900}
-#page-dashboard .dashboard-command-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 12px}
-#page-dashboard .dashboard-command-kpi{min-width:0;min-height:78px;padding:12px 14px;box-sizing:border-box;border-radius:13px;background:#142943;color:#fff;display:flex;align-items:center;gap:12px;box-shadow:0 3px 10px rgba(10,25,45,.12)}
-#page-dashboard .dashboard-kpi-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:9px;background:#1c4267;border:1px solid #32618a;color:#9bd1ff;font-size:20px}
-#page-dashboard .dashboard-command-kpi div{display:flex;flex-direction:column;gap:3px;min-width:0}
-#page-dashboard .dashboard-command-kpi small{font-size:10px;color:#c7d8eb;font-weight:650}
-#page-dashboard .dashboard-command-kpi strong{font-size:21px;color:#fff;line-height:1.1}
-#page-dashboard .dashboard-command-kpi em{font-size:9px;color:#9db3cd;font-style:normal}
-#page-dashboard .dashboard-main-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px;align-items:stretch}
-#page-dashboard .dashboard-recent-panel,#page-dashboard .dashboard-map-panel{min-width:0;padding:17px 18px;border:1px solid #dce5f0;border-radius:14px;background:#fff;box-shadow:0 4px 16px rgba(25,50,85,.055)}
-#page-dashboard .dashboard-recent-panel h3,#page-dashboard .dashboard-map-panel h3{margin:0 0 13px;color:#183657;font-size:16px;font-weight:800}
-#page-dashboard #dashMap{height:clamp(290px,25vw,360px);min-height:270px;width:100%;border:1px solid #cbd8e6;border-radius:9px;overflow:hidden}
-#page-dashboard .dashboard-map-panel>.hint{margin:8px 0 0;color:#8a9bb0;font-size:10px}
-#page-dashboard .dashboard-recent-panel #recent table{width:100%;border-collapse:collapse}
-#page-dashboard .dashboard-recent-panel #recent th{background:#193e5c;color:white;padding:8px;font-size:10px}
-#page-dashboard .dashboard-recent-panel #recent td{padding:8px;font-size:10px;border-bottom:1px solid #e5ebf2}
-#page-dashboard .ops-kit-inventory-panel{margin-top:14px}
-#page-dashboard .ops-dashboard-grid{margin-top:14px}
-@media(max-width:1100px){#page-dashboard .dashboard-status-cards{grid-template-columns:repeat(3,minmax(0,1fr))}#page-dashboard .dashboard-command-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){#page-dashboard .dashboard-main-grid{grid-template-columns:1fr}#page-dashboard #dashMap{height:300px}}
-@media(max-width:480px){#page-dashboard .dashboard-status-cards{grid-template-columns:repeat(2,minmax(0,1fr))}#page-dashboard .dashboard-command-kpis{grid-template-columns:1fr 1fr}}
-</style>
-<style id="DASHBOARD_NO_MAP_NO_DUPLICATE_KPIS">
-#page-dashboard .ops-dashboard-hero{padding:24px 26px;margin:14px 0 16px;border-radius:15px;background:linear-gradient(115deg,#10243d,#173b60);color:#fff}
-#page-dashboard .ops-dashboard-hero h2{margin:7px 0;color:#fff;font-size:21px}
-#page-dashboard .ops-dashboard-hero p{margin:0;color:#c6d5e8;font-size:12px}
-#page-dashboard #metrics{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important;margin:0 0 15px}
-#page-dashboard #metrics .metric{min-width:0;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#142943!important;border-radius:13px;border-top:3px solid #2563eb;padding:14px 10px;box-sizing:border-box}
-#page-dashboard #metrics .metric .label{font-size:11px!important;color:#d2deee!important;font-weight:750;text-align:center}
-#page-dashboard #metrics .metric .number{font-size:34px!important;line-height:1.1;color:#fff!important;font-weight:900!important;opacity:1!important;text-shadow:0 2px 8px rgba(0,0,0,.2)}
-#page-dashboard .ops-dashboard-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
-#page-dashboard .ops-dashboard-panel{min-width:0;padding:18px;border:1px solid #dce5f0;border-radius:14px;background:#fff;box-shadow:0 4px 16px rgba(25,50,85,.055)}
-#page-dashboard .ops-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
-#page-dashboard .ops-panel-heading h3{margin:5px 0 0;color:#183657;font-size:16px}
-#page-dashboard .ops-eyebrow{font-size:9px;font-weight:850;letter-spacing:.12em;color:#66809e}
-#page-dashboard .ops-panel-note{font-size:10px;color:#71839a}
-#page-dashboard .ops-count{padding:5px 9px;border-radius:20px;background:#fff3d2;color:#8b5a00;font-size:10px;font-weight:800}
-#page-dashboard .ops-kit-inventory-panel,#page-dashboard .ops-history-panel{margin-top:14px}
-@media(max-width:850px){#page-dashboard #metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}#page-dashboard .ops-dashboard-grid{grid-template-columns:1fr}}
-</style>
-<style id="DASHBOARD_STATUS_PILLS_RESTORED">
-#page-dashboard .dashboard-status-cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:0 0 14px}
-#page-dashboard .dashboard-status-card{min-height:76px;padding:12px 8px;box-sizing:border-box;border-radius:12px;background:#142943;border:1px solid #294564;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}
-#page-dashboard .dashboard-status-card span{font-size:10px;font-weight:850;letter-spacing:.04em;color:#d2deee}
-#page-dashboard .dashboard-status-card strong{font-size:25px;line-height:1;color:#fff;font-weight:900}
-@media(max-width:900px){#page-dashboard .dashboard-status-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:520px){#page-dashboard .dashboard-status-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<style id="KIT_OCCUPANCY_BY_DRIVER_V1">
-#page-dashboard .ops-kit-inventory-panel .kit-occupancy-cell{min-width:260px;white-space:normal}
-#page-dashboard .kit-occupancy-row{display:flex;flex-direction:column;gap:2px;padding:4px 0;border-bottom:1px solid #e7edf4}
-#page-dashboard .kit-occupancy-row:last-child{border-bottom:0}
-#page-dashboard .kit-occupancy-row strong{font-size:11px;color:#183657}
-#page-dashboard .kit-occupancy-row span,#page-dashboard .kit-occupancy-empty{font-size:10px;color:#60758d;white-space:normal}
-</style>
-<style id="KIT_OPERATIONAL_SUMMARY_V1">
-#page-dashboard .kit-summary-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:14px 0}
-#page-dashboard .kit-summary-card{display:flex;align-items:center;gap:13px;min-width:0;min-height:78px;padding:13px 15px;box-sizing:border-box;background:#fff;border:1px solid #dce5f0;border-radius:13px;box-shadow:0 3px 12px rgba(25,50,85,.05)}
-#page-dashboard .kit-summary-icon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:10px;background:#e7f0ff;color:#1762c4;font-size:22px;font-weight:900}
-#page-dashboard .kit-summary-icon.kit-green{background:#dcfce7;color:#15803d}
-#page-dashboard .kit-summary-icon.kit-amber{background:#fff1d6;color:#a16207}
-#page-dashboard .kit-summary-card div{display:flex;flex-direction:column;gap:3px;min-width:0}
-#page-dashboard .kit-summary-card strong{font-size:23px;line-height:1.1;color:#102a49;font-weight:900}
-#page-dashboard .kit-summary-card small{font-size:10px;color:#5b7089;font-weight:700;line-height:1.3}
-#page-dashboard .ops-kit-inventory-panel .kit-occupancy-cell{min-width:280px;white-space:normal}
-#page-dashboard .kit-occupancy-row{padding:6px 0;border-bottom:1px solid #e7edf4}
-#page-dashboard .kit-occupancy-row strong{font-size:11px;color:#183657}
-#page-dashboard .kit-occupancy-row span{display:block;font-size:10px;color:#60758d;white-space:normal;line-height:1.45}
-@media(max-width:1050px){#page-dashboard .kit-summary-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){#page-dashboard .kit-summary-cards{grid-template-columns:repeat(2,minmax(0,1fr))}#page-dashboard .kit-summary-card{padding:10px;gap:8px}}
-</style>
 </head><body>
 <section id="login" class="login"><div class="login-art"><img src="asistencias-portada.webp" alt="Asistencias: técnico, conductor y seguimiento GPS"></div><div class="loginbox"><h1>Bienvenido</h1><p class="muted">Inicia sesión para acceder al panel de control</p><form id="loginForm"><label class="field">Cédula<input id="cedula" required autocomplete="username"></label><label class="field">Contraseña<input id="password" type="password" required autocomplete="current-password"></label><label class="field">URL base del backend<input id="apiBase" type="text" value="https://asistencias-backend-production-813270db.up.railway.app" readonly disabled tabindex="-1" aria-readonly="true" autocomplete="off" style="pointer-events:none;user-select:none;"></label><button style="width:100%;margin-top:10px">Iniciar sesión</button></form><p id="loginError" class="hint"></p></div></section>
 <div id="shell" class="shell hidden"><aside class="sidebar"><div class="brand">ASISTENCIAS<small>Panel de operación</small></div><nav id="nav" class="nav">
@@ -4764,35 +4647,32 @@
 </details>
 </nav><div class="sidefoot"><div id="userLabel" class="hint" style="color:#dbe5f6"></div><button id="logout" class="secondary" style="width:100%;margin-top:10px">Cerrar sesión</button></div></aside>
 <main class="main"><header class="top"><h2 id="pageTitle">Dashboard operativo</h2><div class="topright"><span class="status"><i class="dot" id="apiDot"></i><span id="apiStatus">API pendiente</span></span><button id="refresh" class="secondary">Actualizar</button></div></header><div class="content"><div id="notice" class="alert hidden"></div>
-<section id="page-dashboard" class="page active">
- <div class="ops-dashboard-hero">
-  <span class="ops-eyebrow">CENTRO DE CONTROL</span>
-  <h2>Panel de gestión operativa</h2>
-  <p>Prioridades de asistencia, solicitudes de KIT y movimientos recientes para orientar el trabajo del gestor.</p>
- </div>
- <div id="dashboardStatusCards" class="dashboard-status-cards">
-  <div class="dashboard-status-card"><span>NUEVA</span><strong data-status="NUEVA">0</strong></div>
-  <div class="dashboard-status-card"><span>ASIGNADA</span><strong data-status="ASIGNADA">0</strong></div>
-  <div class="dashboard-status-card"><span>EN CAMINO</span><strong data-status="EN_CAMINO">0</strong></div>
-  <div class="dashboard-status-card"><span>EN ASISTENCIA</span><strong data-status="EN_ASISTENCIA">0</strong></div>
-  <div class="dashboard-status-card"><span>COMPLETADA</span><strong data-status="COMPLETADA">0</strong></div>
-  <div class="dashboard-status-card"><span>CANCELADA</span><strong data-status="CANCELADA">0</strong></div>
- </div>
-
- <div class="panel ops-dashboard-panel">
-  <div class="ops-panel-heading"><div><span class="ops-eyebrow">SEGUIMIENTO</span><h3>Asistencias recientes</h3></div><span class="ops-panel-note">Registros del día seleccionado</span></div>
-  <div id="recent" class="ops-feed"></div>
- </div>
- <div class="kit-summary-cards" id="dashboardKitSummary">
-  <div class="kit-summary-card"><span class="kit-summary-icon">⚒</span><div><strong data-kit-summary="resources">—</strong><small>Tipos de recursos</small></div></div>
-  <div class="kit-summary-card"><span class="kit-summary-icon">▱</span><div><strong data-kit-summary="assigned">—</strong><small>Unidades asignadas</small></div></div>
-  <div class="kit-summary-card"><span class="kit-summary-icon kit-green">✓</span><div><strong data-kit-summary="available">—</strong><small>Disponibles</small></div></div>
-  <div class="kit-summary-card"><span class="kit-summary-icon kit-amber">⚒</span><div><strong data-kit-summary="occupied">—</strong><small>En uso</small></div></div>
-  <div class="kit-summary-card"><span class="kit-summary-icon">♙</span><div><strong data-kit-summary="drivers">—</strong><small>Conductores con recursos</small></div></div>
- </div>
- <div class="panel ops-dashboard-panel ops-kit-inventory-panel"><div class="ops-panel-heading"><div><span class="ops-eyebrow">RECURSOS ASIGNADOS</span><h3>Inventario KIT por conductor</h3></div><span class="ops-panel-note">Unidades disponibles y en uso</span></div><div id="dashboardKitInventory" class="ops-feed"><div class="empty">Consultando inventario KIT…</div></div></div>
- <div class="panel ops-dashboard-panel ops-history-panel"><div class="ops-panel-heading"><div><span class="ops-eyebrow">TRAZABILIDAD</span><h3>Últimos movimientos del KIT</h3></div><span class="ops-panel-note">Movimientos registrados por el sistema</span></div><div id="dashboardKitHistory" class="ops-feed"><div class="empty">Consultando historial…</div></div></div>
-</section>
+<section id="page-dashboard" class="page active"><div class="command-hero">
+ <div class="command-hero-copy"><span class="command-eyebrow">CENTRO DE CONTROL</span><h2>Resumen operativo</h2><p>Supervisa asistencias, disponibilidad de conductores y actividad GPS desde un solo lugar.</p></div>
+ <div class="command-live"><span class="command-live-dot"></span><span>Datos conectados al sistema</span></div>
+</div><div class="metrics" id="metrics"></div><div class="command-kpis" id="commandKpis" aria-live="polite">
+ <article class="command-kpi"><span class="command-kpi-icon">↗</span><div><small>Conductores en ruta</small><strong data-kpi="moving">—</strong><em>Con ruta activa hoy</em></div></article>
+ <article class="command-kpi"><span class="command-kpi-icon">⌖</span><div><small>Conductores con GPS</small><strong data-kpi="gps">—</strong><em data-kpi-sub="gps">Ubicación recibida</em></div></article>
+ <article class="command-kpi"><span class="command-kpi-icon">＋</span><div><small>Asistencias sin asignar</small><strong data-kpi="unassigned">—</strong><em>Esperando conductor</em></div></article>
+ <article class="command-kpi"><span class="command-kpi-icon">◷</span><div><small>Asistencias en curso</small><strong data-kpi="inprogress">—</strong><em>Asignadas, en camino o atención</em></div></article>
+</div><div class="twocol"><div class="panel"><h3>Asistencias recientes</h3><div id="recent"></div></div><div class="panel"><h3>Mapa operativo GPS</h3><div id="dashMap" class="map"></div><p class="hint">Solo se dibujan coordenadas recibidas de la API.</p></div></div><div class="panel" style="margin-top:14px"><h3>Estado de conductores</h3><div id="dashboardDriverTools">
+ <input id="dashboardDriverSearch" type="search" placeholder="Buscar conductor...">
+ <select id="dashboardDriverState">
+  <option value="all">Todos los estados</option>
+  <option value="available">Disponible</option>
+  <option value="lunch">En almuerzo</option>
+  <option value="busy">Ocupado</option>
+  <option value="unavailable">No disponible</option>
+  <option value="offline">Ruta desactivada</option>
+ </select>
+ 
+ <select id="dashboardDriverOrder">
+  <option value="available">Disponibilidad primero</option>
+  <option value="name">Orden alfabético</option>
+ </select>
+</div>
+<div id="dashboardDriverMetrics"></div>
+<div id="driverSummary"></div></div></section>
 <section id="page-assistances" class="page"><div class="toolbar"><label>Fecha de asistencia<input type="date" id="assistDate"></label><button id="assistToday" class="secondary" type="button">Hoy</button><input id="assistQ" placeholder="Buscar asistencia, técnico, conductor"><select id="assistState"><option value="">Todos los estados</option><option>NUEVA</option><option>ASIGNADA</option><option value="ACCEPTED">ACEPTADA</option><option value="EN_CAMINO">EN CAMINO</option><option value="EN_ASISTENCIA">EN ASISTENCIA</option><option>COMPLETADA</option><option>CANCELADA</option></select><select id="assistDriver"><option value="">Todos los conductores</option></select><button id="reloadAssist" class="secondary">Recargar</button></div><div id="assistTable"></div></section>
 <section id="page-map" class="page">
  <div class="gps-map-layout">
@@ -4918,7 +4798,7 @@
 </div></main></div>
 <div id="modalBack" class="modalback hidden"><div class="modal"><div class="modalhead"><h3 id="modalTitle">Formulario</h3><button id="modalClose" class="secondary">Cerrar</button></div><form id="modalForm"><div id="modalFields" class="gridform"></div><div class="actions" style="margin-top:16px"><button type="submit">Guardar mediante API</button><button type="button" id="modalCancel" class="secondary">Cancelar</button></div><p id="modalError" class="hint"></p></form></div></div><div id="toast" class="toast hidden"></div>
 <script src="./leaflet/leaflet.js"></script>
-<script src="app.js?v=dashboard-kpi-4-20261220"></script><style id="ACTIVIDADES_DISENO_FINAL">#page-activities .panel{background:#fff!important;border:1px solid #d9e4f1!important;border-radius:18px!important;padding:24px!important;box-shadow:0 8px 28px rgba(25,55,95,.09)!important}#page-activities h3{font-family:Segoe UI,Arial,sans-serif!important;font-size:26px!important;font-weight:750!important;color:#183153!important;letter-spacing:-.5px!important;margin:0 0 22px!important}#page-activities #activitiesTable{display:block!important;overflow-x:auto!important;background:#fff!important;border:1px solid #dce6f2!important;border-radius:13px!important}#page-activities #activitiesTable table{width:100%!important;border-collapse:collapse!important;background:#fff!important}#page-activities #activitiesTable th{background:#edf3fa!important;color:#344b68!important;font-size:11px!important;font-weight:800!important;letter-spacing:.7px!important;text-transform:uppercase!important;padding:16px!important;text-align:left!important}#page-activities #activitiesTable td{background:#fff!important;color:#263b56!important;padding:16px!important;border-top:1px solid #e6edf5!important}#page-activities .toolbar{box-sizing:border-box!important;margin-top:20px!important;padding:24px!important;border:1px solid #c9def8!important;border-radius:17px!important;background:linear-gradient(120deg,#eaf4ff,#d8e9ff 55%,#edf6ff)!important;display:flex!important;gap:14px!important;align-items:center!important;flex-wrap:wrap!important}#page-activities .toolbar select,#page-activities .toolbar input{box-sizing:border-box!important;min-height:48px!important;padding:13px 15px!important;background:#fff!important;color:#243b58!important;border:1px solid #c7d7e9!important;border-radius:10px!important;font-size:14px!important}#page-activities #activitySave{min-height:48px!important;padding:14px 24px!important;border:0!important;border-radius:10px!important;background:linear-gradient(135deg,#1769d2,#244fb5)!important;color:white!important;font-weight:800!important;box-shadow:0 5px 13px #2454b833!important;cursor:pointer!important}#page-activities #activitySave:disabled{opacity:.5!important;cursor:not-allowed!important}
+<script src="app.js"></script><style id="ACTIVIDADES_DISENO_FINAL">#page-activities .panel{background:#fff!important;border:1px solid #d9e4f1!important;border-radius:18px!important;padding:24px!important;box-shadow:0 8px 28px rgba(25,55,95,.09)!important}#page-activities h3{font-family:Segoe UI,Arial,sans-serif!important;font-size:26px!important;font-weight:750!important;color:#183153!important;letter-spacing:-.5px!important;margin:0 0 22px!important}#page-activities #activitiesTable{display:block!important;overflow-x:auto!important;background:#fff!important;border:1px solid #dce6f2!important;border-radius:13px!important}#page-activities #activitiesTable table{width:100%!important;border-collapse:collapse!important;background:#fff!important}#page-activities #activitiesTable th{background:#edf3fa!important;color:#344b68!important;font-size:11px!important;font-weight:800!important;letter-spacing:.7px!important;text-transform:uppercase!important;padding:16px!important;text-align:left!important}#page-activities #activitiesTable td{background:#fff!important;color:#263b56!important;padding:16px!important;border-top:1px solid #e6edf5!important}#page-activities .toolbar{box-sizing:border-box!important;margin-top:20px!important;padding:24px!important;border:1px solid #c9def8!important;border-radius:17px!important;background:linear-gradient(120deg,#eaf4ff,#d8e9ff 55%,#edf6ff)!important;display:flex!important;gap:14px!important;align-items:center!important;flex-wrap:wrap!important}#page-activities .toolbar select,#page-activities .toolbar input{box-sizing:border-box!important;min-height:48px!important;padding:13px 15px!important;background:#fff!important;color:#243b58!important;border:1px solid #c7d7e9!important;border-radius:10px!important;font-size:14px!important}#page-activities #activitySave{min-height:48px!important;padding:14px 24px!important;border:0!important;border-radius:10px!important;background:linear-gradient(135deg,#1769d2,#244fb5)!important;color:white!important;font-weight:800!important;box-shadow:0 5px 13px #2454b833!important;cursor:pointer!important}#page-activities #activitySave:disabled{opacity:.5!important;cursor:not-allowed!important}
 /* ORGANIZACION Y CENTRADO DE INFORMES */
 #page-reports{
   width:100%;

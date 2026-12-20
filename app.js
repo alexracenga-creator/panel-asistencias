@@ -76,7 +76,7 @@ function assistResourceName(r){
  return 'No especificado';
 }
 function pill(v){let s=String(v??'SIN ESTADO').toUpperCase(),c=['COMPLETADA','DISPONIBLE','ACTIVO','ACCEPTED'].includes(s)?'green':['NUEVA','ASIGNADA','ALMUERZO','EN_CAMINO'].includes(s)?'yellow':['CANCELADA','INACTIVO','NO DISPONIBLE'].includes(s)?'red':'';return `<span class="pill ${c}">${esc(s.replace(/_/g,' '))}</span>`}
-function table(id,rows,cols,empty='La API no devolvió registros.'){const el=$(id);if(!el)return;if(!rows?.length){el.innerHTML=`<div class="empty">${esc(empty)}</div>`;return}el.innerHTML='<div class="tablewrap"><table><thead><tr>'+cols.map(c=>`<th${["Pendientes","En camino","En asistencia"].includes(c.label) ? ' class="contador-centrado"' : ""}>${esc(c.label)}</th>`).join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr>'+cols.map(c=>`<td${["Pendientes","En camino","En asistencia"].includes(c.label) ? ' class="contador-centrado"' : ""}>${c.html?c.html(r,i):esc(typeof c.v==='function'?c.v(r):r[c.k])}</td>`).join('')+'</tr>').join('')+'</tbody></table></div>'}
+function table(id,rows,cols,empty='La API no devolvió registros.'){const el=$(id);if(!rows?.length){el.innerHTML=`<div class="empty">${esc(empty)}</div>`;return}el.innerHTML='<div class="tablewrap"><table><thead><tr>'+cols.map(c=>`<th${["Pendientes","En camino","En asistencia"].includes(c.label) ? ' class="contador-centrado"' : ""}>${esc(c.label)}</th>`).join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr>'+cols.map(c=>`<td${["Pendientes","En camino","En asistencia"].includes(c.label) ? ' class="contador-centrado"' : ""}>${c.html?c.html(r,i):esc(typeof c.v==='function'?c.v(r):r[c.k])}</td>`).join('')+'</tr>').join('')+'</tbody></table></div>'}
 function route(k){return S.routes[k]?.path?.trim()||''}
 function subst(s,vars){return s.replace(/\{\{(\w+)\}\}/g,(_,k)=>{const v=vars[k];if(v===undefined)throw Error('Falta el dato requerido: '+k);return typeof v==='number'?String(v):JSON.stringify(String(v))})}
 async function api(k,vars={},extra={}){const r=S.routes[k];if(!r?.path?.trim())throw Error('Ruta de API no configurada para "'+k+'". Ve a API y permisos e introduce la ruta real del backend.');let path=r.path.trim().replace(/\{\{(\w+)\}\}/g,(_,k)=>{
@@ -1202,7 +1202,7 @@ if(arrivalMapCard.style.display!=='none'){
   overlay.appendChild(modal);
   document.body.appendChild(overlay);
 }
-function renderAssist(){
+function renderAssist(){renderDashboardCommandCenter();
 const driverSelect=$('assistDriver');
 if(driverSelect){
  const selectedDriver=driverSelect.value;
@@ -1219,24 +1219,7 @@ if(driverSelect){
   driverSelect.value=selectedDriver;
  }
 }let dateInput=$('assistDate');if(dateInput&&!dateInput.value)dateInput.value=colombiaToday();let selectedDate=dateInput?dateInput.value:colombiaToday();let dailyRows=S.assist.filter(r=>assistRecordDate(r)===selectedDate).sort((a,b)=>new Date(val(a,'solicitada_at','created_at','requested_at')).getTime()-new Date(val(b,'solicitada_at','created_at','requested_at')).getTime());let q=($('assistQ')?.value||'').toLowerCase(),st=$('assistState')?.value||'',driverId=$('assistDriver')?.value||'';
-let rows=dailyRows.filter(r=>(!driverId||String(r.conductor_id??'')===String(driverId))&&JSON.stringify(r).toLowerCase().includes(q)&&(!st||String(r.estado||r.status).toUpperCase()===st));table('assistTable',rows,[{label:'ID',v:r=>r.id},{label:'Técnico',v:r=>val(r,'tecnico_nombre','nombre_tecnico','tecnico_id')},{label:'Dirección',v:r=>val(r,'direccion_tecnico','direccion','address')},{label:'Recurso',v:r=>{let otro=r.recurso_otro;if(otro)return String(otro).trim().toUpperCase();let nombre=val(r,'recurso_nombre','resource','nombre_recurso');if(nombre)return String(nombre).trim().toUpperCase()==='AMBAS'?'AMBAS ESCALERAS':String(nombre).trim().toUpperCase();let id=val(r,'recurso_id');let recurso=S.resources.find(x=>String(x.id)===String(id));return recurso?String(val(recurso,'nombre','nombre_recurso','descripcion')).trim().toUpperCase():(id||'Sin recurso especificado')}},{label:'Ciudad de atención',v:r=>val(r,'ubicacion_nombre','ubicacion_atencion_nombre','assistance_location_name','ciudad_atencion','ciudad','location_name') || 'Sin ciudad registrada'},{label:'Conductor',html:r=>'<span style="white-space:nowrap;word-break:normal;overflow-wrap:normal;display:inline-block">'+esc(val(r,'conductor_nombre','conductor_id'))+'</span>'},{label:'Estado',html:r=>{const estado=String(val(r,'estado','status')).toUpperCase();return ['COMPLETADA','ASIGNADA','EN_CAMINO','EN_ASISTENCIA'].includes(estado)?`<button type="button" class="pill ${estado==='COMPLETADA'?'green':'yellow'}" ${estado==='COMPLETADA'?'data-completed-detail':(estado==='EN_CAMINO'?'data-enroute-detail':(estado==='EN_ASISTENCIA'?'data-assistance-arrival-detail':'data-assigned-detail'))} data-id="${esc(r.id)}" aria-label="Ver detalle de asistencia" style="border:0;cursor:pointer;font:inherit">${esc(String(val(r,'estado','status')).replace(/_/g,' '))}</button>`:pill(val(r,'estado','status'))}},{label:'Creada',v:r=>colombiaDateTime(val(r,'solicitada_at','created_at','requested_at'))},{label:'Acciones',html:r=>`<div class="assist-actions-wrap"><button type="button" class="assist-actions-toggle" data-actions-toggle aria-expanded="false">Acciones <span class="assist-actions-arrow" aria-hidden="true"></span></button><div class="assist-actions-menu" hidden>${!['COMPLETADA','CANCELADA'].includes(String(val(r,'estado','status')).toUpperCase())?'<button type="button" data-act="assign" data-id="'+esc(r.id)+'">Asignar conductor</button>':''}<button type="button" data-act="state" data-id="${esc(r.id)}" data-state="EN_CAMINO">Marcar en camino</button><button type="button" data-act="state" data-id="${esc(r.id)}" data-state="EN_ASISTENCIA">Marcar en asistencia</button><button type="button" data-act="state" data-id="${esc(r.id)}" data-state="COMPLETADA">Completar asistencia</button><div class="assist-actions-divider"></div><button type="button" class="assist-cancel-action" data-act="state" data-id="${esc(r.id)}" data-state="CANCELADA">Cancelar asistencia</button></div></div>`}]);table('recent',dailyRows.slice(0,8),[{label:'Técnico',v:r=>val(r,'tecnico_nombre','tecnico_id')},{label:'Estado',html:r=>pill(r.estado)},{label:'Hora',v:r=>colombiaDateTime(val(r,'solicitada_at','created_at','requested_at'))}]);renderDashboardSummaryCards(dailyRows)}
-function renderDashboardSummaryCards(rows){
- const statusOf=r=>String(r.estado??r.status??'').trim().toUpperCase();
- const counts={NUEVA:0,ASIGNADA:0,EN_CAMINO:0,EN_ASISTENCIA:0,COMPLETADA:0,CANCELADA:0};
- rows.forEach(r=>{const state=statusOf(r);if(Object.prototype.hasOwnProperty.call(counts,state))counts[state]++;else if(state==='ACCEPTED')counts.ASIGNADA++;});
- const statusBox=$('dashboardStatusCards');
- if(statusBox)statusBox.querySelectorAll('[data-status]').forEach(el=>{el.textContent=counts[el.dataset.status]??0;});
- const summary=[
-  {label:'Asistencias registradas',count:rows.length,accent:'#2563eb'},
-  {label:'Asistencias pendientes',count:counts.NUEVA,accent:'#d97706'},
-  {label:'Asistencias en proceso',count:counts.ASIGNADA+counts.EN_CAMINO+counts.EN_ASISTENCIA,accent:'#0891b2'},
-  {label:'Asistencias finalizadas',count:counts.COMPLETADA,accent:'#16a34a'}
- ];
- const box=$('metrics');
- if(!box)return;
- box.innerHTML=summary.map(item=>'<div class="metric" style="border-top-color:'+item.accent+'"><div class="label">'+item.label+'</div><div class="number">'+item.count+'</div></div>').join('');
-}
-/* DRIVER_ASSIST_COUNT_V2 */
+let rows=dailyRows.filter(r=>(!driverId||String(r.conductor_id??'')===String(driverId))&&JSON.stringify(r).toLowerCase().includes(q)&&(!st||String(r.estado||r.status).toUpperCase()===st));table('assistTable',rows,[{label:'ID',v:r=>r.id},{label:'Técnico',v:r=>val(r,'tecnico_nombre','nombre_tecnico','tecnico_id')},{label:'Dirección',v:r=>val(r,'direccion_tecnico','direccion','address')},{label:'Recurso',v:r=>{let otro=r.recurso_otro;if(otro)return String(otro).trim().toUpperCase();let nombre=val(r,'recurso_nombre','resource','nombre_recurso');if(nombre)return String(nombre).trim().toUpperCase()==='AMBAS'?'AMBAS ESCALERAS':String(nombre).trim().toUpperCase();let id=val(r,'recurso_id');let recurso=S.resources.find(x=>String(x.id)===String(id));return recurso?String(val(recurso,'nombre','nombre_recurso','descripcion')).trim().toUpperCase():(id||'Sin recurso especificado')}},{label:'Ciudad de atención',v:r=>val(r,'ubicacion_nombre','ubicacion_atencion_nombre','assistance_location_name','ciudad_atencion','ciudad','location_name') || 'Sin ciudad registrada'},{label:'Conductor',html:r=>'<span style="white-space:nowrap;word-break:normal;overflow-wrap:normal;display:inline-block">'+esc(val(r,'conductor_nombre','conductor_id'))+'</span>'},{label:'Estado',html:r=>{const estado=String(val(r,'estado','status')).toUpperCase();return ['COMPLETADA','ASIGNADA','EN_CAMINO','EN_ASISTENCIA'].includes(estado)?`<button type="button" class="pill ${estado==='COMPLETADA'?'green':'yellow'}" ${estado==='COMPLETADA'?'data-completed-detail':(estado==='EN_CAMINO'?'data-enroute-detail':(estado==='EN_ASISTENCIA'?'data-assistance-arrival-detail':'data-assigned-detail'))} data-id="${esc(r.id)}" aria-label="Ver detalle de asistencia" style="border:0;cursor:pointer;font:inherit">${esc(String(val(r,'estado','status')).replace(/_/g,' '))}</button>`:pill(val(r,'estado','status'))}},{label:'Creada',v:r=>colombiaDateTime(val(r,'solicitada_at','created_at','requested_at'))},{label:'Acciones',html:r=>`<div class="assist-actions-wrap"><button type="button" class="assist-actions-toggle" data-actions-toggle aria-expanded="false">Acciones <span class="assist-actions-arrow" aria-hidden="true"></span></button><div class="assist-actions-menu" hidden>${!['COMPLETADA','CANCELADA'].includes(String(val(r,'estado','status')).toUpperCase())?'<button type="button" data-act="assign" data-id="'+esc(r.id)+'">Asignar conductor</button>':''}<button type="button" data-act="state" data-id="${esc(r.id)}" data-state="EN_CAMINO">Marcar en camino</button><button type="button" data-act="state" data-id="${esc(r.id)}" data-state="EN_ASISTENCIA">Marcar en asistencia</button><button type="button" data-act="state" data-id="${esc(r.id)}" data-state="COMPLETADA">Completar asistencia</button><div class="assist-actions-divider"></div><button type="button" class="assist-cancel-action" data-act="state" data-id="${esc(r.id)}" data-state="CANCELADA">Cancelar asistencia</button></div></div>`}]);table('recent',dailyRows.slice(0,8),[{label:'Técnico',v:r=>val(r,'tecnico_nombre','tecnico_id')},{label:'Estado',html:r=>pill(r.estado)},{label:'Hora',v:r=>colombiaDateTime(val(r,'solicitada_at','created_at','requested_at'))}]);let states=['NUEVA','ASIGNADA','EN_CAMINO','EN_ASISTENCIA','COMPLETADA','CANCELADA'];$('metrics').innerHTML=states.map(st=>`<div class="metric"><div class="label">${st.replace('_',' ')}</div><div class="number">${dailyRows.filter(r=>String(r.estado).toUpperCase()===st).length}</div></div>`).join('')}/* DRIVER_ASSIST_COUNT_V2 */
 function driverAssistCount(r, states) {
     const estados = (Array.isArray(states) ? states : [])
         .map(s => String(s).trim().toUpperCase());
@@ -1304,14 +1287,6 @@ function driverAssistCell(r, states) {
   return active&&(!date||date===colombiaToday());
  };
  put('moving',drivers.filter(routeActive).length);
- const resourceBox=document.querySelector('#commandKpis [data-kpi="resources"]');
- const resourceSub=document.querySelector('#commandKpis [data-kpi-sub="resources"]');
- if(resourceBox){
-  const resources=Array.isArray(S.resources)?S.resources:[];
-  const known=resources.filter(r=>r&&['DISPONIBLE','AVAILABLE','LIBRE'].includes(String(r.estado??r.status??'').trim().toUpperCase()));
-  resourceBox.textContent=resources.length?String(known.length):'—';
-  if(resourceSub)resourceSub.textContent=resources.length?'Unidades disponibles registradas':'Estado no informado por la API';
- }
  const located=drivers.filter(r=>!!coords(r)).length;
  put('gps',located);
  putSub('gps',drivers.length?located+' de '+drivers.length+' conductores':'Sin conductores cargados');
@@ -1422,7 +1397,7 @@ function renderDashboardDrivers(){
   });
  }
 }
-function renderDrivers(){let q=($('driverQ')?.value||'').toLowerCase(),rows=S.drivers.filter(r=>JSON.stringify(r).toLowerCase().includes(q));drawMap('live','liveMap',S.drivers);table('driversTable',rows,[{label:'Conductor',v:r=>val(r,'nombre_completo','nombre','usuario_nombre','usuario_id')},{label:'Estado operativo',html:r=>pill(effectiveDriverStatus(r))},{label:'Ruta',html:r=>{
+function renderDrivers(){renderDashboardCommandCenter();let q=($('driverQ')?.value||'').toLowerCase(),rows=S.drivers.filter(r=>JSON.stringify(r).toLowerCase().includes(q));drawMap('dash','dashMap',S.drivers);drawMap('live','liveMap',S.drivers);table('driversTable',rows,[{label:'Conductor',v:r=>val(r,'nombre_completo','nombre','usuario_nombre','usuario_id')},{label:'Estado operativo',html:r=>pill(effectiveDriverStatus(r))},{label:'Ruta',html:r=>{
 const isPanelAdmin=String(S.user?.rol||'').toUpperCase()==='ADMIN'&&String(S.user?.scope||'').toUpperCase()==='PANEL';
 if(!isPanelAdmin)return '';
 const active=(r.route_active===true||String(r.route_active).toLowerCase()==='true')&&(!r.route_date||colombiaDateKey(r.route_date)===colombiaToday());
@@ -1635,151 +1610,6 @@ function renderHistory(){
       bloques+'</section>';
   }).join('');
 }
-async function loadDashboardKitOverview(){
- const requestsBox=$('dashboardKitRequests');
- const historyBox=$('dashboardKitHistory');
- const pendingCount=$('dashboardKitPendingCount');
- if(!historyBox)return;
- const role=String(S.user?.rol||S.user?.rol_nombre||'').toUpperCase();
- if(!['ADMIN','GESTOR'].includes(role)){
-  if(pendingCount)pendingCount.textContent='Sin acceso';
-  requestsBox.innerHTML='<div class="empty">El resumen de KIT está disponible para perfiles de administración y gestión.</div>';
-  historyBox.innerHTML='<div class="empty">No hay acceso al historial de KIT desde este perfil.</div>';
-  return;
- }
- if(requestsBox)requestsBox.innerHTML='';
- historyBox.innerHTML='<div class="empty">Consultando historial…</div>';
- const drivers=Array.isArray(S.drivers)?S.drivers.filter(d=>d&&d.id!=null):[];
- const inventoryResults=await Promise.allSettled(drivers.map(d=>kitApi('/api/admin/kit/conductores/'+encodeURIComponent(d.id))));
- const inventoryByName=new Map();
- const occupiedDriverNames=new Set();
- let extraAssignedTotal=0;
- let inventoryErrors=0;
- for(let i=0;i<inventoryResults.length;i++){
-  const result=inventoryResults[i];
-  if(result.status!=='fulfilled'){inventoryErrors++;continue;}
-  const driver=drivers[i];
-  const driverName=driver.nombre_completo||driver.nombre||driver.conductor_nombre||'Conductor';
-  const payload=result.value||{};
-  const elements=Array.isArray(payload.elementos)?payload.elementos:[];
-  const units=Array.isArray(payload.unidades)?payload.unidades:[];
-  const extras=Array.isArray(payload.adicionales)?payload.adicionales:[];
-  for(const item of elements){
-   const name=String(item.nombre||'Recurso sin nombre');
-   const key=name.trim().toLocaleUpperCase('es-CO');
-   const current=inventoryByName.get(key)||{nombre:name,cantidad:0,disponibles:0,ocupadas:0,conductores:new Set(),ocupaciones:[]};
-   current.cantidad+=Number(item.cantidad)||0;
-   current.disponibles+=Number(item.disponibles)||0;
-   current.ocupadas+=Number(item.ocupadas)||0;
-   current.conductores.add(driverName);
-   inventoryByName.set(key,current);
-  }
-  for(const unit of units){
-   if(String(unit.unidad_estado||'').toUpperCase()!=='OCUPADA')continue;
-   const name=String(unit.herramienta||'Recurso sin nombre');
-   const key=name.trim().toLocaleUpperCase('es-CO');
-   const current=inventoryByName.get(key)||{nombre:name,cantidad:0,disponibles:0,ocupadas:0,conductores:new Set(),ocupaciones:[]};
-   const number=unit.numero_unidad!=null?'Unidad '+unit.numero_unidad:'Unidad ocupada';
-   const technician=unit.tecnico_nombre?(' · Técnico: '+unit.tecnico_nombre):'';
-   const state=unit.asistencia_estado?(' · Estado: '+String(unit.asistencia_estado).replace(/_/g,' ').toLowerCase()):'';
-   const address=unit.asistencia_direccion?(' · Lugar: '+unit.asistencia_direccion):'';
-   current.ocupaciones.push({conductor:driverName,detalle:number+technician+state+address});
-   occupiedDriverNames.add(driverName);
-   inventoryByName.set(key,current);
-  }
-  for(const extra of extras){
-   if(String(extra.asignacion_estado||'').toUpperCase()!=='ACTIVO')continue;
-   const name=String(extra.herramienta||'Recurso adicional');
-   const key=name.trim().toLocaleUpperCase('es-CO');
-   const current=inventoryByName.get(key)||{nombre:name,cantidad:0,disponibles:0,ocupadas:0,conductores:new Set(),ocupaciones:[]};
-   const qty=Math.max(1,Number(extra.cantidad)||1);
-   const technician=extra.tecnico_nombre?(' · Técnico: '+extra.tecnico_nombre):'';
-   const state=extra.asistencia_estado?(' · Estado: '+String(extra.asistencia_estado).replace(/_/g,' ').toLowerCase()):'';
-   const address=extra.asistencia_direccion?(' · Lugar: '+extra.asistencia_direccion):'';
-   current.cantidad+=qty;
-   current.ocupadas+=qty;
-   extraAssignedTotal+=qty;
-   current.ocupaciones.push({conductor:driverName,detalle:'Recurso adicional · '+qty+' unidad(es)'+technician+state+address});
-   occupiedDriverNames.add(driverName);
-   inventoryByName.set(key,current);
-  }
- }
- const inventory=[...inventoryByName.values()].sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
- const totals=inventory.reduce((acc,item)=>({assigned:acc.assigned+item.cantidad,available:acc.available+item.disponibles,occupied:acc.occupied+item.ocupadas}),{assigned:0,available:0,occupied:0});
- const summary=$('dashboardKitSummary');
- if(summary){
-  const values={resources:inventory.length,assigned:totals.assigned,available:totals.available,occupied:totals.occupied,drivers:occupiedDriverNames.size};
-  summary.querySelectorAll('[data-kit-summary]').forEach(el=>{el.textContent=inventoryErrors?'—':String(values[el.dataset.kitSummary]??0);});
- }
- const inventoryBox=$('dashboardKitInventory');
- if(inventoryBox){
-  inventoryBox.innerHTML=inventory.length
-   ?'<table><thead><tr><th>Recurso</th><th>Unidades asignadas</th><th>Disponibles</th><th>En uso</th><th>Conductores</th><th>Ocupación por conductor</th></tr></thead><tbody>'+inventory.map(x=>{
-      const occupied=x.ocupaciones.length
-       ?x.ocupaciones.map(o=>'<div class="kit-occupancy-row"><strong>'+esc(o.conductor)+'</strong><span>'+esc(o.detalle)+'</span></div>').join('')
-       :'<span class="kit-occupancy-empty">Sin unidades ocupadas</span>';
-      return '<tr><td>'+esc(x.nombre)+'</td><td><strong>'+x.cantidad+'</strong></td><td><span class="ops-state approved">'+x.disponibles+'</span></td><td><span class="ops-state pending">'+x.ocupadas+'</span></td><td>'+x.conductores.size+'</td><td class="kit-occupancy-cell">'+occupied+'</td></tr>';
-    }).join('')+'</tbody></table>'
-   :'<div class="empty">'+(inventoryErrors?'No se pudo consultar el inventario KIT de los conductores.':'No hay recursos KIT asignados a los conductores consultados.')+'</div>';
-  if(inventoryErrors&&inventory.length)inventoryBox.insertAdjacentHTML('beforeend','<div class="hint" style="padding:8px 10px">Algunos conductores no pudieron consultarse; los totales pueden estar incompletos.</div>');
- }
- const historyResult=await Promise.allSettled([kitApi('/api/admin/kit/historial')]).then(x=>x[0]);
- const fecha=value=>{
-  if(!value)return '—';
-  const d=new Date(value);
-  return Number.isNaN(d.getTime())?'—':d.toLocaleString('es-CO',{timeZone:'America/Bogota',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
- };
- const humanDetail=(value,action)=>{
-  let obj=value;
-  if(typeof obj==='string'){try{obj=JSON.parse(obj)}catch{return '<span class="kit-detail-item">'+esc(obj.trim()||'Sin información adicional')+'</span>'}}
-  if(!obj||typeof obj!=='object')return '<span class="kit-detail-item">'+esc(obj==null?'Sin detalle adicional':String(obj))+'</span>';
-  const actionName=String(action||'').toUpperCase();
-  const fields=[];
-  const resource=obj.nombre_recurso||obj.herramienta||obj.recurso||null;
-  if(resource)fields.push(['Recurso',resource]);
-  const unit=obj.numero_unidad??obj.unidad??null;
-  if(unit!==null&&unit!=='')fields.push(['Unidad',unit]);
-  const quantity=obj.cantidad??null;
-  if(quantity!==null&&quantity!=='')fields.push(['Cantidad',quantity]);
-  const state=obj.unidad_estado_final||obj.estado||null;
-  if(state)fields.push(['Estado',String(state).replace(/_/g,' ').toLowerCase()]);
-  let reason=obj.motivo||null;
-  if(reason==='FINALIZACION_ASISTENCIA')reason='Asistencia finalizada';
-  else if(reason==='CANCELADA')reason='Asistencia cancelada';
-  else if(reason==='COMPLETADA')reason='Asistencia completada';
-  if(reason)fields.push(['Motivo',reason]);
-  const note=obj.observacion||obj.nota||null;
-  if(note)fields.push(['Observación',note]);
-  if(!fields.length){
-   const messages={
-    CONDUCTOR_EN_CAMINO_RECOGIDA:'El conductor informó que va en camino a recoger el recurso.',
-    LIBERACION_PENDIENTE_RECOGIDA:'El recurso quedó liberado y pendiente de recogida.'
-   };
-   return '<span class="kit-detail-item">'+esc(messages[actionName]||'Movimiento registrado correctamente.')+'</span>';
-  }
-  return '<div class="kit-detail-list">'+fields.map(([label,val])=>'<span class="kit-detail-item"><b>'+esc(label)+':</b> '+esc(val)+'</span>').join('')+'</div>';
- };
- const actionLabels={
-  RECURSO_RECOGIDO_FISICAMENTE:'Recurso recogido',
-  CONDUCTOR_EN_CAMINO_RECOGIDA:'Conductor va a recoger el recurso',
-  LIBERACION_PENDIENTE_RECOGIDA:'Recurso liberado para recogida',
-  RECURSO_ADICIONAL_OCUPADO:'Recurso adicional asignado',
-  RECURSO_PRINCIPAL_RESERVADO_EN_CAMINO:'Recurso reservado para la asistencia',
-  PRESTAMO_LIBERADO:'Préstamo liberado'
- };
- const humanAction=value=>actionLabels[String(value||'').toUpperCase()]||String(value||'Movimiento registrado').replace(/_/g,' ').toLowerCase().replace(/\\b\\w/g,c=>c.toUpperCase());
- if(historyResult.status==='fulfilled'){
-  const rows=Array.isArray(historyResult.value.historial)?historyResult.value.historial:[];
-  const visible=[...rows].sort((a,b)=>new Date(b.creado_at||0)-new Date(a.creado_at||0)).slice(0,8);
-  historyBox.innerHTML=visible.length
-   ?'<table><thead><tr><th>Fecha</th><th>Conductor</th><th>Qué ocurrió</th><th>Detalle útil</th></tr></thead><tbody>'+visible.map(x=>{
-      return '<tr><td>'+esc(fecha(x.creado_at))+'</td><td>'+esc(x.conductor_nombre||'No identificado')+'</td><td>'+esc(humanAction(x.accion))+'</td><td>'+humanDetail(x.detalle,x.accion)+'</td></tr>';
-    }).join('')+'</tbody></table>'
-   :'<div class="empty">No hay movimientos de KIT registrados.</div>';
- }else{
-  historyBox.innerHTML='<div class="empty">No se pudo consultar el historial: '+esc(historyResult.reason?.message||'Error de conexión')+'</div>';
- }
-}
 async function refreshAll(){
  startRealtime();
  $('notice').classList.add('hidden');
@@ -1817,7 +1647,7 @@ async function refreshAll(){
    console.warn(marcadorError);
   }
   const errors=[...resultados.filter(Boolean),...(marcadorError?[marcadorError]:[])];
- await loadDashboardKitOverview();
+ renderDashboardCommandCenter();
  $('apiStatus').textContent=errors.length?'API con errores':'Consultas finalizadas';
  $('apiDot').style.background=errors.length?'#dc2626':'#16a34a';
  if(errors.length)note(errors.join('\n'),true);
@@ -2304,7 +2134,7 @@ function renderKitAdminDriverSelector(){
     $('kitStandardTable').textContent='';
   }
   kitLoadRequests();
-}function showPage(k){document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));$('page-'+k).classList.add('active');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===k));$('pageTitle').textContent=titles[k];if(k==='kitInventory')renderKitAdminDriverSelector();if(k==='map')setTimeout(()=>{S.maps.live?.invalidateSize();drawMap('live','liveMap',S.drivers)},100);}
+}function showPage(k){document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));$('page-'+k).classList.add('active');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===k));$('pageTitle').textContent=titles[k];if(k==='kitInventory')renderKitAdminDriverSelector();if(k==='map')setTimeout(()=>{S.maps.live?.invalidateSize();drawMap('live','liveMap',S.drivers)},100);if(k==='dashboard')setTimeout(()=>{S.maps.dash?.invalidateSize();drawMap('dash','dashMap',S.drivers)},100)}
 function professionalPasswordPrompt() {
   return new Promise(resolve => {
     const overlay = document.createElement('div');
