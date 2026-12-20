@@ -2772,7 +2772,7 @@ function buildRouteForm(){ $('routesForm').innerHTML=configKeys.map(([k,l])=>`<l
 buildRouteForm();
 $('saveRoutes').onclick=()=>{try{document.querySelectorAll('[data-route]').forEach(e=>S.routes[e.dataset.route].path=e.value.trim());document.querySelectorAll('[data-method]').forEach(e=>S.routes[e.dataset.method].method=e.value);document.querySelectorAll('[data-body]').forEach(e=>S.routes[e.dataset.body].body=e.value);persistSavedConfig();$('settingsResult').textContent='Configuración guardada en este navegador y aplicada a la sesión.';$('sessionInfo').textContent=JSON.stringify({usuario:S.user,base:S.base,rutas:Object.fromEntries(Object.entries(S.routes).map(([k,v])=>[k,v]))},null,2);toast('Configuración guardada')}catch(e){$('settingsResult').textContent='No se pudo guardar: '+e.message;alert('No se pudo guardar la configuración en este navegador.')}};
 $('probeApi').onclick=async()=>{try{let d=await api('resources');$('settingsResult').textContent='La ruta de recursos respondió. Registros: '+arr(d).length;toast('API responde')}catch(e){$('settingsResult').textContent=e.message}};
-$('createUser').onclick=()=>openModal('Crear usuario','createUser',[['cedula','Cédula','text'],['nombre_completo','Nombre completo','text'],['rol_id','Rol','selectRole'],['sede_id','Sede','selectSites']]);
+$('createUser').onclick=()=>openModal('Crear usuario','createUser',[['cedula','Cédula','text'],['nombre_completo','Nombre completo','text'],['telefono','Número de teléfono','tel'],['rol_id','Rol','selectRole'],['sede_id','Sede','selectSites']]);
 $('createVehicle').onclick=()=>openModal('Crear vehículo','createVehicle',[['placa','Placa','text'],['tipo','Tipo','text'],['marca','Marca','text'],['modelo','Modelo','text'],['sede_id','ID sede','number']]);
 function openModal(title,key,fields){
   $('modalTitle').textContent=title;
@@ -4084,6 +4084,7 @@ try {
             <thead><tr>
               <th style="text-align:left;padding:6px">Cédula</th>
               <th style="text-align:left;padding:6px">Nombre</th>
+              <th style="text-align:left;padding:6px">Teléfono</th>
               <th style="text-align:left;padding:6px">Rol</th>
               <th style="text-align:left;padding:6px">Sede</th>
               <th style="text-align:left;padding:6px">Validación</th>
@@ -4126,7 +4127,7 @@ try {
 
       filas.slice(0, 2000).forEach(f => {
         const tr = document.createElement('tr');
-        [f.cedula, f.nombre, f.rol, f.sede, f.error || 'Válido'].forEach(valor => {
+        [f.cedula, f.nombre, f.telefono, f.rol, f.sede, f.error || 'Válido'].forEach(valor => {
           const td = document.createElement('td');
           td.textContent = String(valor ?? '');
           td.style.cssText = 'padding:6px;border-bottom:1px solid #ddd';
@@ -4152,14 +4153,15 @@ try {
       filas = datos.map((obj, indice) => {
         const cedula = String(obtenerFila(obj, ['cedula', 'documento', 'identificacion']) ?? '').trim();
         const nombre = String(obtenerFila(obj, ['nombre_completo', 'nombre completo', 'nombre']) ?? '').trim();
+        const telefono = String(obtenerFila(obj, ['telefono', 'teléfono', 'celular', 'movil', 'móvil', 'numero de telefono', 'numero telefono']) ?? '').trim();
         const rolTexto = String(obtenerFila(obj, ['rol_id', 'rol id', 'rol']) ?? '').trim();
         const sedeTexto = String(obtenerFila(obj, ['sede_id', 'sede id', 'sede']) ?? '').trim();
         const rol = Number(rolTexto);
         const sede = Number(sedeTexto);
         let error = '';
 
-        if (!cedula || !nombre || !rolTexto || !sedeTexto) {
-          error = 'Faltan campos obligatorios';
+        if (!cedula || !nombre || !telefono || !rolTexto || !sedeTexto) {
+          error = 'Faltan campos obligatorios (incluido teléfono)';
         } else if (![1, 3, 4].includes(rol)) {
           error = 'rol_id debe ser 1, 3 o 4';
         } else if (!Number.isInteger(sede) || sede <= 0) {
@@ -4169,7 +4171,7 @@ try {
         }
 
         vistas.add(cedula);
-        return { fila: indice + 2, cedula, nombre, rol, sede, error };
+        return { fila: indice + 2, cedula, nombre, telefono, rol, sede, error };
       });
 
       dibujarFilas();
@@ -4220,6 +4222,7 @@ try {
             nombre: obtenerFila(obj, ['nombre_completo', 'nombre']),
             rol: obtenerFila(obj, ['rol_id']),
             sede: obtenerFila(obj, ['sede_id']),
+            telefono: obtenerFila(obj, ['telefono', 'teléfono', 'celular']),
             error: 'Supera el límite de 2000 filas'
           }));
           dibujarFilas();
@@ -4319,6 +4322,7 @@ try {
             body: JSON.stringify({
               cedula: f.cedula,
               nombre_completo: f.nombre,
+              telefono: f.telefono,
               rol_id: f.rol,
               sede_id: f.sede
             })
