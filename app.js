@@ -2588,7 +2588,8 @@ async function openDriverKit(conductorId){
        const estado=String(valor||'SIN ESTADO').toUpperCase();
        const fondo=estado==='DISPONIBLE'?'#dcfce7':estado==='OCUPADA'?'#ffedd5':estado==='INACTIVA'?'#e2e8f0':'#f1f5f9';
        const color=estado==='DISPONIBLE'?'#166534':estado==='OCUPADA'?'#9a3412':'#475569';
-       return '<span style="display:inline-block;padding:5px 9px;border-radius:20px;background:'+fondo+';color:'+color+';font-size:11px;font-weight:800">'+esc(estado.replace(/_/g,' '))+'</span>';
+       const etiqueta=estado==='OCUPADA'?'EN USO':estado.replace(/_/g,' ');
+       return '<span style="display:inline-block;padding:5px 9px;border-radius:20px;background:'+fondo+';color:'+color+';font-size:11px;font-weight:800">'+esc(etiqueta)+'</span>';
      };
 
      const adicionales=Array.isArray(inventario.adicionales)?inventario.adicionales:[];
