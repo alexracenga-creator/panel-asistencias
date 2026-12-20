@@ -4620,6 +4620,35 @@
     height: 15px !important;
 }
 </style><link rel="preload" as="image" href="asistencias-portada.webp">
+
+<style id="PANEL3_INDICADORES_ASISTENCIAS_V1">
+#page-dashboard .metrics{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important}
+#page-dashboard .metric{min-height:112px;border-top-width:4px!important;border-radius:15px!important;padding:19px!important;box-shadow:0 5px 18px rgba(25,50,85,.07)!important}
+#page-dashboard .metric .label{font-size:12px!important;letter-spacing:0!important;text-transform:none!important;color:#526781!important}
+#page-dashboard .metric .number{font-size:clamp(27px,2.5vw,36px)!important;color:#142c4c!important}
+@media(max-width:760px){#page-dashboard .metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}}
+</style>
+<style id="DASHBOARD_GESTOR_OPERATIVO_V2">
+#page-dashboard .ops-dashboard-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:15px;align-items:start;margin-top:15px}
+#page-dashboard .ops-dashboard-panel{min-width:0;padding:clamp(15px,1.5vw,22px);border:1px solid #dce5f0;border-radius:15px;background:#fff;box-shadow:0 4px 16px rgba(25,50,85,.055)}
+#page-dashboard .ops-panel-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+#page-dashboard .ops-panel-heading h3{margin:3px 0 0;color:#183657;font-size:17px;font-weight:800}
+#page-dashboard .ops-eyebrow{color:#66809e;font-size:10px;font-weight:850;letter-spacing:.11em}
+#page-dashboard .ops-panel-note{color:#718198;font-size:11px;font-weight:600;text-align:right}
+#page-dashboard .ops-count{display:inline-flex;align-items:center;justify-content:center;min-width:30px;min-height:28px;padding:4px 10px;border-radius:20px;background:#fff3d6;color:#8a5200;font-size:12px;font-weight:850;white-space:nowrap}
+#page-dashboard .ops-feed{overflow:auto}
+#page-dashboard .ops-feed table{width:100%;min-width:0;border-collapse:collapse}
+#page-dashboard .ops-feed th{padding:10px 9px;background:#f1f5fa;color:#536780;font-size:10px;font-weight:850;text-transform:uppercase;letter-spacing:.045em;text-align:left;white-space:nowrap}
+#page-dashboard .ops-feed td{padding:11px 9px;border-bottom:1px solid #edf1f6;color:#304761;font-size:12px;font-weight:550;vertical-align:middle}
+#page-dashboard .ops-feed tr:last-child td{border-bottom:0}
+#page-dashboard .ops-state{display:inline-flex;padding:4px 8px;border-radius:20px;background:#edf2f7;color:#475569;font-size:10px;font-weight:850;white-space:nowrap}
+#page-dashboard .ops-state.pending{background:#fff1d6;color:#945600}
+#page-dashboard .ops-state.approved{background:#dcfce7;color:#166534}
+#page-dashboard .ops-state.rejected{background:#fee2e2;color:#991b1b}
+#page-dashboard .ops-history-panel{margin-top:15px}
+@media(max-width:900px){#page-dashboard .ops-dashboard-grid{grid-template-columns:1fr}}
+@media(max-width:560px){#page-dashboard .ops-panel-heading{align-items:flex-start;flex-direction:column}#page-dashboard .ops-panel-note{text-align:left}#page-dashboard .ops-feed table{min-width:480px}#page-dashboard .ops-dashboard-panel{padding:13px}}
+</style>
 </head><body>
 <section id="login" class="login"><div class="login-art"><img src="asistencias-portada.webp" alt="Asistencias: técnico, conductor y seguimiento GPS"></div><div class="loginbox"><h1>Bienvenido</h1><p class="muted">Inicia sesión para acceder al panel de control</p><form id="loginForm"><label class="field">Cédula<input id="cedula" required autocomplete="username"></label><label class="field">Contraseña<input id="password" type="password" required autocomplete="current-password"></label><label class="field">URL base del backend<input id="apiBase" type="text" value="https://asistencias-backend-production-813270db.up.railway.app" readonly disabled tabindex="-1" aria-readonly="true" autocomplete="off" style="pointer-events:none;user-select:none;"></label><button style="width:100%;margin-top:10px">Iniciar sesión</button></form><p id="loginError" class="hint"></p></div></section>
 <div id="shell" class="shell hidden"><aside class="sidebar"><div class="brand">ASISTENCIAS<small>Panel de operación</small></div><nav id="nav" class="nav">
@@ -4647,32 +4676,18 @@
 </details>
 </nav><div class="sidefoot"><div id="userLabel" class="hint" style="color:#dbe5f6"></div><button id="logout" class="secondary" style="width:100%;margin-top:10px">Cerrar sesión</button></div></aside>
 <main class="main"><header class="top"><h2 id="pageTitle">Dashboard operativo</h2><div class="topright"><span class="status"><i class="dot" id="apiDot"></i><span id="apiStatus">API pendiente</span></span><button id="refresh" class="secondary">Actualizar</button></div></header><div class="content"><div id="notice" class="alert hidden"></div>
-<section id="page-dashboard" class="page active"><div class="command-hero">
- <div class="command-hero-copy"><span class="command-eyebrow">CENTRO DE CONTROL</span><h2>Resumen operativo</h2><p>Supervisa asistencias, disponibilidad de conductores y actividad GPS desde un solo lugar.</p></div>
- <div class="command-live"><span class="command-live-dot"></span><span>Datos conectados al sistema</span></div>
-</div><div class="metrics" id="metrics"></div><div class="command-kpis" id="commandKpis" aria-live="polite">
- <article class="command-kpi"><span class="command-kpi-icon">↗</span><div><small>Conductores en ruta</small><strong data-kpi="moving">—</strong><em>Con ruta activa hoy</em></div></article>
- <article class="command-kpi"><span class="command-kpi-icon">⌖</span><div><small>Conductores con GPS</small><strong data-kpi="gps">—</strong><em data-kpi-sub="gps">Ubicación recibida</em></div></article>
- <article class="command-kpi"><span class="command-kpi-icon">＋</span><div><small>Asistencias sin asignar</small><strong data-kpi="unassigned">—</strong><em>Esperando conductor</em></div></article>
- <article class="command-kpi"><span class="command-kpi-icon">◷</span><div><small>Asistencias en curso</small><strong data-kpi="inprogress">—</strong><em>Asignadas, en camino o atención</em></div></article>
-</div><div class="twocol"><div class="panel"><h3>Asistencias recientes</h3><div id="recent"></div></div><div class="panel"><h3>Mapa operativo GPS</h3><div id="dashMap" class="map"></div><p class="hint">Solo se dibujan coordenadas recibidas de la API.</p></div></div><div class="panel" style="margin-top:14px"><h3>Estado de conductores</h3><div id="dashboardDriverTools">
- <input id="dashboardDriverSearch" type="search" placeholder="Buscar conductor...">
- <select id="dashboardDriverState">
-  <option value="all">Todos los estados</option>
-  <option value="available">Disponible</option>
-  <option value="lunch">En almuerzo</option>
-  <option value="busy">Ocupado</option>
-  <option value="unavailable">No disponible</option>
-  <option value="offline">Ruta desactivada</option>
- </select>
- 
- <select id="dashboardDriverOrder">
-  <option value="available">Disponibilidad primero</option>
-  <option value="name">Orden alfabético</option>
- </select>
-</div>
-<div id="dashboardDriverMetrics"></div>
-<div id="driverSummary"></div></div></section>
+<section id="page-dashboard" class="page active">
+ <div class="command-hero">
+  <div class="command-hero-copy"><span class="command-eyebrow">CENTRO DE CONTROL</span><h2>Panel de gestión operativa</h2><p>Prioridades de asistencia, solicitudes de KIT y movimientos recientes para orientar el trabajo del gestor.</p></div>
+  <div class="command-live"><span class="command-live-dot"></span><span>Información consultada desde el sistema</span></div>
+ </div>
+ <div class="metrics" id="metrics"></div>
+ <div class="ops-dashboard-grid">
+  <div class="panel ops-dashboard-panel"><div class="ops-panel-heading"><div><span class="ops-eyebrow">SEGUIMIENTO</span><h3>Asistencias recientes</h3></div><span class="ops-panel-note">Registros del día seleccionado</span></div><div id="recent"></div></div>
+  <div class="panel ops-dashboard-panel"><div class="ops-panel-heading"><div><span class="ops-eyebrow">RECURSOS</span><h3>Solicitudes de KIT</h3></div><span id="dashboardKitPendingCount" class="ops-count">Consultando…</span></div><div id="dashboardKitRequests" class="ops-feed"><div class="empty">Consultando solicitudes registradas…</div></div></div>
+ </div>
+ <div class="panel ops-dashboard-panel ops-history-panel"><div class="ops-panel-heading"><div><span class="ops-eyebrow">TRAZABILIDAD</span><h3>Últimos movimientos del KIT</h3></div><span class="ops-panel-note">Movimientos registrados por el sistema</span></div><div id="dashboardKitHistory" class="ops-feed"><div class="empty">Consultando historial…</div></div></div>
+</section>
 <section id="page-assistances" class="page"><div class="toolbar"><label>Fecha de asistencia<input type="date" id="assistDate"></label><button id="assistToday" class="secondary" type="button">Hoy</button><input id="assistQ" placeholder="Buscar asistencia, técnico, conductor"><select id="assistState"><option value="">Todos los estados</option><option>NUEVA</option><option>ASIGNADA</option><option value="ACCEPTED">ACEPTADA</option><option value="EN_CAMINO">EN CAMINO</option><option value="EN_ASISTENCIA">EN ASISTENCIA</option><option>COMPLETADA</option><option>CANCELADA</option></select><select id="assistDriver"><option value="">Todos los conductores</option></select><button id="reloadAssist" class="secondary">Recargar</button></div><div id="assistTable"></div></section>
 <section id="page-map" class="page">
  <div class="gps-map-layout">

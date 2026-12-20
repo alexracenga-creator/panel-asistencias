@@ -1202,7 +1202,7 @@ if(arrivalMapCard.style.display!=='none'){
   overlay.appendChild(modal);
   document.body.appendChild(overlay);
 }
-function renderAssist(){renderDashboardCommandCenter();
+function renderAssist(){
 const driverSelect=$('assistDriver');
 if(driverSelect){
  const selectedDriver=driverSelect.value;
@@ -1219,7 +1219,7 @@ if(driverSelect){
   driverSelect.value=selectedDriver;
  }
 }let dateInput=$('assistDate');if(dateInput&&!dateInput.value)dateInput.value=colombiaToday();let selectedDate=dateInput?dateInput.value:colombiaToday();let dailyRows=S.assist.filter(r=>assistRecordDate(r)===selectedDate).sort((a,b)=>new Date(val(a,'solicitada_at','created_at','requested_at')).getTime()-new Date(val(b,'solicitada_at','created_at','requested_at')).getTime());let q=($('assistQ')?.value||'').toLowerCase(),st=$('assistState')?.value||'',driverId=$('assistDriver')?.value||'';
-let rows=dailyRows.filter(r=>(!driverId||String(r.conductor_id??'')===String(driverId))&&JSON.stringify(r).toLowerCase().includes(q)&&(!st||String(r.estado||r.status).toUpperCase()===st));table('assistTable',rows,[{label:'ID',v:r=>r.id},{label:'Técnico',v:r=>val(r,'tecnico_nombre','nombre_tecnico','tecnico_id')},{label:'Dirección',v:r=>val(r,'direccion_tecnico','direccion','address')},{label:'Recurso',v:r=>{let otro=r.recurso_otro;if(otro)return String(otro).trim().toUpperCase();let nombre=val(r,'recurso_nombre','resource','nombre_recurso');if(nombre)return String(nombre).trim().toUpperCase()==='AMBAS'?'AMBAS ESCALERAS':String(nombre).trim().toUpperCase();let id=val(r,'recurso_id');let recurso=S.resources.find(x=>String(x.id)===String(id));return recurso?String(val(recurso,'nombre','nombre_recurso','descripcion')).trim().toUpperCase():(id||'Sin recurso especificado')}},{label:'Ciudad de atención',v:r=>val(r,'ubicacion_nombre','ubicacion_atencion_nombre','assistance_location_name','ciudad_atencion','ciudad','location_name') || 'Sin ciudad registrada'},{label:'Conductor',html:r=>'<span style="white-space:nowrap;word-break:normal;overflow-wrap:normal;display:inline-block">'+esc(val(r,'conductor_nombre','conductor_id'))+'</span>'},{label:'Estado',html:r=>{const estado=String(val(r,'estado','status')).toUpperCase();return ['COMPLETADA','ASIGNADA','EN_CAMINO','EN_ASISTENCIA'].includes(estado)?`<button type="button" class="pill ${estado==='COMPLETADA'?'green':'yellow'}" ${estado==='COMPLETADA'?'data-completed-detail':(estado==='EN_CAMINO'?'data-enroute-detail':(estado==='EN_ASISTENCIA'?'data-assistance-arrival-detail':'data-assigned-detail'))} data-id="${esc(r.id)}" aria-label="Ver detalle de asistencia" style="border:0;cursor:pointer;font:inherit">${esc(String(val(r,'estado','status')).replace(/_/g,' '))}</button>`:pill(val(r,'estado','status'))}},{label:'Creada',v:r=>colombiaDateTime(val(r,'solicitada_at','created_at','requested_at'))},{label:'Acciones',html:r=>`<div class="assist-actions-wrap"><button type="button" class="assist-actions-toggle" data-actions-toggle aria-expanded="false">Acciones <span class="assist-actions-arrow" aria-hidden="true"></span></button><div class="assist-actions-menu" hidden>${!['COMPLETADA','CANCELADA'].includes(String(val(r,'estado','status')).toUpperCase())?'<button type="button" data-act="assign" data-id="'+esc(r.id)+'">Asignar conductor</button>':''}<button type="button" data-act="state" data-id="${esc(r.id)}" data-state="EN_CAMINO">Marcar en camino</button><button type="button" data-act="state" data-id="${esc(r.id)}" data-state="EN_ASISTENCIA">Marcar en asistencia</button><button type="button" data-act="state" data-id="${esc(r.id)}" data-state="COMPLETADA">Completar asistencia</button><div class="assist-actions-divider"></div><button type="button" class="assist-cancel-action" data-act="state" data-id="${esc(r.id)}" data-state="CANCELADA">Cancelar asistencia</button></div></div>`}]);table('recent',dailyRows.slice(0,8),[{label:'Técnico',v:r=>val(r,'tecnico_nombre','tecnico_id')},{label:'Estado',html:r=>pill(r.estado)},{label:'Hora',v:r=>colombiaDateTime(val(r,'solicitada_at','created_at','requested_at'))}]);let states=['NUEVA','ASIGNADA','EN_CAMINO','EN_ASISTENCIA','COMPLETADA','CANCELADA'];$('metrics').innerHTML=states.map(st=>`<div class="metric"><div class="label">${st.replace('_',' ')}</div><div class="number">${dailyRows.filter(r=>String(r.estado).toUpperCase()===st).length}</div></div>`).join('')}/* DRIVER_ASSIST_COUNT_V2 */
+let rows=dailyRows.filter(r=>(!driverId||String(r.conductor_id??'')===String(driverId))&&JSON.stringify(r).toLowerCase().includes(q)&&(!st||String(r.estado||r.status).toUpperCase()===st));table('assistTable',rows,[{label:'ID',v:r=>r.id},{label:'Técnico',v:r=>val(r,'tecnico_nombre','nombre_tecnico','tecnico_id')},{label:'Dirección',v:r=>val(r,'direccion_tecnico','direccion','address')},{label:'Recurso',v:r=>{let otro=r.recurso_otro;if(otro)return String(otro).trim().toUpperCase();let nombre=val(r,'recurso_nombre','resource','nombre_recurso');if(nombre)return String(nombre).trim().toUpperCase()==='AMBAS'?'AMBAS ESCALERAS':String(nombre).trim().toUpperCase();let id=val(r,'recurso_id');let recurso=S.resources.find(x=>String(x.id)===String(id));return recurso?String(val(recurso,'nombre','nombre_recurso','descripcion')).trim().toUpperCase():(id||'Sin recurso especificado')}},{label:'Ciudad de atención',v:r=>val(r,'ubicacion_nombre','ubicacion_atencion_nombre','assistance_location_name','ciudad_atencion','ciudad','location_name') || 'Sin ciudad registrada'},{label:'Conductor',html:r=>'<span style="white-space:nowrap;word-break:normal;overflow-wrap:normal;display:inline-block">'+esc(val(r,'conductor_nombre','conductor_id'))+'</span>'},{label:'Estado',html:r=>{const estado=String(val(r,'estado','status')).toUpperCase();return ['COMPLETADA','ASIGNADA','EN_CAMINO','EN_ASISTENCIA'].includes(estado)?`<button type="button" class="pill ${estado==='COMPLETADA'?'green':'yellow'}" ${estado==='COMPLETADA'?'data-completed-detail':(estado==='EN_CAMINO'?'data-enroute-detail':(estado==='EN_ASISTENCIA'?'data-assistance-arrival-detail':'data-assigned-detail'))} data-id="${esc(r.id)}" aria-label="Ver detalle de asistencia" style="border:0;cursor:pointer;font:inherit">${esc(String(val(r,'estado','status')).replace(/_/g,' '))}</button>`:pill(val(r,'estado','status'))}},{label:'Creada',v:r=>colombiaDateTime(val(r,'solicitada_at','created_at','requested_at'))},{label:'Acciones',html:r=>`<div class="assist-actions-wrap"><button type="button" class="assist-actions-toggle" data-actions-toggle aria-expanded="false">Acciones <span class="assist-actions-arrow" aria-hidden="true"></span></button><div class="assist-actions-menu" hidden>${!['COMPLETADA','CANCELADA'].includes(String(val(r,'estado','status')).toUpperCase())?'<button type="button" data-act="assign" data-id="'+esc(r.id)+'">Asignar conductor</button>':''}<button type="button" data-act="state" data-id="${esc(r.id)}" data-state="EN_CAMINO">Marcar en camino</button><button type="button" data-act="state" data-id="${esc(r.id)}" data-state="EN_ASISTENCIA">Marcar en asistencia</button><button type="button" data-act="state" data-id="${esc(r.id)}" data-state="COMPLETADA">Completar asistencia</button><div class="assist-actions-divider"></div><button type="button" class="assist-cancel-action" data-act="state" data-id="${esc(r.id)}" data-state="CANCELADA">Cancelar asistencia</button></div></div>`}]);table('recent',dailyRows.slice(0,8),[{label:'Técnico',v:r=>val(r,'tecnico_nombre','tecnico_id')},{label:'Estado',html:r=>pill(r.estado)},{label:'Hora',v:r=>colombiaDateTime(val(r,'solicitada_at','created_at','requested_at'))}]);const statusOf=r=>String(r.estado??r.status??'').trim().toUpperCase();const summary=[{label:'Asistencias registradas',count:dailyRows.length,accent:'#2563eb'},{label:'Asistencias pendientes',count:dailyRows.filter(r=>statusOf(r)==='NUEVA').length,accent:'#d97706'},{label:'Asistencias en proceso',count:dailyRows.filter(r=>['ASIGNADA','EN_CAMINO','EN_ASISTENCIA'].includes(statusOf(r))).length,accent:'#0891b2'},{label:'Asistencias finalizadas',count:dailyRows.filter(r=>statusOf(r)==='COMPLETADA').length,accent:'#16a34a'}];$('metrics').innerHTML=summary.map(item=>`<div class="metric" style="border-top-color:${item.accent}"><div class="label">${item.label}</div><div class="number">${item.count}</div></div>`).join('')}/* DRIVER_ASSIST_COUNT_V2 */
 function driverAssistCount(r, states) {
     const estados = (Array.isArray(states) ? states : [])
         .map(s => String(s).trim().toUpperCase());
@@ -1397,7 +1397,7 @@ function renderDashboardDrivers(){
   });
  }
 }
-function renderDrivers(){renderDashboardCommandCenter();let q=($('driverQ')?.value||'').toLowerCase(),rows=S.drivers.filter(r=>JSON.stringify(r).toLowerCase().includes(q));drawMap('dash','dashMap',S.drivers);drawMap('live','liveMap',S.drivers);table('driversTable',rows,[{label:'Conductor',v:r=>val(r,'nombre_completo','nombre','usuario_nombre','usuario_id')},{label:'Estado operativo',html:r=>pill(effectiveDriverStatus(r))},{label:'Ruta',html:r=>{
+function renderDrivers(){let q=($('driverQ')?.value||'').toLowerCase(),rows=S.drivers.filter(r=>JSON.stringify(r).toLowerCase().includes(q));drawMap('live','liveMap',S.drivers);table('driversTable',rows,[{label:'Conductor',v:r=>val(r,'nombre_completo','nombre','usuario_nombre','usuario_id')},{label:'Estado operativo',html:r=>pill(effectiveDriverStatus(r))},{label:'Ruta',html:r=>{
 const isPanelAdmin=String(S.user?.rol||'').toUpperCase()==='ADMIN'&&String(S.user?.scope||'').toUpperCase()==='PANEL';
 if(!isPanelAdmin)return '';
 const active=(r.route_active===true||String(r.route_active).toLowerCase()==='true')&&(!r.route_date||colombiaDateKey(r.route_date)===colombiaToday());
@@ -1610,6 +1610,61 @@ function renderHistory(){
       bloques+'</section>';
   }).join('');
 }
+async function loadDashboardKitOverview(){
+ const requestsBox=$('dashboardKitRequests');
+ const historyBox=$('dashboardKitHistory');
+ const pendingCount=$('dashboardKitPendingCount');
+ if(!requestsBox||!historyBox)return;
+ const role=String(S.user?.rol||S.user?.rol_nombre||'').toUpperCase();
+ if(!['ADMIN','GESTOR'].includes(role)){
+  if(pendingCount)pendingCount.textContent='Sin acceso';
+  requestsBox.innerHTML='<div class="empty">El resumen de KIT está disponible para perfiles de administración y gestión.</div>';
+  historyBox.innerHTML='<div class="empty">No hay acceso al historial de KIT desde este perfil.</div>';
+  return;
+ }
+ requestsBox.innerHTML='<div class="empty">Consultando solicitudes registradas…</div>';
+ historyBox.innerHTML='<div class="empty">Consultando historial…</div>';
+ const [requestsResult,historyResult]=await Promise.allSettled([
+  kitApi('/api/admin/kit/solicitudes'),
+  kitApi('/api/admin/kit/historial')
+ ]);
+ const fecha=value=>{
+  if(!value)return '—';
+  const d=new Date(value);
+  return Number.isNaN(d.getTime())?'—':d.toLocaleString('es-CO',{timeZone:'America/Bogota',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+ };
+ if(requestsResult.status==='fulfilled'){
+  const rows=Array.isArray(requestsResult.value.solicitudes)?requestsResult.value.solicitudes:[];
+  const pending=rows.filter(x=>String(x.estado||'').trim().toUpperCase()==='PENDIENTE');
+  if(pendingCount)pendingCount.textContent=pending.length+' pendiente'+(pending.length===1?'':'s');
+  const visible=[...rows].sort((a,b)=>new Date(b.creado_at||0)-new Date(a.creado_at||0)).slice(0,7);
+  requestsBox.innerHTML=visible.length
+   ?'<table><thead><tr><th>Fecha</th><th>Conductor / técnico</th><th>Recurso</th><th>Estado</th></tr></thead><tbody>'+visible.map(x=>{
+      const state=String(x.estado||'SIN ESTADO').trim().toUpperCase();
+      const cls=state==='PENDIENTE'?'pending':state==='AUTORIZADA'?'approved':state==='RECHAZADA'?'rejected':'';
+      return '<tr><td>'+esc(fecha(x.creado_at))+'</td><td>'+esc(x.conductor_nombre||'Sin conductor')+'<div class="hint">'+esc(x.tecnico_nombre||'Sin técnico')+'</div></td><td>'+esc(x.nombre_herramienta||'Sin recurso')+'</td><td><span class="ops-state '+cls+'">'+esc(state.replace(/_/g,' '))+'</span></td></tr>';
+    }).join('')+'</tbody></table>'
+   :'<div class="empty">No hay solicitudes de KIT registradas.</div>';
+ }else{
+  if(pendingCount)pendingCount.textContent='No disponible';
+  requestsBox.innerHTML='<div class="empty">No se pudieron consultar las solicitudes: '+esc(requestsResult.reason?.message||'Error de conexión')+'</div>';
+ }
+ if(historyResult.status==='fulfilled'){
+  const rows=Array.isArray(historyResult.value.historial)?historyResult.value.historial:[];
+  const visible=[...rows].sort((a,b)=>new Date(b.creado_at||0)-new Date(a.creado_at||0)).slice(0,8);
+  historyBox.innerHTML=visible.length
+   ?'<table><thead><tr><th>Fecha</th><th>Conductor</th><th>Movimiento</th><th>Detalle</th></tr></thead><tbody>'+visible.map(x=>{
+      let detail='—';
+      if(x.detalle!==undefined&&x.detalle!==null){
+       try{detail=typeof x.detalle==='string'?x.detalle:JSON.stringify(x.detalle)}catch{detail='Detalle registrado'}
+      }
+      return '<tr><td>'+esc(fecha(x.creado_at))+'</td><td>'+esc(x.conductor_nombre||'—')+'</td><td>'+esc(x.accion||'Movimiento')+'</td><td>'+esc(detail)+'</td></tr>';
+    }).join('')+'</tbody></table>'
+   :'<div class="empty">No hay movimientos de KIT registrados.</div>';
+ }else{
+  historyBox.innerHTML='<div class="empty">No se pudo consultar el historial: '+esc(historyResult.reason?.message||'Error de conexión')+'</div>';
+ }
+}
 async function refreshAll(){
  startRealtime();
  $('notice').classList.add('hidden');
@@ -1647,7 +1702,7 @@ async function refreshAll(){
    console.warn(marcadorError);
   }
   const errors=[...resultados.filter(Boolean),...(marcadorError?[marcadorError]:[])];
- renderDashboardCommandCenter();
+ await loadDashboardKitOverview();
  $('apiStatus').textContent=errors.length?'API con errores':'Consultas finalizadas';
  $('apiDot').style.background=errors.length?'#dc2626':'#16a34a';
  if(errors.length)note(errors.join('\n'),true);
@@ -2134,7 +2189,7 @@ function renderKitAdminDriverSelector(){
     $('kitStandardTable').textContent='';
   }
   kitLoadRequests();
-}function showPage(k){document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));$('page-'+k).classList.add('active');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===k));$('pageTitle').textContent=titles[k];if(k==='kitInventory')renderKitAdminDriverSelector();if(k==='map')setTimeout(()=>{S.maps.live?.invalidateSize();drawMap('live','liveMap',S.drivers)},100);if(k==='dashboard')setTimeout(()=>{S.maps.dash?.invalidateSize();drawMap('dash','dashMap',S.drivers)},100)}
+}function showPage(k){document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));$('page-'+k).classList.add('active');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===k));$('pageTitle').textContent=titles[k];if(k==='kitInventory')renderKitAdminDriverSelector();if(k==='map')setTimeout(()=>{S.maps.live?.invalidateSize();drawMap('live','liveMap',S.drivers)},100);}
 function professionalPasswordPrompt() {
   return new Promise(resolve => {
     const overlay = document.createElement('div');
