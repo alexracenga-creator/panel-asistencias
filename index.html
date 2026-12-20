@@ -4718,6 +4718,41 @@
 #page-dashboard .overdue-assistances-module tbody tr:nth-child(even) td{background:#f5f8fb}
 @media(max-width:600px){#page-dashboard .overdue-assistances-module .kit-dashboard-content{padding:12px}}
 </style>
+<style id="GPS_MAP_COMPACT_DRIVER_PANEL">
+/* Mapa más ancho y ficha del conductor ajustada a su contenido */
+#page-map .gps-map-layout{
+ grid-template-columns:minmax(0,1fr) 255px;
+ gap:12px;
+ align-items:start;
+}
+#page-map .gps-map-main{
+ min-width:0;
+ width:100%;
+}
+#page-map .gps-map-side{
+ align-self:start;
+ height:max-content;
+ min-height:0;
+ padding:16px;
+}
+#page-map .gps-map-side h3{margin-bottom:12px}
+#page-map .gps-detail-head{margin-bottom:14px}
+#page-map .gps-detail-grid{gap:12px 9px}
+#page-map .gps-detail-time{margin-top:13px;padding-top:10px}
+#page-map .gps-live-map{
+ width:100%;
+ min-height:560px;
+ height:calc(100vh - 245px);
+}
+@media(max-width:900px){
+ #page-map .gps-map-layout{grid-template-columns:minmax(0,1fr)}
+ #page-map .gps-map-side{width:auto}
+ #page-map .gps-live-map{height:420px;min-height:420px}
+}
+@media(max-width:600px){
+ #page-map .gps-live-map{height:340px;min-height:340px}
+}
+</style>
 </head><body>
 <section id="login" class="login"><div class="login-art"><img src="asistencias-portada.webp" alt="Asistencias: técnico, conductor y seguimiento GPS"></div><div class="loginbox"><h1>Bienvenido</h1><p class="muted">Inicia sesión para acceder al panel de control</p><form id="loginForm"><label class="field">Cédula<input id="cedula" required autocomplete="username"></label><label class="field">Contraseña<input id="password" type="password" required autocomplete="current-password"></label><label class="field">URL base del backend<input id="apiBase" type="text" value="https://asistencias-backend-production-813270db.up.railway.app" readonly disabled tabindex="-1" aria-readonly="true" autocomplete="off" style="pointer-events:none;user-select:none;"></label><button style="width:100%;margin-top:10px">Iniciar sesión</button></form><p id="loginError" class="hint"></p></div></section>
 <div id="shell" class="shell hidden"><aside class="sidebar"><div class="brand">ASISTENCIAS<small>Panel de operación</small></div><nav id="nav" class="nav">
