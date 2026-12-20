@@ -2112,7 +2112,7 @@ function renderKitAdminDriverSelector(){
     $('kitStandardTable').textContent='';
   }
   kitLoadRequests();
-}function showPage(k){document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));$('page-'+k).classList.add('active');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===k));$('pageTitle').textContent=titles[k];if(k==='kitInventory')renderKitAdminDriverSelector();if(k==='map')setTimeout(()=>{S.maps.live?.invalidateSize();drawMap('live','liveMap',S.drivers)},100);if(k==='dashboard')setTimeout(()=>{S.maps.dash?.invalidateSize();drawMap('dash','dashMap',S.drivers)},100)}
+}function showPage(k){document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));$('page-'+k).classList.add('active');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===k));$('pageTitle').textContent=titles[k];const subtitle=$('pageSubtitle');if(subtitle)subtitle.hidden=k!=='dashboard';if(k==='kitInventory')renderKitAdminDriverSelector();if(k==='map')setTimeout(()=>{S.maps.live?.invalidateSize();drawMap('live','liveMap',S.drivers)},100);if(k==='dashboard')setTimeout(()=>{S.maps.dash?.invalidateSize();drawMap('dash','dashMap',S.drivers)},100)}
 function professionalPasswordPrompt() {
   return new Promise(resolve => {
     const overlay = document.createElement('div');
