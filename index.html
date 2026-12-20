@@ -4713,7 +4713,18 @@
 </details>
 </nav><div class="sidefoot"><div id="userLabel" class="hint" style="color:#dbe5f6"></div><button id="logout" class="secondary" style="width:100%;margin-top:10px">Cerrar sesión</button></div></aside>
 <main class="main"><header class="top"><h2 id="pageTitle">Dashboard operativo</h2><div class="topright"><span class="status"><i class="dot" id="apiDot"></i><span id="apiStatus">API pendiente</span></span><button id="refresh" class="secondary">Actualizar</button></div></header><div class="content"><div id="notice" class="alert hidden"></div>
-<section id="page-dashboard" class="page active"><div class="metrics" id="metrics"></div><div class="twocol"><div class="panel"><h3>Asistencias recientes</h3><div id="recent"></div></div><div class="panel"><h3>Mapa operativo GPS</h3><div id="dashMap" class="map"></div><p class="hint">Solo se dibujan coordenadas recibidas de la API.</p></div></div><div class="panel" style="margin-top:14px"><h3>Estado de conductores</h3><div id="dashboardDriverTools">
+<section id="page-dashboard" class="page active"><div class="metrics" id="metrics"></div><div class="panel kit-dashboard-module" id="kitDashboardModule">
+ <button type="button" class="kit-dashboard-toggle" id="kitDashboardToggle" aria-expanded="false" aria-controls="kitDashboardContent">
+  <span class="kit-toggle-left"><span class="kit-toggle-icon"><span>▦</span><i></i></span><span class="kit-toggle-copy"><strong>Recursos por conductor</strong><small>Centro de control · Disponibilidad y ocupación del KIT</small></span></span>
+  <span class="kit-toggle-metrics" aria-label="Resumen de recursos"><span><b id="kitToggleDrivers">—</b><small>Conductores</small></span><span><b id="kitToggleAvailable">—</b><small>Disponibles</small></span><span><b id="kitToggleOccupied">—</b><small>En uso</small></span></span>
+  <span class="kit-toggle-action" id="kitDashboardToggleLabel"><span>Explorar inventario</span><b>⌄</b></span>
+ </button>
+ <div id="kitDashboardContent" class="kit-dashboard-content" hidden>
+  <div class="kit-dashboard-toolbar"><div><h3>Inventario operativo del KIT</h3><p>Información consultada directamente del inventario individual de cada conductor.</p></div><div class="kit-dashboard-actions"><input id="kitDashboardSearch" type="search" placeholder="Buscar conductor o herramienta"><button type="button" class="secondary" id="kitDashboardRefresh">Actualizar datos</button></div></div>
+  <div id="kitDashboardSummary" class="kit-dashboard-summary"><div class="kit-dashboard-loading">Pulsa “Actualizar datos” para consultar el inventario.</div></div>
+  <div id="kitDashboardDrivers" class="kit-dashboard-drivers"></div>
+ </div>
+</div><div class="twocol"><div class="panel"><h3>Asistencias recientes</h3><div id="recent"></div></div><div class="panel"><h3>Mapa operativo GPS</h3><div id="dashMap" class="map"></div><p class="hint">Solo se dibujan coordenadas recibidas de la API.</p></div></div><div class="panel" style="margin-top:14px"><h3>Estado de conductores</h3><div id="dashboardDriverTools">
  <input id="dashboardDriverSearch" type="search" placeholder="Buscar conductor...">
  <select id="dashboardDriverState">
   <option value="all">Todos los estados</option>
@@ -4730,18 +4741,7 @@
  </select>
 </div>
 <div id="dashboardDriverMetrics"></div>
-<div id="driverSummary"></div></div><div class="panel kit-dashboard-module" id="kitDashboardModule">
- <button type="button" class="kit-dashboard-toggle" id="kitDashboardToggle" aria-expanded="false" aria-controls="kitDashboardContent">
-  <span class="kit-toggle-left"><span class="kit-toggle-icon"><span>▦</span><i></i></span><span class="kit-toggle-copy"><strong>Recursos por conductor</strong><small>Centro de control · Disponibilidad y ocupación del KIT</small></span></span>
-  <span class="kit-toggle-metrics" aria-label="Resumen de recursos"><span><b id="kitToggleDrivers">—</b><small>Conductores</small></span><span><b id="kitToggleAvailable">—</b><small>Disponibles</small></span><span><b id="kitToggleOccupied">—</b><small>En uso</small></span></span>
-  <span class="kit-toggle-action" id="kitDashboardToggleLabel"><span>Explorar inventario</span><b>⌄</b></span>
- </button>
- <div id="kitDashboardContent" class="kit-dashboard-content" hidden>
-  <div class="kit-dashboard-toolbar"><div><h3>Inventario operativo del KIT</h3><p>Información consultada directamente del inventario individual de cada conductor.</p></div><div class="kit-dashboard-actions"><input id="kitDashboardSearch" type="search" placeholder="Buscar conductor o herramienta"><button type="button" class="secondary" id="kitDashboardRefresh">Actualizar datos</button></div></div>
-  <div id="kitDashboardSummary" class="kit-dashboard-summary"><div class="kit-dashboard-loading">Pulsa “Actualizar datos” para consultar el inventario.</div></div>
-  <div id="kitDashboardDrivers" class="kit-dashboard-drivers"></div>
- </div>
-</div></section>
+<div id="driverSummary"></div></div></section>
 <section id="page-assistances" class="page"><div class="toolbar"><label>Fecha de asistencia<input type="date" id="assistDate"></label><button id="assistToday" class="secondary" type="button">Hoy</button><input id="assistQ" placeholder="Buscar asistencia, técnico, conductor"><select id="assistState"><option value="">Todos los estados</option><option>NUEVA</option><option>ASIGNADA</option><option value="ACCEPTED">ACEPTADA</option><option value="EN_CAMINO">EN CAMINO</option><option value="EN_ASISTENCIA">EN ASISTENCIA</option><option>COMPLETADA</option><option>CANCELADA</option></select><select id="assistDriver"><option value="">Todos los conductores</option></select><button id="reloadAssist" class="secondary">Recargar</button></div><div id="assistTable"></div></section>
 <section id="page-map" class="page">
  <div class="gps-map-layout">
