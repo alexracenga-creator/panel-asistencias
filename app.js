@@ -364,6 +364,13 @@ function drawUnlocatedLadderMarkers(key){
 function drawDriverStreetRoutes(map, rows){
  if(!map||!window.L)return;
  map._driverRouteLayers=map._driverRouteLayers||{};
+ // La ruta azul pertenece exclusivamente a la capa "Asistencias activas".
+ // Seleccionar un conductor solo activa su ubicación GPS, no sus rutas.
+ if(map===S.maps.live&&(!gpsMapFilterEnabled('Activas')||!String(S.selectedDriverId||''))){
+  Object.values(map._driverRouteLayers).forEach(entry=>{if(entry?.layer)map.removeLayer(entry.layer)});
+  map._driverRouteLayers={};
+  return;
+ }
  if(map!==S.maps.live){
   Object.values(map._driverRouteLayers).forEach(entry=>{if(entry?.layer)map.removeLayer(entry.layer)});
   map._driverRouteLayers={};
@@ -428,6 +435,12 @@ const fetchRoute=async()=>{
 };
 fetchRoute().then(data=>{
  if(map._driverRouteLayers[routeKey]!==entry||entry.signature!==signature||entry.requestKey!==route.from.join(',')+'|'+entry.fetchedAt)return;
+ // Evita que una respuesta de ruta tardía aparezca si se desactivó la capa.
+ if(!gpsMapFilterEnabled('Activas')||!String(S.selectedDriverId||'')){
+  if(entry.layer)map.removeLayer(entry.layer);
+  entry.layer=null;
+  return;
+ }
  const coordinates=data.routes[0].geometry.coordinates;
  const latlngs=coordinates.map(point=>[Number(point[1]),Number(point[0])]).filter(point=>Number.isFinite(point[0])&&Number.isFinite(point[1]));
  if(latlngs.length<2)throw new Error('Geometría de ruta inválida');
