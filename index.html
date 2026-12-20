@@ -7206,6 +7206,100 @@ html, body {
 <script id="DASHBOARD_OVERDUE_ASSISTANCES_TOGGLE">
 (()=>{const button=document.getElementById('overdueAssistancesToggle');const content=document.getElementById('overdueAssistancesContent');const label=document.getElementById('overdueAssistancesToggleLabel');if(!button||!content||button.dataset.bound)return;button.dataset.bound='1';button.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(open));content.hidden=!open;if(label)label.innerHTML=open?'<span>Ocultar asistencias</span><b>⌄</b>':'<span>Ver asistencias</span><b>⌄</b>';});})();
 </script>
+
+
+<style id="ALMUERZOS_CENTRADO_TOTAL_ESTADO_V2">
+/* Ajuste exclusivo del módulo Almuerzos: centrado integral */
+#page-lunch {
+  width: 100% !important;
+  max-width: 1500px !important;
+  margin: 0 auto !important;
+  box-sizing: border-box !important;
+}
+#page-lunch > .panel {
+  width: 100% !important;
+  max-width: 1500px !important;
+  margin: 0 auto !important;
+  box-sizing: border-box !important;
+}
+#page-lunch > .panel > h3 {
+  width: 100% !important;
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+#page-lunch #lunchTable {
+  width: 100% !important;
+  max-width: 1360px !important;
+  margin: 0 auto !important;
+  box-sizing: border-box !important;
+}
+#page-lunch #lunchTable .tablewrap {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+  overflow-x: auto !important;
+  box-sizing: border-box !important;
+}
+#page-lunch #lunchTable table {
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 auto !important;
+  table-layout: fixed !important;
+}
+#page-lunch #lunchTable th,
+#page-lunch #lunchTable td {
+  text-align: center !important;
+  vertical-align: middle !important;
+  box-sizing: border-box !important;
+}
+#page-lunch #lunchTable th:nth-child(1),
+#page-lunch #lunchTable td:nth-child(1) { width: 18% !important; }
+#page-lunch #lunchTable th:nth-child(2),
+#page-lunch #lunchTable td:nth-child(2) { width: 11% !important; }
+#page-lunch #lunchTable th:nth-child(3),
+#page-lunch #lunchTable td:nth-child(3) { width: 12% !important; }
+#page-lunch #lunchTable th:nth-child(4),
+#page-lunch #lunchTable td:nth-child(4) { width: 10% !important; }
+#page-lunch #lunchTable th:nth-child(5),
+#page-lunch #lunchTable td:nth-child(5) { width: 10% !important; }
+#page-lunch #lunchTable th:nth-child(6),
+#page-lunch #lunchTable td:nth-child(6) { width: 24% !important; }
+#page-lunch #lunchTable th:nth-child(7),
+#page-lunch #lunchTable td:nth-child(7) { width: 15% !important; }
+#page-lunch #lunchTable td:first-child {
+  text-align: center !important;
+}
+#page-lunch #lunchTable .lunch-progress {
+  width: 100% !important;
+  max-width: 260px !important;
+  margin: 0 auto !important;
+}
+#page-lunch #lunchTable .lunch-progress-track {
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+#page-lunch #lunchTable .lunch-progress small {
+  display: block !important;
+  width: 100% !important;
+  text-align: center !important;
+}
+#page-lunch #lunchTable td:nth-child(7) .pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  max-width: 100% !important;
+  white-space: nowrap !important;
+  margin: 0 auto !important;
+}
+@media (max-width: 900px) {
+  #page-lunch #lunchTable table {
+    min-width: 900px !important;
+  }
+}
+</style>
+
 </body></html>
 
 
