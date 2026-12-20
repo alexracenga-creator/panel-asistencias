@@ -4623,6 +4623,9 @@
 
 <style id="PANEL3_INDICADORES_ASISTENCIAS_V1">
 #page-dashboard .metrics{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important}
+#page-dashboard #metrics{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}
+#page-dashboard #metrics>.metric:nth-child(n+5){display:none!important}
+@media(max-width:760px){#page-dashboard #metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 #page-dashboard .metric{min-height:112px;border-top-width:4px!important;border-radius:15px!important;padding:19px!important;box-shadow:0 5px 18px rgba(25,50,85,.07)!important}
 #page-dashboard .metric .label{font-size:12px!important;letter-spacing:0!important;text-transform:none!important;color:#526781!important}
 #page-dashboard .metric .number{font-size:clamp(32px,2.8vw,42px)!important;color:#ffffff!important;font-weight:900!important;line-height:1.1!important;text-shadow:0 2px 8px rgba(0,0,0,.28)!important;opacity:1!important}
