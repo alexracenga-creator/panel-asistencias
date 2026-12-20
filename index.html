@@ -3508,10 +3508,11 @@
 #page-map .gps-detail-grid strong{font-size:13px;color:#243b58;overflow-wrap:anywhere}
 #page-map .gps-detail-time{font-size:11px;color:#64748b;border-top:1px solid #e2e8f0;margin-top:18px;padding-top:13px;line-height:1.5}
 #page-map .gps-table-panel{margin-top:14px}
-#page-map .gps-marker-wrap{background:transparent;border:0}
-#page-map .gps-marker{width:32px;height:32px;border:3px solid white;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:var(--gps-color);box-shadow:0 3px 10px #0f172a55;display:grid;place-items:center}
-#page-map .gps-marker span{transform:rotate(45deg);font-size:12px;font-weight:800;color:white}
-#page-map .gps-marker.selected{outline:3px solid #0f172a;outline-offset:2px}
+#page-map .gps-marker-wrap{background:transparent!important;border:0!important}
+#page-map .gps-marker-compact{width:25px;height:30px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 1px 2px rgba(15,23,42,.28));transition:filter .15s ease}
+#page-map .gps-marker-compact svg{display:block;width:25px;height:30px;overflow:visible}
+#page-map .gps-marker-compact.selected{filter:drop-shadow(0 0 2px #0f172a) drop-shadow(0 1px 3px rgba(15,23,42,.35))}
+#page-map .gps-marker-compact.selected svg path:first-child{stroke:#0f172a;stroke-width:2.4}
 @media(max-width:900px){#page-map .gps-map-layout{grid-template-columns:1fr}#page-map .gps-live-map{height:420px}}
 @media(max-width:600px){#page-map .gps-live-map{height:340px}#page-map .gps-map-heading{align-items:flex-start}}
 
