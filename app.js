@@ -2557,17 +2557,29 @@ async function openDriverKit(conductorId){
 
      const adicionales=Array.isArray(inventario.adicionales)?inventario.adicionales:[];
      const filasUnidades=unidades.map(u=>({tipo:'KIT',...u}));
-     const filasAdicionales=adicionales.map(x=>({
-       tipo:'ADICIONAL',
-       asignacion_id:x.asignacion_id,
-       herramienta:x.herramienta,
-       cantidad:x.cantidad,
-       tecnico_nombre:x.tecnico_nombre,
-       asistencia_direccion:x.asistencia_direccion,
-       asistencia_estado:x.asistencia_estado,
-       asistencia_id:x.asistencia_id,
-       asignacion_estado:x.asignacion_estado
-     }));
+     const normalizarRecursoKit = valor => String(valor||'')
+       .normalize('NFD').replace(/[\\u0300-\\u036f]/g,'')
+       .trim().toUpperCase().replace(/\\s+/g,' ');
+     // Una misma unidad prestada por una solicitud adicional aparece en ambas
+     // fuentes: como unidad física ocupada y como asignación adicional.
+     // Mostrar la fila física una sola vez evita duplicar la escalera ocupada.
+     const filasAdicionales=adicionales
+       .filter(x=>!unidades.some(u=>
+         String(u.asistencia_id||'')===String(x.asistencia_id||'') &&
+         String(u.unidad_estado||'').toUpperCase()==='OCUPADA' &&
+         normalizarRecursoKit(u.herramienta||u.nombre)===normalizarRecursoKit(x.herramienta)
+       ))
+       .map(x=>({
+         tipo:'ADICIONAL',
+         asignacion_id:x.asignacion_id,
+         herramienta:x.herramienta,
+         cantidad:x.cantidad,
+         tecnico_nombre:x.tecnico_nombre,
+         asistencia_direccion:x.asistencia_direccion,
+         asistencia_estado:x.asistencia_estado,
+         asistencia_id:x.asistencia_id,
+         asignacion_estado:x.asignacion_estado
+       }));
      const filasDetalle=[...filasUnidades,...filasAdicionales];
 
      $('driverKitInUse').innerHTML=filasDetalle.length
