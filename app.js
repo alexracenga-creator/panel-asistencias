@@ -88,6 +88,7 @@ async function load(k){return arr(await api(k))}
 // CLIENTE SSE: recibe cambios del backend y actualiza solo los datos afectados.
 let realtimeAbort = null;
 let realtimeStarted = false;
+let realtimeConnected = false;
 let realtimeRefreshQueue = new Set();
 let realtimeRefreshBusy = false;
 async function applyRealtimeRefresh() {
@@ -2253,7 +2254,7 @@ $("logout").onclick=()=>{stopRealtime();sessionStorage.removeItem("panel_auth_se
 $('refresh').onclick=refreshAll;
 let assistAutoRefreshBusy=false;
 async function refreshAssistAutomatically(){
- if(!S.token||assistAutoRefreshBusy||document.hidden)return;
+ if(!S.token||realtimeConnected||assistAutoRefreshBusy||document.hidden)return;
  assistAutoRefreshBusy=true;
  try{
   const next=await load('assist');
@@ -2266,14 +2267,14 @@ async function refreshAssistAutomatically(){
   assistAutoRefreshBusy=false;
  }
 }
-setInterval(refreshAssistAutomatically,15000);
+setInterval(refreshAssistAutomatically,1000);
 // OPTIMIZACION_POLLING_SSE_V1: SSE mantiene actualizaciones inmediatas; estos intervalos son respaldo.
 /* REFRESCO GPS UNIFICADO:
    La actualización general ya consulta ubicaciones y solo reconstruye
    la tabla cuando detecta cambios. Se elimina el refresco duplicado. */
 let panelRefreshBusy=false;
 setInterval(async()=>{
- if(document.hidden||!S.token||panelRefreshBusy)return;
+ if(document.hidden||!S.token||realtimeConnected||panelRefreshBusy)return;
  panelRefreshBusy=true;
  try{
   const [usuarios,conductores]=await Promise.all([load('users'),load('locations')]);
@@ -2282,7 +2283,7 @@ setInterval(async()=>{
   if(JSON.stringify(conductores)!==JSON.stringify(S.drivers)){S.drivers=conductores;renderDrivers()}
  }catch(e){console.warn('Actualización automática del panel:',e.message)}
  finally{panelRefreshBusy=false}
-},15000);
+},1000);
 document.addEventListener('visibilitychange',()=>{
  if(!document.hidden)refreshAssistAutomatically();
 });[['reloadAssist',refreshAll],['reloadDrivers',refreshAll],['reloadUsers',refreshAll],['reloadVehicles',refreshAll],['reloadHistory',refreshAll],['reloadResources',refreshAll],['reloadSites',refreshAll]].forEach(([id,fn])=>$(id).onclick=fn);
