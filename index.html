@@ -4714,6 +4714,13 @@
 @media(max-width:900px){#page-dashboard .dashboard-status-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){#page-dashboard .dashboard-status-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+<style id="KIT_OCCUPANCY_BY_DRIVER_V1">
+#page-dashboard .ops-kit-inventory-panel .kit-occupancy-cell{min-width:260px;white-space:normal}
+#page-dashboard .kit-occupancy-row{display:flex;flex-direction:column;gap:2px;padding:4px 0;border-bottom:1px solid #e7edf4}
+#page-dashboard .kit-occupancy-row:last-child{border-bottom:0}
+#page-dashboard .kit-occupancy-row strong{font-size:11px;color:#183657}
+#page-dashboard .kit-occupancy-row span,#page-dashboard .kit-occupancy-empty{font-size:10px;color:#60758d;white-space:normal}
+</style>
 </head><body>
 <section id="login" class="login"><div class="login-art"><img src="asistencias-portada.webp" alt="Asistencias: técnico, conductor y seguimiento GPS"></div><div class="loginbox"><h1>Bienvenido</h1><p class="muted">Inicia sesión para acceder al panel de control</p><form id="loginForm"><label class="field">Cédula<input id="cedula" required autocomplete="username"></label><label class="field">Contraseña<input id="password" type="password" required autocomplete="current-password"></label><label class="field">URL base del backend<input id="apiBase" type="text" value="https://asistencias-backend-production-813270db.up.railway.app" readonly disabled tabindex="-1" aria-readonly="true" autocomplete="off" style="pointer-events:none;user-select:none;"></label><button style="width:100%;margin-top:10px">Iniciar sesión</button></form><p id="loginError" class="hint"></p></div></section>
 <div id="shell" class="shell hidden"><aside class="sidebar"><div class="brand">ASISTENCIAS<small>Panel de operación</small></div><nav id="nav" class="nav">
