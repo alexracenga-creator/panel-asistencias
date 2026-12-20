@@ -2792,6 +2792,15 @@ buildRouteForm();
 $('saveRoutes').onclick=()=>{try{document.querySelectorAll('[data-route]').forEach(e=>S.routes[e.dataset.route].path=e.value.trim());document.querySelectorAll('[data-method]').forEach(e=>S.routes[e.dataset.method].method=e.value);document.querySelectorAll('[data-body]').forEach(e=>S.routes[e.dataset.body].body=e.value);persistSavedConfig();$('settingsResult').textContent='Configuración guardada en este navegador y aplicada a la sesión.';$('sessionInfo').textContent=JSON.stringify({usuario:S.user,base:S.base,rutas:Object.fromEntries(Object.entries(S.routes).map(([k,v])=>[k,v]))},null,2);toast('Configuración guardada')}catch(e){$('settingsResult').textContent='No se pudo guardar: '+e.message;alert('No se pudo guardar la configuración en este navegador.')}};
 $('probeApi').onclick=async()=>{try{let d=await api('resources');$('settingsResult').textContent='La ruta de recursos respondió. Registros: '+arr(d).length;toast('API responde')}catch(e){$('settingsResult').textContent=e.message}};
 $('createUser').onclick=()=>openModal('Crear usuario','createUser',[['cedula','Cédula','text'],['nombre_completo','Nombre completo','text'],['telefono','Número de teléfono','tel'],['rol_id','Rol','selectRole'],['sede_id','Sede','selectSites']]);
+function actualizarRequeridoTelefono(){
+  const rol=document.querySelector('#modalFields select[name="rol_id"]');
+  const telefono=document.querySelector('#modalFields [name="telefono"]');
+  if(!rol||!telefono)return;
+  const obligatorio=String(rol.value)!=='1';
+  telefono.required=obligatorio;
+  const etiqueta=telefono.closest('label');
+  if(etiqueta)etiqueta.firstChild.textContent='Número de teléfono'+(obligatorio?' *':'');
+}
 $('createVehicle').onclick=()=>openModal('Crear vehículo','createVehicle',[['placa','Placa','text'],['tipo','Tipo','text'],['marca','Marca','text'],['modelo','Modelo','text'],['sede_id','ID sede','number']]);
 function openModal(title,key,fields){
   $('modalTitle').textContent=title;
@@ -2821,6 +2830,9 @@ function openModal(title,key,fields){
     return `<label class="${t==='textarea'?'wide':''}">${l}${field}</label>`;
   }).join('');
   $('modalBack').dataset.route=key;
+  const rol=$('modalFields').querySelector('select[name="rol_id"]');
+  if(rol)rol.addEventListener('change',actualizarRequeridoTelefono);
+  actualizarRequeridoTelefono();
   $('modalBack').classList.remove('hidden');
 }
 function closeModal(){$('modalBack').classList.add('hidden')}
@@ -4179,8 +4191,8 @@ try {
         const sede = Number(sedeTexto);
         let error = '';
 
-        if (!cedula || !nombre || !telefono || !rolTexto || !sedeTexto) {
-          error = 'Faltan campos obligatorios (incluido teléfono)';
+        if (!cedula || !nombre || !rolTexto || !sedeTexto || ([3, 4].includes(rol) && !telefono)) {
+          error = 'Faltan campos obligatorios (teléfono requerido para técnico y conductor)';
         } else if (![1, 3, 4].includes(rol)) {
           error = 'rol_id debe ser 1, 3 o 4';
         } else if (!Number.isInteger(sede) || sede <= 0) {
