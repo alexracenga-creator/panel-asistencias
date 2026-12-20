@@ -1699,6 +1699,8 @@ const errors=[...resultados.filter(Boolean),...(marcadorError?[marcadorError]:[]
  $('apiDot').style.background=errors.length?'#dc2626':'#16a34a';
  if(errors.length)note(errors.join('\n'),true);
  else toast('Consultas configuradas finalizadas.');
+ // Precargar el resumen del KIT en segundo plano para que sus indicadores estén listos al abrir el dashboard.
+ if(Array.isArray(S.drivers)&&S.drivers.length)kitDashboardLoad({background:true});
 }
 function confirmDeleteSite(nombre,id){
   return new Promise(resolve=>{
@@ -5084,6 +5086,7 @@ try {
 
 let kitDashboardCache=[];
 let kitDashboardLoaded=false;
+let kitDashboardLoading=false;
 function kitDashboardDriverName(driver){return String(driver.nombre_completo||driver.nombre||driver.usuario_nombre||'Conductor sin nombre');}
 function kitDashboardRender(){
  const search=String(document.getElementById('kitDashboardSearch')?.value||'').trim().toLocaleLowerCase('es-CO');
@@ -5095,16 +5098,20 @@ function kitDashboardRender(){
   return '<article class="kit-driver-card"><header class="kit-driver-card-head"><strong>'+esc(x.name)+'</strong><div class="kit-driver-counts"><span class="free">'+x.available+' disponibles</span><span class="busy">'+x.occupied+' en uso</span></div></header><div class="kit-driver-resources">'+(lines||'<div class="kit-dashboard-empty">No tiene recursos KIT asignados.</div>')+'</div></article>';
  }).join(''):'<div class="kit-dashboard-empty">No hay conductores o recursos que coincidan con la búsqueda.</div>';
 }
-async function kitDashboardLoad(){
+async function kitDashboardLoad(options={}){
  const summary=document.getElementById('kitDashboardSummary');
  const box=document.getElementById('kitDashboardDrivers');
  const refresh=document.getElementById('kitDashboardRefresh');
- if(!summary||!box)return;
+ if(!summary||!box||kitDashboardLoading)return;
  if(!Array.isArray(S.drivers)||!S.drivers.length){summary.innerHTML='<div class="kit-dashboard-error">No hay conductores cargados para consultar.</div>';return;}
- if(refresh)refresh.disabled=true;
- summary.innerHTML='<div class="kit-dashboard-loading">Consultando inventario real de los conductores…</div>';
- box.innerHTML='';
  const drivers=S.drivers.filter(d=>d&&d.id!=null);
+ const driverCounter=document.getElementById('kitToggleDrivers');
+ if(driverCounter)driverCounter.textContent=String(drivers.length);
+ if(refresh)refresh.disabled=true;
+ // Mantener los últimos totales visibles mientras se actualizan los inventarios.
+ if(!kitDashboardCache.length&&!options.background)summary.innerHTML='<div class="kit-dashboard-loading">Consultando inventario real de los conductores…</div>';
+ if(!kitDashboardCache.length)box.innerHTML='';
+ kitDashboardLoading=true;
  const results=await Promise.allSettled(drivers.map(d=>kitApi('/api/admin/kit/conductores/'+encodeURIComponent(d.id))));
  let totalAvailable=0,totalOccupied=0,totalAssigned=0,success=0;
  const records=[];
@@ -5140,8 +5147,9 @@ async function kitDashboardLoad(){
  });
  kitDashboardCache=records;
  kitDashboardLoaded=true;
+ kitDashboardLoading=false;
  if(refresh)refresh.disabled=false;
- if(!success){summary.innerHTML='<div class="kit-dashboard-error">No fue posible consultar los inventarios. Verifica tu conexión o permisos e inténtalo de nuevo.</div>';return;}
+ if(!success){kitDashboardLoading=false;if(refresh)refresh.disabled=false;if(!kitDashboardCache.length)summary.innerHTML='<div class="kit-dashboard-error">No fue posible consultar los inventarios. Verifica tu conexión o permisos e inténtalo de nuevo.</div>';return;}
  const errors=drivers.length-success;
  const toggleValues={kitToggleDrivers:success,kitToggleAvailable:totalAvailable,kitToggleOccupied:totalOccupied};
  Object.entries(toggleValues).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.textContent=String(value);});
