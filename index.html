@@ -4625,7 +4625,7 @@
 #page-dashboard .metrics{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important}
 #page-dashboard .metric{min-height:112px;border-top-width:4px!important;border-radius:15px!important;padding:19px!important;box-shadow:0 5px 18px rgba(25,50,85,.07)!important}
 #page-dashboard .metric .label{font-size:12px!important;letter-spacing:0!important;text-transform:none!important;color:#526781!important}
-#page-dashboard .metric .number{font-size:clamp(27px,2.5vw,36px)!important;color:#142c4c!important}
+#page-dashboard .metric .number{font-size:clamp(32px,2.8vw,42px)!important;color:#ffffff!important;font-weight:900!important;line-height:1.1!important;text-shadow:0 2px 8px rgba(0,0,0,.28)!important;opacity:1!important}
 @media(max-width:760px){#page-dashboard .metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}}
 </style>
 <style id="DASHBOARD_GESTOR_OPERATIVO_V2">
@@ -4646,6 +4646,12 @@
 #page-dashboard .ops-state.approved{background:#dcfce7;color:#166534}
 #page-dashboard .ops-state.rejected{background:#fee2e2;color:#991b1b}
 #page-dashboard .ops-history-panel{margin-top:15px}
+#page-dashboard .ops-feed td:last-child{min-width:210px}
+#page-dashboard .kit-detail-list{display:flex;flex-wrap:wrap;gap:5px 12px;line-height:1.45}
+#page-dashboard .kit-detail-item{display:inline-block;color:#304761;font-size:11px;white-space:normal;overflow-wrap:anywhere}
+#page-dashboard .kit-detail-item b{color:#183657;font-weight:800}
+#page-dashboard .ops-history-panel .ops-feed th:nth-child(4){min-width:220px}
+
 @media(max-width:900px){#page-dashboard .ops-dashboard-grid{grid-template-columns:1fr}}
 @media(max-width:560px){#page-dashboard .ops-panel-heading{align-items:flex-start;flex-direction:column}#page-dashboard .ops-panel-note{text-align:left}#page-dashboard .ops-feed table{min-width:480px}#page-dashboard .ops-dashboard-panel{padding:13px}}
 </style>
