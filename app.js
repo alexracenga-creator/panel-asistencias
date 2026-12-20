@@ -1226,8 +1226,9 @@ function renderOverdueAssistances(){
  if(!target)return;
  if(!rows.length){target.innerHTML='<div class="empty">No hay asistencias activas que superen una hora.</div>';return;}
  table('overdueAssistancesTable',rows,[
-  {label:'Asistencia',v:r=>r.id??'—'},
+  {label:'Dirección',v:r=>val(r,'direccion_tecnico','direccion','address','direccion_solicitud','direccion_atencion')},
   {label:'Técnico',v:r=>val(r,'tecnico_nombre','nombre_tecnico','tecnico_id')},
+  {label:'Recurso solicitado',v:r=>assistResourceName(r)},
   {label:'Conductor',v:r=>val(r,'conductor_nombre','nombre_conductor','conductor_id')},
   {label:'Estado',html:r=>pill(val(r,'estado','status'))},
   {label:'Tiempo transcurrido',html:r=>'<strong style="color:#b45309">'+formatOverdueDuration(overdueAssistanceAge(r))+'</strong>'},
