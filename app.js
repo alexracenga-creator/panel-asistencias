@@ -1222,6 +1222,12 @@ if(driverSelect){
 let rows=dailyRows.filter(r=>(!driverId||String(r.conductor_id??'')===String(driverId))&&JSON.stringify(r).toLowerCase().includes(q)&&(!st||String(r.estado||r.status).toUpperCase()===st));table('assistTable',rows,[{label:'ID',v:r=>r.id},{label:'Técnico',v:r=>val(r,'tecnico_nombre','nombre_tecnico','tecnico_id')},{label:'Dirección',v:r=>val(r,'direccion_tecnico','direccion','address')},{label:'Recurso',v:r=>{let otro=r.recurso_otro;if(otro)return String(otro).trim().toUpperCase();let nombre=val(r,'recurso_nombre','resource','nombre_recurso');if(nombre)return String(nombre).trim().toUpperCase()==='AMBAS'?'AMBAS ESCALERAS':String(nombre).trim().toUpperCase();let id=val(r,'recurso_id');let recurso=S.resources.find(x=>String(x.id)===String(id));return recurso?String(val(recurso,'nombre','nombre_recurso','descripcion')).trim().toUpperCase():(id||'Sin recurso especificado')}},{label:'Ciudad de atención',v:r=>val(r,'ubicacion_nombre','ubicacion_atencion_nombre','assistance_location_name','ciudad_atencion','ciudad','location_name') || 'Sin ciudad registrada'},{label:'Conductor',html:r=>'<span style="white-space:nowrap;word-break:normal;overflow-wrap:normal;display:inline-block">'+esc(val(r,'conductor_nombre','conductor_id'))+'</span>'},{label:'Estado',html:r=>{const estado=String(val(r,'estado','status')).toUpperCase();return ['COMPLETADA','ASIGNADA','EN_CAMINO','EN_ASISTENCIA'].includes(estado)?`<button type="button" class="pill ${estado==='COMPLETADA'?'green':'yellow'}" ${estado==='COMPLETADA'?'data-completed-detail':(estado==='EN_CAMINO'?'data-enroute-detail':(estado==='EN_ASISTENCIA'?'data-assistance-arrival-detail':'data-assigned-detail'))} data-id="${esc(r.id)}" aria-label="Ver detalle de asistencia" style="border:0;cursor:pointer;font:inherit">${esc(String(val(r,'estado','status')).replace(/_/g,' '))}</button>`:pill(val(r,'estado','status'))}},{label:'Creada',v:r=>colombiaDateTime(val(r,'solicitada_at','created_at','requested_at'))},{label:'Acciones',html:r=>`<div class="assist-actions-wrap"><button type="button" class="assist-actions-toggle" data-actions-toggle aria-expanded="false">Acciones <span class="assist-actions-arrow" aria-hidden="true"></span></button><div class="assist-actions-menu" hidden>${!['COMPLETADA','CANCELADA'].includes(String(val(r,'estado','status')).toUpperCase())?'<button type="button" data-act="assign" data-id="'+esc(r.id)+'">Asignar conductor</button>':''}<button type="button" data-act="state" data-id="${esc(r.id)}" data-state="EN_CAMINO">Marcar en camino</button><button type="button" data-act="state" data-id="${esc(r.id)}" data-state="EN_ASISTENCIA">Marcar en asistencia</button><button type="button" data-act="state" data-id="${esc(r.id)}" data-state="COMPLETADA">Completar asistencia</button><div class="assist-actions-divider"></div><button type="button" class="assist-cancel-action" data-act="state" data-id="${esc(r.id)}" data-state="CANCELADA">Cancelar asistencia</button></div></div>`}]);table('recent',dailyRows.slice(0,8),[{label:'Técnico',v:r=>val(r,'tecnico_nombre','tecnico_id')},{label:'Estado',html:r=>pill(r.estado)},{label:'Hora',v:r=>colombiaDateTime(val(r,'solicitada_at','created_at','requested_at'))}]);renderDashboardSummaryCards(dailyRows)}
 function renderDashboardSummaryCards(rows){
  const statusOf=r=>String(r.estado??r.status??'').trim().toUpperCase();
+ const statusBox=$('dashboardStatusCards');
+ if(statusBox){
+  const counts={NUEVA:0,ASIGNADA:0,EN_CAMINO:0,EN_ASISTENCIA:0,COMPLETADA:0,CANCELADA:0};
+  rows.forEach(r=>{const state=statusOf(r);if(Object.prototype.hasOwnProperty.call(counts,state))counts[state]++;else if(state==='ACCEPTED')counts.ASIGNADA++;});
+  statusBox.querySelectorAll('[data-status]').forEach(el=>{el.textContent=counts[el.dataset.status]??0;});
+ }
  const summary=[
   {label:'Asistencias registradas',count:rows.length,accent:'#2563eb'},
   {label:'Asistencias pendientes',count:rows.filter(r=>statusOf(r)==='NUEVA').length,accent:'#d97706'},
@@ -1299,6 +1305,14 @@ function driverAssistCell(r, states) {
   return active&&(!date||date===colombiaToday());
  };
  put('moving',drivers.filter(routeActive).length);
+ const resourceBox=document.querySelector('#commandKpis [data-kpi="resources"]');
+ const resourceSub=document.querySelector('#commandKpis [data-kpi-sub="resources"]');
+ if(resourceBox){
+  const resources=Array.isArray(S.resources)?S.resources:[];
+  const known=resources.filter(r=>r&&['DISPONIBLE','AVAILABLE','LIBRE'].includes(String(r.estado??r.status??'').trim().toUpperCase()));
+  resourceBox.textContent=resources.length?String(known.length):'—';
+  if(resourceSub)resourceSub.textContent=resources.length?'Unidades disponibles registradas':'Estado no informado por la API';
+ }
  const located=drivers.filter(r=>!!coords(r)).length;
  put('gps',located);
  putSub('gps',drivers.length?located+' de '+drivers.length+' conductores':'Sin conductores cargados');
@@ -1409,7 +1423,7 @@ function renderDashboardDrivers(){
   });
  }
 }
-function renderDrivers(){let q=($('driverQ')?.value||'').toLowerCase(),rows=S.drivers.filter(r=>JSON.stringify(r).toLowerCase().includes(q));drawMap('live','liveMap',S.drivers);table('driversTable',rows,[{label:'Conductor',v:r=>val(r,'nombre_completo','nombre','usuario_nombre','usuario_id')},{label:'Estado operativo',html:r=>pill(effectiveDriverStatus(r))},{label:'Ruta',html:r=>{
+function renderDrivers(){let q=($('driverQ')?.value||'').toLowerCase(),rows=S.drivers.filter(r=>JSON.stringify(r).toLowerCase().includes(q));drawMap('live','liveMap',S.drivers);drawMap('dashboard','dashMap',S.drivers);table('driversTable',rows,[{label:'Conductor',v:r=>val(r,'nombre_completo','nombre','usuario_nombre','usuario_id')},{label:'Estado operativo',html:r=>pill(effectiveDriverStatus(r))},{label:'Ruta',html:r=>{
 const isPanelAdmin=String(S.user?.rol||'').toUpperCase()==='ADMIN'&&String(S.user?.scope||'').toUpperCase()==='PANEL';
 if(!isPanelAdmin)return '';
 const active=(r.route_active===true||String(r.route_active).toLowerCase()==='true')&&(!r.route_date||colombiaDateKey(r.route_date)===colombiaToday());
@@ -2252,7 +2266,7 @@ function renderKitAdminDriverSelector(){
     $('kitStandardTable').textContent='';
   }
   kitLoadRequests();
-}function showPage(k){document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));$('page-'+k).classList.add('active');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===k));$('pageTitle').textContent=titles[k];if(k==='kitInventory')renderKitAdminDriverSelector();if(k==='map')setTimeout(()=>{S.maps.live?.invalidateSize();drawMap('live','liveMap',S.drivers)},100);}
+}function showPage(k){document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));$('page-'+k).classList.add('active');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===k));$('pageTitle').textContent=titles[k];if(k==='kitInventory')renderKitAdminDriverSelector();if(k==='map')setTimeout(()=>{S.maps.live?.invalidateSize();drawMap('live','liveMap',S.drivers)},100);if(k==='dashboard')setTimeout(()=>{S.maps.dashboard?.invalidateSize();drawMap('dashboard','dashMap',S.drivers)},100);}
 function professionalPasswordPrompt() {
   return new Promise(resolve => {
     const overlay = document.createElement('div');
