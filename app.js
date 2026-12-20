@@ -1624,6 +1624,34 @@ async function loadDashboardKitOverview(){
  }
  requestsBox.innerHTML='<div class="empty">Consultando solicitudes registradas…</div>';
  historyBox.innerHTML='<div class="empty">Consultando historial…</div>';
+ const drivers=Array.isArray(S.drivers)?S.drivers.filter(d=>d&&d.id!=null):[];
+ const inventoryResults=await Promise.allSettled(drivers.map(d=>kitApi('/api/admin/kit/conductores/'+encodeURIComponent(d.id))));
+ const inventoryByName=new Map();
+ let inventoryErrors=0;
+ for(let i=0;i<inventoryResults.length;i++){
+  const result=inventoryResults[i];
+  if(result.status!=='fulfilled'){inventoryErrors++;continue;}
+  const driverName=drivers[i].nombre_completo||drivers[i].nombre||drivers[i].conductor_nombre||'Conductor';
+  const elements=Array.isArray(result.value.elementos)?result.value.elementos:[];
+  for(const item of elements){
+   const name=String(item.nombre||'Recurso sin nombre');
+   const key=name.trim().toLocaleUpperCase('es-CO');
+   const current=inventoryByName.get(key)||{nombre:name,cantidad:0,disponibles:0,ocupadas:0,conductores:new Set()};
+   current.cantidad+=Number(item.cantidad)||0;
+   current.disponibles+=Number(item.disponibles)||0;
+   current.ocupadas+=Number(item.ocupadas)||0;
+   current.conductores.add(driverName);
+   inventoryByName.set(key,current);
+  }
+ }
+ const inventoryBox=$('dashboardKitInventory');
+ if(inventoryBox){
+  const inventory=[...inventoryByName.values()].sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
+  inventoryBox.innerHTML=inventory.length
+   ?'<table><thead><tr><th>Recurso</th><th>Unidades asignadas</th><th>Disponibles</th><th>En uso</th><th>Conductores</th></tr></thead><tbody>'+inventory.map(x=>'<tr><td>'+esc(x.nombre)+'</td><td><strong>'+x.cantidad+'</strong></td><td><span class="ops-state approved">'+x.disponibles+'</span></td><td><span class="ops-state pending">'+x.ocupadas+'</span></td><td>'+x.conductores.size+'</td></tr>').join('')+'</tbody></table>'
+   :'<div class="empty">'+(inventoryErrors?'No se pudo consultar el inventario KIT de los conductores.':'No hay recursos KIT asignados a los conductores consultados.')+'</div>';
+  if(inventoryErrors&&inventory.length)inventoryBox.insertAdjacentHTML('beforeend','<div class="hint" style="padding:8px 10px">Algunos conductores no pudieron consultarse; los totales pueden estar incompletos.</div>');
+ }
  const [requestsResult,historyResult]=await Promise.allSettled([
   kitApi('/api/admin/kit/solicitudes'),
   kitApi('/api/admin/kit/historial')

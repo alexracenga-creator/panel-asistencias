@@ -4646,6 +4646,10 @@
 #page-dashboard .ops-state.approved{background:#dcfce7;color:#166534}
 #page-dashboard .ops-state.rejected{background:#fee2e2;color:#991b1b}
 #page-dashboard .ops-history-panel{margin-top:15px}
+#page-dashboard .ops-kit-inventory-panel{margin-top:15px}
+#page-dashboard .ops-kit-inventory-panel td{text-align:left}
+#page-dashboard .ops-kit-inventory-panel td:nth-child(n+2){white-space:nowrap}
+
 #page-dashboard .ops-feed td:last-child{min-width:210px}
 #page-dashboard .kit-detail-list{display:flex;flex-wrap:wrap;gap:5px 12px;line-height:1.45}
 #page-dashboard .kit-detail-item{display:inline-block;color:#304761;font-size:11px;white-space:normal;overflow-wrap:anywhere}
@@ -4688,6 +4692,7 @@
   <div class="command-live"><span class="command-live-dot"></span><span>Información consultada desde el sistema</span></div>
  </div>
  <div class="metrics" id="metrics"></div>
+ <div class="panel ops-dashboard-panel ops-kit-inventory-panel"><div class="ops-panel-heading"><div><span class="ops-eyebrow">RECURSOS ASIGNADOS</span><h3>Inventario KIT por conductor</h3></div><span class="ops-panel-note">Unidades disponibles y en uso</span></div><div id="dashboardKitInventory" class="ops-feed"><div class="empty">Consultando inventario KIT…</div></div></div>
  <div class="ops-dashboard-grid">
   <div class="panel ops-dashboard-panel"><div class="ops-panel-heading"><div><span class="ops-eyebrow">SEGUIMIENTO</span><h3>Asistencias recientes</h3></div><span class="ops-panel-note">Registros del día seleccionado</span></div><div id="recent"></div></div>
   <div class="panel ops-dashboard-panel"><div class="ops-panel-heading"><div><span class="ops-eyebrow">RECURSOS</span><h3>Solicitudes de KIT</h3></div><span id="dashboardKitPendingCount" class="ops-count">Consultando…</span></div><div id="dashboardKitRequests" class="ops-feed"><div class="empty">Consultando solicitudes registradas…</div></div></div>
