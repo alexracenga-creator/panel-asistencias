@@ -4651,10 +4651,10 @@
  <div class="command-hero-copy"><span class="command-eyebrow">CENTRO DE CONTROL</span><h2>Resumen operativo</h2><p>Supervisa asistencias, disponibilidad de conductores y actividad GPS desde un solo lugar.</p></div>
  <div class="command-live"><span class="command-live-dot"></span><span>Datos conectados al sistema</span></div>
 </div><div class="metrics" id="metrics"></div><div class="command-kpis" id="commandKpis" aria-live="polite">
- <article class="command-kpi"><span class="command-kpi-icon">↗</span><div><small>Conductores en ruta</small><strong data-kpi="moving">—</strong><em>Rutas activas hoy</em></div></article>
- <article class="command-kpi"><span class="command-kpi-icon">⌖</span><div><small>Técnicos ubicados</small><strong data-kpi="technicians">—</strong><em>Con ubicación válida</em></div></article>
- <article class="command-kpi"><span class="command-kpi-icon">▣</span><div><small>Recursos disponibles</small><strong data-kpi="resources">—</strong><em data-kpi-sub="resources">Estado del inventario</em></div></article>
- <article class="command-kpi"><span class="command-kpi-icon">◷</span><div><small>Asistencias pendientes</small><strong data-kpi="pending">—</strong><em>Sin completar ni cancelar</em></div></article>
+ <article class="command-kpi"><span class="command-kpi-icon">↗</span><div><small>Conductores en ruta</small><strong data-kpi="moving">—</strong><em>Con ruta activa hoy</em></div></article>
+ <article class="command-kpi"><span class="command-kpi-icon">⌖</span><div><small>Conductores con GPS</small><strong data-kpi="gps">—</strong><em data-kpi-sub="gps">Ubicación recibida</em></div></article>
+ <article class="command-kpi"><span class="command-kpi-icon">＋</span><div><small>Asistencias sin asignar</small><strong data-kpi="unassigned">—</strong><em>Esperando conductor</em></div></article>
+ <article class="command-kpi"><span class="command-kpi-icon">◷</span><div><small>Asistencias en curso</small><strong data-kpi="inprogress">—</strong><em>Asignadas, en camino o atención</em></div></article>
 </div><div class="twocol"><div class="panel"><h3>Asistencias recientes</h3><div id="recent"></div></div><div class="panel"><h3>Mapa operativo GPS</h3><div id="dashMap" class="map"></div><p class="hint">Solo se dibujan coordenadas recibidas de la API.</p></div></div><div class="panel" style="margin-top:14px"><h3>Estado de conductores</h3><div id="dashboardDriverTools">
  <input id="dashboardDriverSearch" type="search" placeholder="Buscar conductor...">
  <select id="dashboardDriverState">
