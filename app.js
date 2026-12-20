@@ -1202,7 +1202,40 @@ if(arrivalMapCard.style.display!=='none'){
   overlay.appendChild(modal);
   document.body.appendChild(overlay);
 }
+function overdueAssistanceAge(r){
+ const raw=val(r,'solicitada_at','created_at','requested_at','createdAt','requestedAt','fecha_hora','fecha_creacion','fecha_solicitud','fecha');
+ if(!raw||raw==='—')return null;
+ const date=new Date(raw);
+ if(Number.isNaN(date.getTime()))return null;
+ return Math.max(0,Math.floor((Date.now()-date.getTime())/60000));
+}
+function formatOverdueDuration(minutes){
+ const hours=Math.floor(minutes/60),mins=minutes%60;
+ return hours+' h '+String(mins).padStart(2,'0')+' min';
+}
+function renderOverdueAssistances(){
+ const activeStates=new Set(['NUEVA','ASIGNADA','ACCEPTED','EN_CAMINO','EN_ASISTENCIA']);
+ const rows=(Array.isArray(S.assist)?S.assist:[]).filter(r=>{
+  const state=String(val(r,'estado','status')||'').trim().toUpperCase();
+  const age=overdueAssistanceAge(r);
+  return activeStates.has(state)&&age!==null&&age>60;
+ }).sort((a,b)=>overdueAssistanceAge(b)-overdueAssistanceAge(a));
+ const count=document.getElementById('overdueAssistancesCount');
+ if(count)count.textContent=String(rows.length);
+ const target=document.getElementById('overdueAssistancesTable');
+ if(!target)return;
+ if(!rows.length){target.innerHTML='<div class="empty">No hay asistencias activas que superen una hora.</div>';return;}
+ table('overdueAssistancesTable',rows,[
+  {label:'Asistencia',v:r=>r.id??'—'},
+  {label:'Técnico',v:r=>val(r,'tecnico_nombre','nombre_tecnico','tecnico_id')},
+  {label:'Conductor',v:r=>val(r,'conductor_nombre','nombre_conductor','conductor_id')},
+  {label:'Estado',html:r=>pill(val(r,'estado','status'))},
+  {label:'Tiempo transcurrido',html:r=>'<strong style="color:#b45309">'+formatOverdueDuration(overdueAssistanceAge(r))+'</strong>'},
+  {label:'Fecha de solicitud',v:r=>colombiaDateTime(val(r,'solicitada_at','created_at','requested_at','createdAt','requestedAt','fecha_hora','fecha_creacion','fecha_solicitud','fecha'))}
+ ]);
+}
 function renderAssist(){
+ renderOverdueAssistances();
 const driverSelect=$('assistDriver');
 if(driverSelect){
  const selectedDriver=driverSelect.value;
