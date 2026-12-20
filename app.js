@@ -1639,7 +1639,7 @@ async function loadDashboardKitOverview(){
  const requestsBox=$('dashboardKitRequests');
  const historyBox=$('dashboardKitHistory');
  const pendingCount=$('dashboardKitPendingCount');
- if(!requestsBox||!historyBox)return;
+ if(!historyBox)return;
  const role=String(S.user?.rol||S.user?.rol_nombre||'').toUpperCase();
  if(!['ADMIN','GESTOR'].includes(role)){
   if(pendingCount)pendingCount.textContent='Sin acceso';
@@ -1647,7 +1647,7 @@ async function loadDashboardKitOverview(){
   historyBox.innerHTML='<div class="empty">No hay acceso al historial de KIT desde este perfil.</div>';
   return;
  }
- requestsBox.innerHTML='<div class="empty">Consultando solicitudes registradas…</div>';
+ if(requestsBox)requestsBox.innerHTML='';
  historyBox.innerHTML='<div class="empty">Consultando historial…</div>';
  const drivers=Array.isArray(S.drivers)?S.drivers.filter(d=>d&&d.id!=null):[];
  const inventoryResults=await Promise.allSettled(drivers.map(d=>kitApi('/api/admin/kit/conductores/'+encodeURIComponent(d.id))));
@@ -1677,10 +1677,7 @@ async function loadDashboardKitOverview(){
    :'<div class="empty">'+(inventoryErrors?'No se pudo consultar el inventario KIT de los conductores.':'No hay recursos KIT asignados a los conductores consultados.')+'</div>';
   if(inventoryErrors&&inventory.length)inventoryBox.insertAdjacentHTML('beforeend','<div class="hint" style="padding:8px 10px">Algunos conductores no pudieron consultarse; los totales pueden estar incompletos.</div>');
  }
- const [requestsResult,historyResult]=await Promise.allSettled([
-  kitApi('/api/admin/kit/solicitudes'),
-  kitApi('/api/admin/kit/historial')
- ]);
+ const historyResult=await Promise.allSettled([kitApi('/api/admin/kit/historial')]).then(x=>x[0]);
  const fecha=value=>{
   if(!value)return '—';
   const d=new Date(value);
@@ -1725,22 +1722,6 @@ async function loadDashboardKitOverview(){
   PRESTAMO_LIBERADO:'Préstamo liberado'
  };
  const humanAction=value=>actionLabels[String(value||'').toUpperCase()]||String(value||'Movimiento registrado').replace(/_/g,' ').toLowerCase().replace(/\\b\\w/g,c=>c.toUpperCase());
- if(requestsResult.status==='fulfilled'){
-  const rows=Array.isArray(requestsResult.value.solicitudes)?requestsResult.value.solicitudes:[];
-  const pending=rows.filter(x=>String(x.estado||'').trim().toUpperCase()==='PENDIENTE');
-  if(pendingCount)pendingCount.textContent=pending.length+' pendiente'+(pending.length===1?'':'s');
-  const visible=[...rows].sort((a,b)=>new Date(b.creado_at||0)-new Date(a.creado_at||0)).slice(0,7);
-  requestsBox.innerHTML=visible.length
-   ?'<table><thead><tr><th>Fecha</th><th>Conductor / técnico</th><th>Recurso</th><th>Estado</th></tr></thead><tbody>'+visible.map(x=>{
-      const state=String(x.estado||'SIN ESTADO').trim().toUpperCase();
-      const cls=state==='PENDIENTE'?'pending':state==='AUTORIZADA'?'approved':state==='RECHAZADA'?'rejected':'';
-      return '<tr><td>'+esc(fecha(x.creado_at))+'</td><td>'+esc(x.conductor_nombre||'Sin conductor')+'<div class="hint">'+esc(x.tecnico_nombre||'Sin técnico')+'</div></td><td>'+esc(x.nombre_herramienta||'Sin recurso')+'</td><td><span class="ops-state '+cls+'">'+esc(state.replace(/_/g,' '))+'</span></td></tr>';
-    }).join('')+'</tbody></table>'
-   :'<div class="empty">No hay solicitudes de KIT registradas.</div>';
- }else{
-  if(pendingCount)pendingCount.textContent='No disponible';
-  requestsBox.innerHTML='<div class="empty">No se pudieron consultar las solicitudes: '+esc(requestsResult.reason?.message||'Error de conexión')+'</div>';
- }
  if(historyResult.status==='fulfilled'){
   const rows=Array.isArray(historyResult.value.historial)?historyResult.value.historial:[];
   const visible=[...rows].sort((a,b)=>new Date(b.creado_at||0)-new Date(a.creado_at||0)).slice(0,8);
