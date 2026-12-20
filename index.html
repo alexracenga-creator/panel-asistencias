@@ -4647,7 +4647,10 @@
 </details>
 </nav><div class="sidefoot"><div id="userLabel" class="hint" style="color:#dbe5f6"></div><button id="logout" class="secondary" style="width:100%;margin-top:10px">Cerrar sesión</button></div></aside>
 <main class="main"><header class="top"><h2 id="pageTitle">Dashboard operativo</h2><div class="topright"><span class="status"><i class="dot" id="apiDot"></i><span id="apiStatus">API pendiente</span></span><button id="refresh" class="secondary">Actualizar</button></div></header><div class="content"><div id="notice" class="alert hidden"></div>
-<section id="page-dashboard" class="page active"><div class="metrics" id="metrics"></div><div class="twocol"><div class="panel"><h3>Asistencias recientes</h3><div id="recent"></div></div><div class="panel"><h3>Mapa operativo GPS</h3><div id="dashMap" class="map"></div><p class="hint">Solo se dibujan coordenadas recibidas de la API.</p></div></div><div class="panel" style="margin-top:14px"><h3>Estado de conductores</h3><div id="dashboardDriverTools">
+<section id="page-dashboard" class="page active"><div class="command-hero">
+ <div class="command-hero-copy"><span class="command-eyebrow">CENTRO DE CONTROL</span><h2>Resumen operativo</h2><p>Supervisa asistencias, disponibilidad de conductores y actividad GPS desde un solo lugar.</p></div>
+ <div class="command-live"><span class="command-live-dot"></span><span>Datos conectados al sistema</span></div>
+</div><div class="metrics" id="metrics"></div><div class="twocol"><div class="panel"><h3>Asistencias recientes</h3><div id="recent"></div></div><div class="panel"><h3>Mapa operativo GPS</h3><div id="dashMap" class="map"></div><p class="hint">Solo se dibujan coordenadas recibidas de la API.</p></div></div><div class="panel" style="margin-top:14px"><h3>Estado de conductores</h3><div id="dashboardDriverTools">
  <input id="dashboardDriverSearch" type="search" placeholder="Buscar conductor...">
  <select id="dashboardDriverState">
   <option value="all">Todos los estados</option>
@@ -6997,6 +7000,38 @@ html, body {
 .gps-driver-filter-label{font-size:13px;font-weight:700;color:#334155}
 #gpsDriverFilter{min-width:220px;max-width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#172033;font:inherit}
 @media(max-width:600px){#gpsDriverFilter{flex:1;min-width:150px}}
+</style>
+
+<style id="DASHBOARD_AZUL_PREMIUM_V1">
+#page-dashboard{--dash-ink:#eaf2ff;--dash-muted:#9fb2cf;--dash-panel:#101f37;--dash-panel2:#142744;--dash-line:#263d5d;--dash-accent:#55a6ff;color:var(--dash-ink)}
+#page-dashboard .command-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 18px;padding:25px 28px;border:1px solid #29466c;border-radius:18px;background:radial-gradient(ellipse at 85% 15%,#1d4b7c 0%,transparent 42%),linear-gradient(120deg,#0b1a30,#142d4e 68%,#10233d);box-shadow:0 12px 28px #07132630}
+#page-dashboard .command-hero-copy{min-width:0}
+#page-dashboard .command-eyebrow{display:inline-block;margin-bottom:8px;color:#77bdff;font-size:10px;font-weight:850;letter-spacing:1.7px}
+#page-dashboard .command-hero h2{margin:0;color:#f5f9ff;font-size:clamp(22px,2.2vw,30px);letter-spacing:-.5px}
+#page-dashboard .command-hero p{margin:8px 0 0;color:#a9bdd8;font-size:13px;line-height:1.55}
+#page-dashboard .command-live{display:flex;align-items:center;gap:9px;flex:0 0 auto;padding:10px 13px;border:1px solid #31577b;border-radius:999px;background:#0c2440;color:#c7e5ff;font-size:11px;font-weight:750}
+#page-dashboard .command-live-dot{width:8px;height:8px;border-radius:50%;background:#36d399;box-shadow:0 0 0 4px #36d39920,0 0 12px #36d399}
+#page-dashboard .metrics{gap:12px}
+#page-dashboard .metric{min-height:112px;padding:18px;border:1px solid var(--dash-line);border-radius:14px;background:linear-gradient(155deg,#172b49,#0f1e34);box-shadow:0 8px 20px #07132620}
+#page-dashboard .metric .label{color:#a9bdd8;font-size:11px;font-weight:800;letter-spacing:.55px}
+#page-dashboard .metric .number{margin-top:7px;color:#f5f9ff;font-size:29px;font-weight:850}
+#page-dashboard .twocol{gap:14px}
+#page-dashboard .panel{border:1px solid var(--dash-line);border-radius:15px;background:linear-gradient(160deg,#142743,#0f1e34);color:#eaf2ff;box-shadow:0 8px 22px #07132624}
+#page-dashboard .panel h3{color:#eaf2ff}
+#page-dashboard .panel .hint{color:#9fb2cf}
+#page-dashboard #dashMap{border:1px solid #294466;border-radius:11px;overflow:hidden}
+#page-dashboard #recent table,#page-dashboard #driverSummary table{color:#dce9fb}
+#page-dashboard #recent th,#page-dashboard #driverSummary th{background:#1b3455;color:#bcd8f8;border-color:#294466}
+#page-dashboard #recent td,#page-dashboard #driverSummary td{background:#12243e;color:#dce9fb;border-color:#263d5d}
+#page-dashboard #recent tr:hover td,#page-dashboard #driverSummary tr:hover td{background:#193252}
+#page-dashboard #dashboardDriverTools input,#page-dashboard #dashboardDriverTools select{background:#0d1d33;color:#eaf2ff;border-color:#304967}
+#page-dashboard .dashboard-driver-kpi{background:linear-gradient(155deg,#172b49,#0f1e34);border-color:#2b4363;box-shadow:none}
+#page-dashboard .dashboard-driver-kpi span{color:#a9bdd8}
+#page-dashboard .dashboard-driver-kpi strong{color:#f5f9ff}
+#page-dashboard .dashboard-location-button{background:#183b62;color:#b9dcff}
+#page-dashboard .dashboard-route-active{background:#123d35;color:#79e6b6}
+#page-dashboard .dashboard-route-inactive{background:#26364b;color:#b5c4d8}
+@media(max-width:700px){#page-dashboard .command-hero{align-items:flex-start;flex-direction:column;padding:20px}#page-dashboard .command-live{align-self:flex-start}#page-dashboard .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#page-dashboard .twocol{grid-template-columns:1fr}}
 </style>
 </body></html>
 
