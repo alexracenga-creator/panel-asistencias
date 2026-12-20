@@ -1655,6 +1655,7 @@ async function refreshAll(){
    console.warn(marcadorError);
   }
   const errors=[...resultados.filter(Boolean),...(marcadorError?[marcadorError]:[])];
+ renderDashboardCommandCenter();
  $('apiStatus').textContent=errors.length?'API con errores':'Consultas finalizadas';
  $('apiDot').style.background=errors.length?'#dc2626':'#16a34a';
  if(errors.length)note(errors.join('\n'),true);
