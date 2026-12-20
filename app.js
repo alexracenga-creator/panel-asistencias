@@ -527,7 +527,7 @@ function drawMap(key,id,rows){
    html:`<div class="gps-marker-compact ${st.key} ${group.ids.includes(selectedId)?'selected':''}" style="--gps-color:${st.color}" aria-label="${count>1?count+' conductores':esc(name)}">
     <svg viewBox="0 0 28 34" width="25" height="30" aria-hidden="true">
      <path d="M14 1.5C7.1 1.5 2 6.7 2 13.3c0 8.1 12 18.9 12 18.9s12-10.8 12-18.9C26 6.7 20.9 1.5 14 1.5Z" fill="var(--gps-color)" stroke="#fff" stroke-width="1.8"/>
-     ${count>1?'<text x="14" y="17.2" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">'+markerLabel+'</text>':'<circle cx="14" cy="11.5" r="3.1" fill="#fff"/><path d="M8.5 21c.5-4 2.5-6 5.5-6s5 2 5.5 6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>'}
+     ${count>1?'<text x="14" y="17.2" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">'+markerLabel+'</text>':'<text x="14" y="18.2" text-anchor="middle" font-size="12" font-family="Arial,sans-serif" font-weight="800" fill="#fff">'+esc(String(name).trim().charAt(0).toUpperCase()||'C')+'</text>'}
     </svg>
    </div>`,
    iconSize:[25,30],iconAnchor:[12.5,29],popupAnchor:[0,-27]
