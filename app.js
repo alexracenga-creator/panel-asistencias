@@ -5060,6 +5060,8 @@ async function kitDashboardLoad(){
  if(refresh)refresh.disabled=false;
  if(!success){summary.innerHTML='<div class="kit-dashboard-error">No fue posible consultar los inventarios. Verifica tu conexión o permisos e inténtalo de nuevo.</div>';return;}
  const errors=drivers.length-success;
+ const toggleValues={kitToggleDrivers:success,kitToggleAvailable:totalAvailable,kitToggleOccupied:totalOccupied};
+ Object.entries(toggleValues).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.textContent=String(value);});
  summary.innerHTML='<div class="kit-dash-kpi"><span>Unidades consultadas</span><strong>'+totalAssigned+'</strong></div><div class="kit-dash-kpi available"><span>Disponibles</span><strong>'+totalAvailable+'</strong></div><div class="kit-dash-kpi occupied"><span>En uso</span><strong>'+totalOccupied+'</strong></div><div class="kit-dash-kpi"><span>Conductores consultados</span><strong>'+success+'</strong></div>'+(errors?'<div class="kit-dashboard-error" style="grid-column:1/-1">'+errors+' conductor(es) no pudieron consultarse; los totales corresponden solo a consultas exitosas.</div>':'');
  kitDashboardRender();
 }
