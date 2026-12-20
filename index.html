@@ -4721,6 +4721,22 @@
 #page-dashboard .kit-occupancy-row strong{font-size:11px;color:#183657}
 #page-dashboard .kit-occupancy-row span,#page-dashboard .kit-occupancy-empty{font-size:10px;color:#60758d;white-space:normal}
 </style>
+<style id="KIT_OPERATIONAL_SUMMARY_V1">
+#page-dashboard .kit-summary-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:14px 0}
+#page-dashboard .kit-summary-card{display:flex;align-items:center;gap:13px;min-width:0;min-height:78px;padding:13px 15px;box-sizing:border-box;background:#fff;border:1px solid #dce5f0;border-radius:13px;box-shadow:0 3px 12px rgba(25,50,85,.05)}
+#page-dashboard .kit-summary-icon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:10px;background:#e7f0ff;color:#1762c4;font-size:22px;font-weight:900}
+#page-dashboard .kit-summary-icon.kit-green{background:#dcfce7;color:#15803d}
+#page-dashboard .kit-summary-icon.kit-amber{background:#fff1d6;color:#a16207}
+#page-dashboard .kit-summary-card div{display:flex;flex-direction:column;gap:3px;min-width:0}
+#page-dashboard .kit-summary-card strong{font-size:23px;line-height:1.1;color:#102a49;font-weight:900}
+#page-dashboard .kit-summary-card small{font-size:10px;color:#5b7089;font-weight:700;line-height:1.3}
+#page-dashboard .ops-kit-inventory-panel .kit-occupancy-cell{min-width:280px;white-space:normal}
+#page-dashboard .kit-occupancy-row{padding:6px 0;border-bottom:1px solid #e7edf4}
+#page-dashboard .kit-occupancy-row strong{font-size:11px;color:#183657}
+#page-dashboard .kit-occupancy-row span{display:block;font-size:10px;color:#60758d;white-space:normal;line-height:1.45}
+@media(max-width:1050px){#page-dashboard .kit-summary-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){#page-dashboard .kit-summary-cards{grid-template-columns:repeat(2,minmax(0,1fr))}#page-dashboard .kit-summary-card{padding:10px;gap:8px}}
+</style>
 </head><body>
 <section id="login" class="login"><div class="login-art"><img src="asistencias-portada.webp" alt="Asistencias: técnico, conductor y seguimiento GPS"></div><div class="loginbox"><h1>Bienvenido</h1><p class="muted">Inicia sesión para acceder al panel de control</p><form id="loginForm"><label class="field">Cédula<input id="cedula" required autocomplete="username"></label><label class="field">Contraseña<input id="password" type="password" required autocomplete="current-password"></label><label class="field">URL base del backend<input id="apiBase" type="text" value="https://asistencias-backend-production-813270db.up.railway.app" readonly disabled tabindex="-1" aria-readonly="true" autocomplete="off" style="pointer-events:none;user-select:none;"></label><button style="width:100%;margin-top:10px">Iniciar sesión</button></form><p id="loginError" class="hint"></p></div></section>
 <div id="shell" class="shell hidden"><aside class="sidebar"><div class="brand">ASISTENCIAS<small>Panel de operación</small></div><nav id="nav" class="nav">
@@ -4766,6 +4782,13 @@
  <div class="panel ops-dashboard-panel">
   <div class="ops-panel-heading"><div><span class="ops-eyebrow">SEGUIMIENTO</span><h3>Asistencias recientes</h3></div><span class="ops-panel-note">Registros del día seleccionado</span></div>
   <div id="recent" class="ops-feed"></div>
+ </div>
+ <div class="kit-summary-cards" id="dashboardKitSummary">
+  <div class="kit-summary-card"><span class="kit-summary-icon">⚒</span><div><strong data-kit-summary="resources">—</strong><small>Tipos de recursos</small></div></div>
+  <div class="kit-summary-card"><span class="kit-summary-icon">▱</span><div><strong data-kit-summary="assigned">—</strong><small>Unidades asignadas</small></div></div>
+  <div class="kit-summary-card"><span class="kit-summary-icon kit-green">✓</span><div><strong data-kit-summary="available">—</strong><small>Disponibles</small></div></div>
+  <div class="kit-summary-card"><span class="kit-summary-icon kit-amber">⚒</span><div><strong data-kit-summary="occupied">—</strong><small>En uso</small></div></div>
+  <div class="kit-summary-card"><span class="kit-summary-icon">♙</span><div><strong data-kit-summary="drivers">—</strong><small>Conductores con recursos</small></div></div>
  </div>
  <div class="panel ops-dashboard-panel ops-kit-inventory-panel"><div class="ops-panel-heading"><div><span class="ops-eyebrow">RECURSOS ASIGNADOS</span><h3>Inventario KIT por conductor</h3></div><span class="ops-panel-note">Unidades disponibles y en uso</span></div><div id="dashboardKitInventory" class="ops-feed"><div class="empty">Consultando inventario KIT…</div></div></div>
  <div class="panel ops-dashboard-panel ops-history-panel"><div class="ops-panel-heading"><div><span class="ops-eyebrow">TRAZABILIDAD</span><h3>Últimos movimientos del KIT</h3></div><span class="ops-panel-note">Movimientos registrados por el sistema</span></div><div id="dashboardKitHistory" class="ops-feed"><div class="empty">Consultando historial…</div></div></div>
