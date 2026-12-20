@@ -1202,7 +1202,7 @@ if(arrivalMapCard.style.display!=='none'){
   overlay.appendChild(modal);
   document.body.appendChild(overlay);
 }
-function renderAssist(){renderDashboardCommandCenter();
+function renderAssist(){
 const driverSelect=$('assistDriver');
 if(driverSelect){
  const selectedDriver=driverSelect.value;
@@ -1397,7 +1397,7 @@ function renderDashboardDrivers(){
   });
  }
 }
-function renderDrivers(){renderDashboardCommandCenter();let q=($('driverQ')?.value||'').toLowerCase(),rows=S.drivers.filter(r=>JSON.stringify(r).toLowerCase().includes(q));drawMap('dash','dashMap',S.drivers);drawMap('live','liveMap',S.drivers);table('driversTable',rows,[{label:'Conductor',v:r=>val(r,'nombre_completo','nombre','usuario_nombre','usuario_id')},{label:'Estado operativo',html:r=>pill(effectiveDriverStatus(r))},{label:'Ruta',html:r=>{
+function renderDrivers(){let q=($('driverQ')?.value||'').toLowerCase(),rows=S.drivers.filter(r=>JSON.stringify(r).toLowerCase().includes(q));drawMap('live','liveMap',S.drivers);table('driversTable',rows,[{label:'Conductor',v:r=>val(r,'nombre_completo','nombre','usuario_nombre','usuario_id')},{label:'Estado operativo',html:r=>pill(effectiveDriverStatus(r))},{label:'Ruta',html:r=>{
 const isPanelAdmin=String(S.user?.rol||'').toUpperCase()==='ADMIN'&&String(S.user?.scope||'').toUpperCase()==='PANEL';
 if(!isPanelAdmin)return '';
 const active=(r.route_active===true||String(r.route_active).toLowerCase()==='true')&&(!r.route_date||colombiaDateKey(r.route_date)===colombiaToday());
@@ -1610,6 +1610,61 @@ function renderHistory(){
       bloques+'</section>';
   }).join('');
 }
+async function loadDashboardKitOverview(){
+ const requestsBox=$('dashboardKitRequests');
+ const historyBox=$('dashboardKitHistory');
+ const pendingCount=$('dashboardKitPendingCount');
+ if(!requestsBox||!historyBox)return;
+ const role=String(S.user?.rol||S.user?.rol_nombre||'').toUpperCase();
+ if(!['ADMIN','GESTOR'].includes(role)){
+  if(pendingCount)pendingCount.textContent='Sin acceso';
+  requestsBox.innerHTML='<div class="empty">El resumen de KIT está disponible para perfiles de administración y gestión.</div>';
+  historyBox.innerHTML='<div class="empty">No hay acceso al historial de KIT desde este perfil.</div>';
+  return;
+ }
+ requestsBox.innerHTML='<div class="empty">Consultando solicitudes registradas…</div>';
+ historyBox.innerHTML='<div class="empty">Consultando historial…</div>';
+ const [requestsResult,historyResult]=await Promise.allSettled([
+  kitApi('/api/admin/kit/solicitudes'),
+  kitApi('/api/admin/kit/historial')
+ ]);
+ const fecha=value=>{
+  if(!value)return '—';
+  const d=new Date(value);
+  return Number.isNaN(d.getTime())?'—':d.toLocaleString('es-CO',{timeZone:'America/Bogota',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+ };
+ if(requestsResult.status==='fulfilled'){
+  const rows=Array.isArray(requestsResult.value.solicitudes)?requestsResult.value.solicitudes:[];
+  const pending=rows.filter(x=>String(x.estado||'').trim().toUpperCase()==='PENDIENTE');
+  if(pendingCount)pendingCount.textContent=pending.length+' pendiente'+(pending.length===1?'':'s');
+  const visible=[...rows].sort((a,b)=>new Date(b.creado_at||0)-new Date(a.creado_at||0)).slice(0,7);
+  requestsBox.innerHTML=visible.length
+   ?'<table><thead><tr><th>Fecha</th><th>Conductor / técnico</th><th>Recurso</th><th>Estado</th></tr></thead><tbody>'+visible.map(x=>{
+      const state=String(x.estado||'SIN ESTADO').trim().toUpperCase();
+      const cls=state==='PENDIENTE'?'pending':state==='AUTORIZADA'?'approved':state==='RECHAZADA'?'rejected':'';
+      return '<tr><td>'+esc(fecha(x.creado_at))+'</td><td>'+esc(x.conductor_nombre||'Sin conductor')+'<div class="hint">'+esc(x.tecnico_nombre||'Sin técnico')+'</div></td><td>'+esc(x.nombre_herramienta||'Sin recurso')+'</td><td><span class="ops-state '+cls+'">'+esc(state.replace(/_/g,' '))+'</span></td></tr>';
+    }).join('')+'</tbody></table>'
+   :'<div class="empty">No hay solicitudes de KIT registradas.</div>';
+ }else{
+  if(pendingCount)pendingCount.textContent='No disponible';
+  requestsBox.innerHTML='<div class="empty">No se pudieron consultar las solicitudes: '+esc(requestsResult.reason?.message||'Error de conexión')+'</div>';
+ }
+ if(historyResult.status==='fulfilled'){
+  const rows=Array.isArray(historyResult.value.historial)?historyResult.value.historial:[];
+  const visible=[...rows].sort((a,b)=>new Date(b.creado_at||0)-new Date(a.creado_at||0)).slice(0,8);
+  historyBox.innerHTML=visible.length
+   ?'<table><thead><tr><th>Fecha</th><th>Conductor</th><th>Movimiento</th><th>Detalle</th></tr></thead><tbody>'+visible.map(x=>{
+      let detail='—';
+      if(x.detalle!==undefined&&x.detalle!==null){
+       try{detail=typeof x.detalle==='string'?x.detalle:JSON.stringify(x.detalle)}catch{detail='Detalle registrado'}
+      }
+      return '<tr><td>'+esc(fecha(x.creado_at))+'</td><td>'+esc(x.conductor_nombre||'—')+'</td><td>'+esc(x.accion||'Movimiento')+'</td><td>'+esc(detail)+'</td></tr>';
+    }).join('')+'</tbody></table>'
+   :'<div class="empty">No hay movimientos de KIT registrados.</div>';
+ }else{
+  historyBox.innerHTML='<div class="empty">No se pudo consultar el historial: '+esc(historyResult.reason?.message||'Error de conexión')+'</div>';
+ }
+}
 async function refreshAll(){
  startRealtime();
  $('notice').classList.add('hidden');
@@ -1647,7 +1702,7 @@ async function refreshAll(){
    console.warn(marcadorError);
   }
   const errors=[...resultados.filter(Boolean),...(marcadorError?[marcadorError]:[])];
- renderDashboardCommandCenter();
+ await loadDashboardKitOverview();
  $('apiStatus').textContent=errors.length?'API con errores':'Consultas finalizadas';
  $('apiDot').style.background=errors.length?'#dc2626':'#16a34a';
  if(errors.length)note(errors.join('\n'),true);
@@ -2134,7 +2189,7 @@ function renderKitAdminDriverSelector(){
     $('kitStandardTable').textContent='';
   }
   kitLoadRequests();
-}function showPage(k){document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));$('page-'+k).classList.add('active');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===k));$('pageTitle').textContent=titles[k];if(k==='kitInventory')renderKitAdminDriverSelector();if(k==='map')setTimeout(()=>{S.maps.live?.invalidateSize();drawMap('live','liveMap',S.drivers)},100);if(k==='dashboard')setTimeout(()=>{S.maps.dash?.invalidateSize();drawMap('dash','dashMap',S.drivers)},100)}
+}function showPage(k){document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));$('page-'+k).classList.add('active');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===k));$('pageTitle').textContent=titles[k];if(k==='kitInventory')renderKitAdminDriverSelector();if(k==='map')setTimeout(()=>{S.maps.live?.invalidateSize();drawMap('live','liveMap',S.drivers)},100);}
 function professionalPasswordPrompt() {
   return new Promise(resolve => {
     const overlay = document.createElement('div');
