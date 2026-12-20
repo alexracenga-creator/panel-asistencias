@@ -2266,7 +2266,8 @@ async function refreshAssistAutomatically(){
   assistAutoRefreshBusy=false;
  }
 }
-setInterval(refreshAssistAutomatically,1000);
+setInterval(refreshAssistAutomatically,15000);
+// OPTIMIZACION_POLLING_SSE_V1: SSE mantiene actualizaciones inmediatas; estos intervalos son respaldo.
 /* REFRESCO GPS UNIFICADO:
    La actualización general ya consulta ubicaciones y solo reconstruye
    la tabla cuando detecta cambios. Se elimina el refresco duplicado. */
@@ -2281,7 +2282,7 @@ setInterval(async()=>{
   if(JSON.stringify(conductores)!==JSON.stringify(S.drivers)){S.drivers=conductores;renderDrivers()}
  }catch(e){console.warn('Actualización automática del panel:',e.message)}
  finally{panelRefreshBusy=false}
-},1000);
+},15000);
 document.addEventListener('visibilitychange',()=>{
  if(!document.hidden)refreshAssistAutomatically();
 });[['reloadAssist',refreshAll],['reloadDrivers',refreshAll],['reloadUsers',refreshAll],['reloadVehicles',refreshAll],['reloadHistory',refreshAll],['reloadResources',refreshAll],['reloadSites',refreshAll]].forEach(([id,fn])=>$(id).onclick=fn);
