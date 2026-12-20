@@ -251,6 +251,11 @@ function bindGpsMapFilters(){
   if(!el||el.dataset.ready==='1')return;
   el.dataset.ready='1';
   el.addEventListener('change',()=>{
+   if(el.checked&&name!=='Completadas'){
+    // Las capas operativas pueden activarse desde Completadas y la desmarcan automáticamente.
+    const completed=document.getElementById('gpsFilterCompletadas');
+    if(completed)completed.checked=false;
+   }
    if(name==='Completadas'&&el.checked){
     ['Gps','Activas','Escaleras'].forEach(otherName=>{
      const other=document.getElementById('gpsFilter'+otherName);
