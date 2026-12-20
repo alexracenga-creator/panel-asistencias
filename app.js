@@ -4997,3 +4997,83 @@ try {
 // KIT_CARGA_SIN_SPINNER_EN_REFRESCOS_V1
 
 
+
+
+let kitDashboardCache=[];
+let kitDashboardLoaded=false;
+function kitDashboardDriverName(driver){return String(driver.nombre_completo||driver.nombre||driver.usuario_nombre||'Conductor sin nombre');}
+function kitDashboardRender(){
+ const search=String(document.getElementById('kitDashboardSearch')?.value||'').trim().toLocaleLowerCase('es-CO');
+ const box=document.getElementById('kitDashboardDrivers');
+ if(!box)return;
+ const rows=kitDashboardCache.filter(x=>!search||x.name.toLocaleLowerCase('es-CO').includes(search)||x.resources.some(r=>r.name.toLocaleLowerCase('es-CO').includes(search)));
+ box.innerHTML=rows.length?rows.map(x=>{
+  const lines=x.resources.map(r=>'<div class="kit-resource-line"><div><div class="kit-resource-name">'+esc(r.name)+'</div><div class="kit-resource-meta">'+esc(r.detail)+'</div></div><span class="kit-resource-state '+(r.busy?'busy':'free')+'">'+(r.busy?'EN USO':'DISPONIBLE')+'</span></div>').join('');
+  return '<article class="kit-driver-card"><header class="kit-driver-card-head"><strong>'+esc(x.name)+'</strong><div class="kit-driver-counts"><span class="free">'+x.available+' disponibles</span><span class="busy">'+x.occupied+' en uso</span></div></header><div class="kit-driver-resources">'+(lines||'<div class="kit-dashboard-empty">No tiene recursos KIT asignados.</div>')+'</div></article>';
+ }).join(''):'<div class="kit-dashboard-empty">No hay conductores o recursos que coincidan con la búsqueda.</div>';
+}
+async function kitDashboardLoad(){
+ const summary=document.getElementById('kitDashboardSummary');
+ const box=document.getElementById('kitDashboardDrivers');
+ const refresh=document.getElementById('kitDashboardRefresh');
+ if(!summary||!box)return;
+ if(!Array.isArray(S.drivers)||!S.drivers.length){summary.innerHTML='<div class="kit-dashboard-error">No hay conductores cargados para consultar.</div>';return;}
+ if(refresh)refresh.disabled=true;
+ summary.innerHTML='<div class="kit-dashboard-loading">Consultando inventario real de los conductores…</div>';
+ box.innerHTML='';
+ const drivers=S.drivers.filter(d=>d&&d.id!=null);
+ const results=await Promise.allSettled(drivers.map(d=>kitApi('/api/admin/kit/conductores/'+encodeURIComponent(d.id))));
+ let totalAvailable=0,totalOccupied=0,totalAssigned=0,success=0;
+ const records=[];
+ results.forEach((result,index)=>{
+  if(result.status!=='fulfilled')return;
+  success++;
+  const driver=drivers[index],data=result.value||{};
+  const units=Array.isArray(data.unidades)?data.unidades:[];
+  const extras=Array.isArray(data.adicionales)?data.adicionales:[];
+  const resources=[];
+  units.forEach(u=>{
+   const state=String(u.unidad_estado||'').toUpperCase();
+   if(state==='INACTIVA')return;
+   const busy=state==='OCUPADA';
+   const name=String(u.herramienta||'Recurso sin nombre');
+   const unit=u.numero_unidad!=null?'Unidad '+u.numero_unidad:'Unidad sin número';
+   const tech=u.tecnico_nombre?' · Técnico: '+u.tecnico_nombre:'';
+   const assist=u.asistencia_estado?' · Asistencia: '+String(u.asistencia_estado).replace(/_/g,' '):'';
+   resources.push({name,busy,detail:unit+tech+assist});
+   if(busy)totalOccupied++;else if(state==='DISPONIBLE')totalAvailable++;
+   totalAssigned++;
+  });
+  extras.forEach(x=>{
+   if(String(x.asignacion_estado||'').toUpperCase()!=='ACTIVO')return;
+   const qty=Math.max(1,Number(x.cantidad)||1);
+   const name=String(x.herramienta||'Recurso adicional');
+   const tech=x.tecnico_nombre?' · Técnico: '+x.tecnico_nombre:'';
+   const assist=x.asistencia_estado?' · Asistencia: '+String(x.asistencia_estado).replace(/_/g,' '):'';
+   resources.push({name,busy:true,detail:qty+' unidad(es) · Recurso adicional'+tech+assist});
+   totalOccupied+=qty;totalAssigned+=qty;
+  });
+  records.push({name:kitDashboardDriverName(driver),resources,available:resources.filter(r=>!r.busy).length,occupied:resources.filter(r=>r.busy).length});
+ });
+ kitDashboardCache=records;
+ kitDashboardLoaded=true;
+ if(refresh)refresh.disabled=false;
+ if(!success){summary.innerHTML='<div class="kit-dashboard-error">No fue posible consultar los inventarios. Verifica tu conexión o permisos e inténtalo de nuevo.</div>';return;}
+ const errors=drivers.length-success;
+ summary.innerHTML='<div class="kit-dash-kpi"><span>Unidades consultadas</span><strong>'+totalAssigned+'</strong></div><div class="kit-dash-kpi available"><span>Disponibles</span><strong>'+totalAvailable+'</strong></div><div class="kit-dash-kpi occupied"><span>En uso</span><strong>'+totalOccupied+'</strong></div><div class="kit-dash-kpi"><span>Conductores consultados</span><strong>'+success+'</strong></div>'+(errors?'<div class="kit-dashboard-error" style="grid-column:1/-1">'+errors+' conductor(es) no pudieron consultarse; los totales corresponden solo a consultas exitosas.</div>':'');
+ kitDashboardRender();
+}
+document.addEventListener('click',event=>{
+ const toggle=event.target.closest('#kitDashboardToggle');
+ if(toggle){
+  const content=document.getElementById('kitDashboardContent');
+  const opening=content?.hidden===true;
+  if(content)content.hidden=!opening;
+  toggle.setAttribute('aria-expanded',String(opening));
+  const label=document.getElementById('kitDashboardToggleLabel');
+  if(label)label.innerHTML=opening?'Ocultar inventario <b>⌃</b>':'Ver inventario <b>⌄</b>';
+  if(opening&&!kitDashboardLoaded)kitDashboardLoad();
+ }
+ if(event.target.closest('#kitDashboardRefresh'))kitDashboardLoad();
+});
+document.addEventListener('input',event=>{if(event.target.id==='kitDashboardSearch')kitDashboardRender();});
