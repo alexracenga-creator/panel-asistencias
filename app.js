@@ -1656,16 +1656,42 @@ async function loadDashboardKitOverview(){
  for(let i=0;i<inventoryResults.length;i++){
   const result=inventoryResults[i];
   if(result.status!=='fulfilled'){inventoryErrors++;continue;}
-  const driverName=drivers[i].nombre_completo||drivers[i].nombre||drivers[i].conductor_nombre||'Conductor';
-  const elements=Array.isArray(result.value.elementos)?result.value.elementos:[];
+  const driver=drivers[i];
+  const driverName=driver.nombre_completo||driver.nombre||driver.conductor_nombre||'Conductor';
+  const payload=result.value||{};
+  const elements=Array.isArray(payload.elementos)?payload.elementos:[];
+  const units=Array.isArray(payload.unidades)?payload.unidades:[];
+  const extras=Array.isArray(payload.adicionales)?payload.adicionales:[];
   for(const item of elements){
    const name=String(item.nombre||'Recurso sin nombre');
    const key=name.trim().toLocaleUpperCase('es-CO');
-   const current=inventoryByName.get(key)||{nombre:name,cantidad:0,disponibles:0,ocupadas:0,conductores:new Set()};
+   const current=inventoryByName.get(key)||{nombre:name,cantidad:0,disponibles:0,ocupadas:0,conductores:new Set(),ocupaciones:[]};
    current.cantidad+=Number(item.cantidad)||0;
    current.disponibles+=Number(item.disponibles)||0;
    current.ocupadas+=Number(item.ocupadas)||0;
    current.conductores.add(driverName);
+   inventoryByName.set(key,current);
+  }
+  for(const unit of units){
+   if(String(unit.unidad_estado||'').toUpperCase()!=='OCUPADA')continue;
+   const name=String(unit.herramienta||'Recurso sin nombre');
+   const key=name.trim().toLocaleUpperCase('es-CO');
+   const current=inventoryByName.get(key)||{nombre:name,cantidad:0,disponibles:0,ocupadas:0,conductores:new Set(),ocupaciones:[]};
+   const number=unit.numero_unidad!=null?'Unidad '+unit.numero_unidad:'Unidad ocupada';
+   const technician=unit.tecnico_nombre?(' · Técnico: '+unit.tecnico_nombre):'';
+   const assistance=unit.asistencia_id?(' · Asistencia #'+unit.asistencia_id):'';
+   current.ocupaciones.push({conductor:driverName,detalle:number+technician+assistance});
+   inventoryByName.set(key,current);
+  }
+  for(const extra of extras){
+   if(String(extra.asignacion_estado||'').toUpperCase()!=='ACTIVO')continue;
+   const name=String(extra.herramienta||'Recurso adicional');
+   const key=name.trim().toLocaleUpperCase('es-CO');
+   const current=inventoryByName.get(key)||{nombre:name,cantidad:0,disponibles:0,ocupadas:0,conductores:new Set(),ocupaciones:[]};
+   const qty=Math.max(1,Number(extra.cantidad)||1);
+   const technician=extra.tecnico_nombre?(' · Técnico: '+extra.tecnico_nombre):'';
+   const assistance=extra.asistencia_id?(' · Asistencia #'+extra.asistencia_id):'';
+   current.ocupaciones.push({conductor:driverName,detalle:'Recurso adicional · '+qty+' unidad(es)'+technician+assistance});
    inventoryByName.set(key,current);
   }
  }
@@ -1673,7 +1699,12 @@ async function loadDashboardKitOverview(){
  if(inventoryBox){
   const inventory=[...inventoryByName.values()].sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
   inventoryBox.innerHTML=inventory.length
-   ?'<table><thead><tr><th>Recurso</th><th>Unidades asignadas</th><th>Disponibles</th><th>En uso</th><th>Conductores</th></tr></thead><tbody>'+inventory.map(x=>'<tr><td>'+esc(x.nombre)+'</td><td><strong>'+x.cantidad+'</strong></td><td><span class="ops-state approved">'+x.disponibles+'</span></td><td><span class="ops-state pending">'+x.ocupadas+'</span></td><td>'+x.conductores.size+'</td></tr>').join('')+'</tbody></table>'
+   ?'<table><thead><tr><th>Recurso</th><th>Unidades asignadas</th><th>Disponibles</th><th>En uso</th><th>Conductores</th><th>Ocupación por conductor</th></tr></thead><tbody>'+inventory.map(x=>{
+      const occupied=x.ocupaciones.length
+       ?x.ocupaciones.map(o=>'<div class="kit-occupancy-row"><strong>'+esc(o.conductor)+'</strong><span>'+esc(o.detalle)+'</span></div>').join('')
+       :'<span class="kit-occupancy-empty">Sin unidades ocupadas</span>';
+      return '<tr><td>'+esc(x.nombre)+'</td><td><strong>'+x.cantidad+'</strong></td><td><span class="ops-state approved">'+x.disponibles+'</span></td><td><span class="ops-state pending">'+x.ocupadas+'</span></td><td>'+x.conductores.size+'</td><td class="kit-occupancy-cell">'+occupied+'</td></tr>';
+    }).join('')+'</tbody></table>'
    :'<div class="empty">'+(inventoryErrors?'No se pudo consultar el inventario KIT de los conductores.':'No hay recursos KIT asignados a los conductores consultados.')+'</div>';
   if(inventoryErrors&&inventory.length)inventoryBox.insertAdjacentHTML('beforeend','<div class="hint" style="padding:8px 10px">Algunos conductores no pudieron consultarse; los totales pueden estar incompletos.</div>');
  }
