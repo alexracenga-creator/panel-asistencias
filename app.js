@@ -1443,7 +1443,7 @@ function renderUsers(){
   );
   table('usersTable',usuariosActivos.filter(r=>
     JSON.stringify(r).toLowerCase().includes(q)
-  ),[{label:'ID',v:r=>r.id},{label:'Cédula',v:r=>r.cedula},{label:'Nombre',v:r=>val(r,'nombre_completo','nombre')},{label:'Rol',v:r=>val(r,'rol_nombre','rol','rol_id')},{label:'Sede',v:r=>val(r,'sede_nombre','sede_id')},{label:'Activo',html:r=>pill('ACTIVO')},{label:'Acciones',html:r=>`<button type="button" data-user-delete="${esc(r.id)}">Eliminar</button>`}]);
+  ),[{label:'ID',v:r=>r.id},{label:'Cédula',v:r=>r.cedula},{label:'Nombre',v:r=>val(r,'nombre_completo','nombre')},{label:'Teléfono',v:r=>val(r,'telefono','teléfono','celular')},{label:'Rol',v:r=>val(r,'rol_nombre','rol','rol_id')},{label:'Sede',v:r=>val(r,'sede_nombre','sede_id')},{label:'Activo',html:r=>pill('ACTIVO')},{label:'Acciones',html:r=>`<button type="button" data-user-delete="${esc(r.id)}">Eliminar</button>`}]);
 }
 function renderVehicles(){table('vehiclesTable',S.vehicles,[{label:'ID',v:r=>r.id},{label:'Placa',v:r=>r.placa},{label:'Tipo',v:r=>r.tipo},{label:'Marca/modelo',v:r=>[r.marca,r.modelo].filter(Boolean).join(' ')},{label:'Sede',v:r=>val(r,'sede_nombre','sede_id')},{label:'Activo',v:r=>val(r,'activo','estado')}])}
 function renderHistory(){
