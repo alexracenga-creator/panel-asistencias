@@ -4620,6 +4620,47 @@
     height: 15px !important;
 }
 </style><link rel="preload" as="image" href="asistencias-portada.webp">
+<style id="KIT_DRIVER_POWERBI_PANEL">
+#page-dashboard .kit-dashboard-module{margin-top:14px;padding:0;overflow:hidden;border:1px solid #d9e3ef;border-radius:15px;background:#fff;box-shadow:0 5px 18px rgba(18,43,74,.06)}
+#page-dashboard .kit-dashboard-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 20px;border:0;background:linear-gradient(110deg,#102844,#183d63);color:#fff;text-align:left;cursor:pointer}
+#page-dashboard .kit-toggle-left{display:flex;align-items:center;gap:13px;min-width:0}
+#page-dashboard .kit-toggle-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:11px;background:#ffffff1c;color:#fff;font-size:23px}
+#page-dashboard .kit-toggle-left strong{display:block;font-size:15px;font-weight:800}
+#page-dashboard .kit-toggle-left small{display:block;margin-top:4px;color:#c4d5e8;font-size:11px;font-weight:400}
+#page-dashboard .kit-toggle-action{flex:0 0 auto;padding:8px 12px;border-radius:9px;background:#ffffff18;color:#fff;font-size:11px;font-weight:750}
+#page-dashboard .kit-dashboard-content{padding:18px}
+#page-dashboard .kit-dashboard-toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:16px}
+#page-dashboard .kit-dashboard-toolbar h3{margin:0;color:#173553;font-size:17px}
+#page-dashboard .kit-dashboard-toolbar p{margin:5px 0 0;color:#71839a;font-size:11px}
+#page-dashboard .kit-dashboard-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#page-dashboard .kit-dashboard-actions input{min-width:210px;padding:9px 11px;border:1px solid #cbd7e5;border-radius:9px;font:inherit;font-size:12px}
+#page-dashboard .kit-dashboard-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:15px}
+#page-dashboard .kit-dash-kpi{padding:13px 15px;border:1px solid #e0e8f1;border-radius:11px;background:#f8fafd}
+#page-dashboard .kit-dash-kpi span{display:block;color:#647990;font-size:10px;font-weight:700}
+#page-dashboard .kit-dash-kpi strong{display:block;margin-top:5px;color:#132e4d;font-size:25px;font-weight:850}
+#page-dashboard .kit-dash-kpi.available strong{color:#15803d}
+#page-dashboard .kit-dash-kpi.occupied strong{color:#b77912}
+#page-dashboard .kit-dashboard-drivers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#page-dashboard .kit-driver-card{min-width:0;border:1px solid #dce5ef;border-radius:12px;overflow:hidden;background:#fff}
+#page-dashboard .kit-driver-card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;background:#f4f7fb;border-bottom:1px solid #e3eaf2}
+#page-dashboard .kit-driver-card-head strong{color:#183957;font-size:12px}
+#page-dashboard .kit-driver-counts{display:flex;gap:6px;flex-wrap:wrap}
+#page-dashboard .kit-driver-counts span{padding:4px 7px;border-radius:20px;font-size:9px;font-weight:800}
+#page-dashboard .kit-driver-counts .free{background:#dcfce7;color:#166534}
+#page-dashboard .kit-driver-counts .busy{background:#fff0d2;color:#945b00}
+#page-dashboard .kit-driver-resources{padding:10px 14px}
+#page-dashboard .kit-resource-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:8px 0;border-bottom:1px solid #edf1f5}
+#page-dashboard .kit-resource-line:last-child{border-bottom:0}
+#page-dashboard .kit-resource-name{color:#263d57;font-size:11px;font-weight:750}
+#page-dashboard .kit-resource-meta{margin-top:3px;color:#78889a;font-size:10px;line-height:1.45}
+#page-dashboard .kit-resource-state{align-self:center;white-space:nowrap;padding:4px 7px;border-radius:20px;font-size:9px;font-weight:800}
+#page-dashboard .kit-resource-state.free{background:#dcfce7;color:#166534}
+#page-dashboard .kit-resource-state.busy{background:#fff0d2;color:#945b00}
+#page-dashboard .kit-dashboard-empty,#page-dashboard .kit-dashboard-loading{padding:18px;text-align:center;color:#71839a;font-size:12px}
+#page-dashboard .kit-dashboard-error{padding:12px;border:1px solid #fecaca;border-radius:9px;background:#fff7f7;color:#991b1b;font-size:11px}
+@media(max-width:850px){#page-dashboard .kit-dashboard-summary{grid-template-columns:repeat(2,minmax(0,1fr))}#page-dashboard .kit-dashboard-drivers{grid-template-columns:1fr}}
+@media(max-width:520px){#page-dashboard .kit-dashboard-toggle{align-items:flex-start;flex-direction:column}#page-dashboard .kit-dashboard-actions{width:100%}#page-dashboard .kit-dashboard-actions input{width:100%;box-sizing:border-box}}
+</style>
 </head><body>
 <section id="login" class="login"><div class="login-art"><img src="asistencias-portada.webp" alt="Asistencias: técnico, conductor y seguimiento GPS"></div><div class="loginbox"><h1>Bienvenido</h1><p class="muted">Inicia sesión para acceder al panel de control</p><form id="loginForm"><label class="field">Cédula<input id="cedula" required autocomplete="username"></label><label class="field">Contraseña<input id="password" type="password" required autocomplete="current-password"></label><label class="field">URL base del backend<input id="apiBase" type="text" value="https://asistencias-backend-production-813270db.up.railway.app" readonly disabled tabindex="-1" aria-readonly="true" autocomplete="off" style="pointer-events:none;user-select:none;"></label><button style="width:100%;margin-top:10px">Iniciar sesión</button></form><p id="loginError" class="hint"></p></div></section>
 <div id="shell" class="shell hidden"><aside class="sidebar"><div class="brand">ASISTENCIAS<small>Panel de operación</small></div><nav id="nav" class="nav">
@@ -4664,7 +4705,17 @@
  </select>
 </div>
 <div id="dashboardDriverMetrics"></div>
-<div id="driverSummary"></div></div></section>
+<div id="driverSummary"></div></div><div class="panel kit-dashboard-module" id="kitDashboardModule">
+ <button type="button" class="kit-dashboard-toggle" id="kitDashboardToggle" aria-expanded="false" aria-controls="kitDashboardContent">
+  <span class="kit-toggle-left"><span class="kit-toggle-icon">▦</span><span><strong>Disponibilidad de recursos por conductor</strong><small>Consulta qué herramientas tiene cada conductor, cuáles están libres y cuáles están ocupadas.</small></span></span>
+  <span class="kit-toggle-action" id="kitDashboardToggleLabel">Ver inventario <b>⌄</b></span>
+ </button>
+ <div id="kitDashboardContent" class="kit-dashboard-content" hidden>
+  <div class="kit-dashboard-toolbar"><div><h3>Inventario operativo del KIT</h3><p>Información consultada directamente del inventario individual de cada conductor.</p></div><div class="kit-dashboard-actions"><input id="kitDashboardSearch" type="search" placeholder="Buscar conductor o herramienta"><button type="button" class="secondary" id="kitDashboardRefresh">Actualizar datos</button></div></div>
+  <div id="kitDashboardSummary" class="kit-dashboard-summary"><div class="kit-dashboard-loading">Pulsa “Actualizar datos” para consultar el inventario.</div></div>
+  <div id="kitDashboardDrivers" class="kit-dashboard-drivers"></div>
+ </div>
+</div></section>
 <section id="page-assistances" class="page"><div class="toolbar"><label>Fecha de asistencia<input type="date" id="assistDate"></label><button id="assistToday" class="secondary" type="button">Hoy</button><input id="assistQ" placeholder="Buscar asistencia, técnico, conductor"><select id="assistState"><option value="">Todos los estados</option><option>NUEVA</option><option>ASIGNADA</option><option value="ACCEPTED">ACEPTADA</option><option value="EN_CAMINO">EN CAMINO</option><option value="EN_ASISTENCIA">EN ASISTENCIA</option><option>COMPLETADA</option><option>CANCELADA</option></select><select id="assistDriver"><option value="">Todos los conductores</option></select><button id="reloadAssist" class="secondary">Recargar</button></div><div id="assistTable"></div></section>
 <section id="page-map" class="page">
  <div class="gps-map-layout">
