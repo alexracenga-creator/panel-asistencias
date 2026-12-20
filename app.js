@@ -955,6 +955,11 @@ function ensureMapLayerControl(key,map){
   select.dataset.ready='1';
   select.addEventListener('change',()=>{
    S.selectedDriverId=String(select.value||'');
+   // Al elegir un conductor, activar automáticamente su capa de ubicación GPS.
+   if(S.selectedDriverId){
+    const gpsCheckbox=document.getElementById('gpsFilterGps');
+    if(gpsCheckbox)gpsCheckbox.checked=true;
+   }
    drawMap('live','liveMap',S.drivers);
    if(S.selectedDriverId){
     const marker=Object.values(S.markers.live||{}).find(m=>m._gpsDriverIds?.includes(S.selectedDriverId));
