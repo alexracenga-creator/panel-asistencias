@@ -1633,6 +1633,33 @@ async function loadDashboardKitOverview(){
   const d=new Date(value);
   return Number.isNaN(d.getTime())?'—':d.toLocaleString('es-CO',{timeZone:'America/Bogota',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
  };
+ const humanDetail=value=>{
+  let obj=value;
+  if(typeof obj==='string'){
+   try{obj=JSON.parse(obj)}catch{return obj.trim()||'Sin detalle adicional'}
+  }
+  if(!obj||typeof obj!=='object')return obj==null?'Sin detalle adicional':String(obj);
+  const labels={
+   nombre_recurso:'Recurso',herramienta:'Herramienta',numero_unidad:'Unidad',cantidad:'Cantidad',
+   unidad_estado_final:'Estado final',estado:'Estado',origin:'Origen',origen:'Origen',
+   accuracy_m:'Precisión GPS',latitude:'Latitud',longitude:'Longitud',recogida_id:'Referencia de recogida',
+   recurso_adicional_id:'Referencia de recurso',conductor_nombre:'Conductor',observacion:'Observación',
+   motivo:'Motivo',ubicacion:'Ubicación',sede_nombre:'Sede'
+  };
+  const items=[];
+  for(const [key,raw] of Object.entries(obj)){
+   if(raw===null||raw===undefined||raw==='')continue;
+   const label=labels[key]||key.replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+   let val=raw;
+   if(key==='latitude'||key==='longitude')val=Number(raw).toFixed(6);
+   else if(key==='accuracy_m')val=Number(raw).toFixed(1)+' m';
+   else if(key==='origin')val=String(raw).replace(/_/g,' ').toLowerCase();
+   else if(key==='unidad_estado_final'||key==='estado')val=String(raw).replace(/_/g,' ');
+   items.push('<span class="kit-detail-item"><b>'+esc(label)+':</b> '+esc(val)+'</span>');
+  }
+  return items.length?'<div class="kit-detail-list">'+items.join('')+'</div>':'Sin detalle adicional';
+ };
+ const humanAction=value=>String(value||'Movimiento registrado').replace(/_/g,' ').toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
  if(requestsResult.status==='fulfilled'){
   const rows=Array.isArray(requestsResult.value.solicitudes)?requestsResult.value.solicitudes:[];
   const pending=rows.filter(x=>String(x.estado||'').trim().toUpperCase()==='PENDIENTE');
@@ -1653,12 +1680,8 @@ async function loadDashboardKitOverview(){
   const rows=Array.isArray(historyResult.value.historial)?historyResult.value.historial:[];
   const visible=[...rows].sort((a,b)=>new Date(b.creado_at||0)-new Date(a.creado_at||0)).slice(0,8);
   historyBox.innerHTML=visible.length
-   ?'<table><thead><tr><th>Fecha</th><th>Conductor</th><th>Movimiento</th><th>Detalle</th></tr></thead><tbody>'+visible.map(x=>{
-      let detail='—';
-      if(x.detalle!==undefined&&x.detalle!==null){
-       try{detail=typeof x.detalle==='string'?x.detalle:JSON.stringify(x.detalle)}catch{detail='Detalle registrado'}
-      }
-      return '<tr><td>'+esc(fecha(x.creado_at))+'</td><td>'+esc(x.conductor_nombre||'—')+'</td><td>'+esc(x.accion||'Movimiento')+'</td><td>'+esc(detail)+'</td></tr>';
+   ?'<table><thead><tr><th>Fecha</th><th>Conductor</th><th>Movimiento</th><th>Información</th></tr></thead><tbody>'+visible.map(x=>{
+      return '<tr><td>'+esc(fecha(x.creado_at))+'</td><td>'+esc(x.conductor_nombre||'No identificado')+'</td><td>'+esc(humanAction(x.accion))+'</td><td>'+humanDetail(x.detalle)+'</td></tr>';
     }).join('')+'</tbody></table>'
    :'<div class="empty">No hay movimientos de KIT registrados.</div>';
  }else{
