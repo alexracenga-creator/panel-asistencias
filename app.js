@@ -109,6 +109,7 @@ async function applyRealtimeRefresh() {
    const users = await load('users');
    if (JSON.stringify(users) !== JSON.stringify(S.users)) { S.users = users; renderUsers(); }
   }
+  renderOpsAlerts();
  } catch (e) { console.warn('Actualización SSE del panel:', e.message); }
  finally {
   realtimeRefreshBusy = false;
@@ -5089,12 +5090,13 @@ function renderOpsAlerts(){
  const unassigned=active.filter(r=>r.conductor_id==null||String(r.conductor_id).trim()==='');
  const gpsMissing=(S.drivers||[]).filter(d=>{const age=gpsPositionAge(d);return age===null||age>15;});
  const old=active.filter(r=>{const raw=val(r,'solicitada_at','requested_at','created_at','createdAt');if(!raw)return false;const t=new Date(raw).getTime();return Number.isFinite(t)&&(Date.now()-t)>60*60*1000;});
+ const hasInfo=value=>value!==undefined&&value!==null&&String(value).trim()!==''&&String(value).trim()!=='—';
  const incomplete=active.filter(r=>{
   const technician=val(r,'tecnico_nombre','nombre_tecnico','tecnico_id');
   const address=val(r,'direccion_tecnico','technician_address','direccion','address');
   const hasCoords=(r.latitud!=null&&r.longitud!=null)||(r.latitude!=null&&r.longitude!=null);
   const resource=val(r,'recurso_nombre','resource','recurso_otro','recurso_id');
-  return !technician||!((address&&address!=='—')||hasCoords)||!resource;
+  return !hasInfo(technician)||!(hasInfo(address)||hasCoords)||!hasInfo(resource);
  });
  const groups=[
   {title:'Asistencias sin conductor',rows:unassigned,detail:r=>'Asistencia '+(r.id??'sin código')+' · '+(r.estado||r.status||'Estado no informado')+' · '+(r.tecnico_nombre||r.nombre_tecnico||'Técnico no informado')},
