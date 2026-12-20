@@ -4706,6 +4706,14 @@
 #page-dashboard .ops-kit-inventory-panel,#page-dashboard .ops-history-panel{margin-top:14px}
 @media(max-width:850px){#page-dashboard #metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}#page-dashboard .ops-dashboard-grid{grid-template-columns:1fr}}
 </style>
+<style id="DASHBOARD_STATUS_PILLS_RESTORED">
+#page-dashboard .dashboard-status-cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:0 0 14px}
+#page-dashboard .dashboard-status-card{min-height:76px;padding:12px 8px;box-sizing:border-box;border-radius:12px;background:#142943;border:1px solid #294564;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}
+#page-dashboard .dashboard-status-card span{font-size:10px;font-weight:850;letter-spacing:.04em;color:#d2deee}
+#page-dashboard .dashboard-status-card strong{font-size:25px;line-height:1;color:#fff;font-weight:900}
+@media(max-width:900px){#page-dashboard .dashboard-status-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){#page-dashboard .dashboard-status-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head><body>
 <section id="login" class="login"><div class="login-art"><img src="asistencias-portada.webp" alt="Asistencias: técnico, conductor y seguimiento GPS"></div><div class="loginbox"><h1>Bienvenido</h1><p class="muted">Inicia sesión para acceder al panel de control</p><form id="loginForm"><label class="field">Cédula<input id="cedula" required autocomplete="username"></label><label class="field">Contraseña<input id="password" type="password" required autocomplete="current-password"></label><label class="field">URL base del backend<input id="apiBase" type="text" value="https://asistencias-backend-production-813270db.up.railway.app" readonly disabled tabindex="-1" aria-readonly="true" autocomplete="off" style="pointer-events:none;user-select:none;"></label><button style="width:100%;margin-top:10px">Iniciar sesión</button></form><p id="loginError" class="hint"></p></div></section>
 <div id="shell" class="shell hidden"><aside class="sidebar"><div class="brand">ASISTENCIAS<small>Panel de operación</small></div><nav id="nav" class="nav">
@@ -4738,6 +4746,14 @@
   <span class="ops-eyebrow">CENTRO DE CONTROL</span>
   <h2>Panel de gestión operativa</h2>
   <p>Prioridades de asistencia, solicitudes de KIT y movimientos recientes para orientar el trabajo del gestor.</p>
+ </div>
+ <div id="dashboardStatusCards" class="dashboard-status-cards">
+  <div class="dashboard-status-card"><span>NUEVA</span><strong data-status="NUEVA">0</strong></div>
+  <div class="dashboard-status-card"><span>ASIGNADA</span><strong data-status="ASIGNADA">0</strong></div>
+  <div class="dashboard-status-card"><span>EN CAMINO</span><strong data-status="EN_CAMINO">0</strong></div>
+  <div class="dashboard-status-card"><span>EN ASISTENCIA</span><strong data-status="EN_ASISTENCIA">0</strong></div>
+  <div class="dashboard-status-card"><span>COMPLETADA</span><strong data-status="COMPLETADA">0</strong></div>
+  <div class="dashboard-status-card"><span>CANCELADA</span><strong data-status="CANCELADA">0</strong></div>
  </div>
  <div id="metrics" class="metrics"></div>
  <div class="ops-dashboard-grid">
