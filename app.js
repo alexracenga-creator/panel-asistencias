@@ -1625,7 +1625,8 @@ async function refreshAll(){
    marcadorError='Marcadores de escaleras: '+e.message;
    console.warn(marcadorError);
   }
-  const errors=[...resultados.filter(Boolean),...(marcadorError?[marcadorError]:[])];
+  renderOpsAlerts();
+ const errors=[...resultados.filter(Boolean),...(marcadorError?[marcadorError]:[])];
  $('apiStatus').textContent=errors.length?'API con errores':'Consultas finalizadas';
  $('apiDot').style.background=errors.length?'#dc2626':'#16a34a';
  if(errors.length)note(errors.join('\n'),true);
@@ -5079,3 +5080,50 @@ document.addEventListener('click',event=>{
  if(event.target.closest('#kitDashboardRefresh'))kitDashboardLoad();
 });
 document.addEventListener('input',event=>{if(event.target.id==='kitDashboardSearch')kitDashboardRender();});
+
+
+function renderOpsAlerts(){
+ const ids=['opsAlertTotal','opsAlertUnassigned','opsAlertGps'];
+ if(!document.getElementById(ids[0]))return;
+ const active=(S.assist||[]).filter(r=>!['COMPLETADA','CANCELADA'].includes(String(r.estado||r.status||'').toUpperCase()));
+ const unassigned=active.filter(r=>r.conductor_id==null||String(r.conductor_id).trim()==='');
+ const gpsMissing=(S.drivers||[]).filter(d=>{const age=gpsPositionAge(d);return age===null||age>15;});
+ const old=active.filter(r=>{const raw=val(r,'solicitada_at','requested_at','created_at','createdAt');if(!raw)return false;const t=new Date(raw).getTime();return Number.isFinite(t)&&(Date.now()-t)>60*60*1000;});
+ const incomplete=active.filter(r=>{
+  const technician=val(r,'tecnico_nombre','nombre_tecnico','tecnico_id');
+  const address=val(r,'direccion_tecnico','technician_address','direccion','address');
+  const hasCoords=(r.latitud!=null&&r.longitud!=null)||(r.latitude!=null&&r.longitude!=null);
+  const resource=val(r,'recurso_nombre','resource','recurso_otro','recurso_id');
+  return !technician||!((address&&address!=='—')||hasCoords)||!resource;
+ });
+ const groups=[
+  {title:'Asistencias sin conductor',rows:unassigned,detail:r=>'Asistencia '+(r.id??'sin código')+' · '+(r.estado||r.status||'Estado no informado')+' · '+(r.tecnico_nombre||r.nombre_tecnico||'Técnico no informado')},
+  {title:'Conductores sin señal GPS reciente',rows:gpsMissing,detail:r=>gpsDriverName(r)+' · '+(gpsPositionAge(r)===null?'Sin registro GPS':('Último reporte hace '+gpsPositionAge(r)+' min'))},
+  {title:'Asistencias activas por más de 60 minutos',rows:old,detail:r=>'Asistencia '+(r.id??'sin código')+' · '+(r.estado||r.status||'Estado no informado')+' · '+(r.conductor_nombre||'Sin conductor')+' · '+colombiaDateTime(val(r,'solicitada_at','requested_at','created_at'))},
+  {title:'Asistencias con datos incompletos',rows:incomplete,detail:r=>{
+   const missing=[];
+   if(!val(r,'tecnico_nombre','nombre_tecnico','tecnico_id'))missing.push('técnico');
+   if(!val(r,'direccion_tecnico','technician_address','direccion','address')&&!((r.latitud!=null&&r.longitud!=null)||(r.latitude!=null&&r.longitude!=null)))missing.push('ubicación');
+   if(!val(r,'recurso_nombre','resource','recurso_otro','recurso_id'))missing.push('recurso');
+   return 'Asistencia '+(r.id??'sin código')+' · Falta: '+missing.join(', ');
+  }}
+ ];
+ const total=groups.reduce((n,g)=>n+g.rows.length,0);
+ document.getElementById(ids[0]).textContent=String(total);
+ document.getElementById(ids[1]).textContent=String(unassigned.length);
+ document.getElementById(ids[2]).textContent=String(gpsMissing.length);
+ const body=document.getElementById('opsAlertsBody');
+ body.innerHTML=total?'<div class="ops-alert-groups">'+groups.filter(g=>g.rows.length).map(g=>'<section class="ops-alert-group"><h4><span>'+esc(g.title)+'</span><b>'+g.rows.length+'</b></h4>'+g.rows.slice(0,30).map(r=>'<div class="ops-alert-item"><strong>'+esc(g.detail(r))+'</strong><small>Revisar en el módulo correspondiente para consultar o gestionar el registro.</small></div>').join('')+'</section>').join('')+'</div>':'<div class="ops-alert-ok">No se encontraron novedades con los criterios actuales.</div>';
+ if((S.assist||[]).length===0)body.insertAdjacentHTML('beforeend','<div class="ops-alert-warning">La API no ha entregado asistencias para esta sesión; las alertas de asistencia pueden estar incompletas.</div>');
+}
+document.addEventListener('click',event=>{
+ const toggle=event.target.closest('#opsAlertsToggle');
+ if(!toggle)return;
+ const content=document.getElementById('opsAlertsContent');
+ const opening=content?.hidden===true;
+ if(content)content.hidden=!opening;
+ toggle.setAttribute('aria-expanded',String(opening));
+ const label=document.getElementById('opsAlertsLabel');
+ if(label)label.innerHTML=(opening?'Ocultar novedades':'Revisar novedades')+' <b>'+(opening?'⌃':'⌄')+'</b>';
+ if(opening)renderOpsAlerts();
+});
