@@ -1281,29 +1281,21 @@ function driverAssistCell(r, states) {
  const putSub=(key,value)=>{const el=document.querySelector('#commandKpis [data-kpi-sub="'+key+'"]');if(el)el.textContent=value};
  const drivers=Array.isArray(S.drivers)?S.drivers:[];
  const assist=Array.isArray(S.assist)?S.assist:[];
- const resources=Array.isArray(S.resources)?S.resources:[];
  const routeActive=r=>{
   const active=r.route_active===true||String(r.route_active).toLowerCase()==='true';
   const date=r.route_date?colombiaDateKey(r.route_date):'';
   return active&&(!date||date===colombiaToday());
  };
- put('moving',drivers.filter(r=>routeActive(r)).length);
- const validCoords=r=>{
-  const lat=Number(r?.tecnico_latitud??r?.latitud_tecnico??r?.latitude_tecnico??r?.latitud??r?.latitude);
-  const lon=Number(r?.tecnico_longitud??r?.longitud_tecnico??r?.longitude_tecnico??r?.longitud??r?.longitude);
-  return Number.isFinite(lat)&&Number.isFinite(lon)&&lat>=-90&&lat<=90&&lon>=-180&&lon<=180;
- };
- const technicians=new Set(assist.filter(validCoords).map(r=>String(r.tecnico_id??r.id_tecnico??r.usuario_tecnico_id??r.tecnico_nombre??r.nombre_tecnico??'')).filter(Boolean));
- put('technicians',technicians.size);
- const resourceStates=resources.map(r=>String(r.estado??r.status??r.estado_operativo??'').trim().toUpperCase());
- const known=resourceStates.filter(Boolean);
- const available=known.filter(x=>['DISPONIBLE','LIBRE','AVAILABLE','ACTIVO'].includes(x)).length;
- const occupied=known.filter(x=>['OCUPADO','ASIGNADO','EN_USO','OCCUPIED','IN_USE'].includes(x)).length;
- put('resources',known.length?available+' / '+known.length:'—');
- putSub('resources',known.length?available+' disponibles · '+occupied+' ocupados':'Estado no informado por la API');
- const completed=new Set(['COMPLETADA','COMPLETADO','CANCELADA','CANCELADO','CLOSED','CANCELLED']);
- const pending=assist.filter(r=>!completed.has(String(r.estado??r.status??'').toUpperCase())).length;
- put('pending',assist.length?pending:'—');
+ put('moving',drivers.filter(routeActive).length);
+ const located=drivers.filter(r=>!!coords(r)).length;
+ put('gps',located);
+ putSub('gps',drivers.length?located+' de '+drivers.length+' conductores':'Sin conductores cargados');
+ const terminal=new Set(['COMPLETADA','COMPLETADO','CANCELADA','CANCELADO','CLOSED','CANCELLED']);
+ const open=assist.filter(r=>!terminal.has(String(r.estado??r.status??'').trim().toUpperCase()));
+ const unassigned=open.filter(r=>!String(r.conductor_id??r.conductorId??r.conductor_nombre??r.driver_id??r.driverId??'').trim()).length;
+ const inProgress=new Set(['ASIGNADA','EN_CAMINO','EN_ASISTENCIA']);
+ put('unassigned',unassigned);
+ put('inprogress',open.filter(r=>inProgress.has(String(r.estado??r.status??'').trim().toUpperCase())).length);
 }
 function renderDashboardDrivers(){
  const all=S.drivers||[];
