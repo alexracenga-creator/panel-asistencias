@@ -4694,6 +4694,21 @@
 </style>
 
 
+
+<style id="DASHBOARD_DRIVER_STATUS_COLLAPSIBLE">
+#page-dashboard .driver-status-module{margin-top:14px}
+#page-dashboard .driver-status-module .kit-dashboard-content{padding:18px}
+#page-dashboard .driver-status-module #dashboardDriverTools{margin:0 0 14px}
+#page-dashboard .driver-status-module #dashboardDriverMetrics{margin:0 0 14px}
+#page-dashboard .driver-status-module #driverSummary .tablewrap{border-radius:10px}
+#page-dashboard .driver-status-module #driverSummary table{width:100%;min-width:650px}
+#page-dashboard .driver-status-module #driverSummary th{background:#173d5d;color:#fff;text-align:center}
+#page-dashboard .driver-status-module #driverSummary td{text-align:center;vertical-align:middle}
+#page-dashboard .driver-status-module #driverSummary tbody tr:nth-child(even) td{background:#f5f8fb}
+#page-dashboard .driver-status-module #driverSummary tbody tr:first-child td{background:#eef5ff}
+@media(max-width:600px){#page-dashboard .driver-status-module .kit-dashboard-content{padding:12px}}
+</style>
+
 </head><body>
 <section id="login" class="login"><div class="login-art"><img src="asistencias-portada.webp" alt="Asistencias: técnico, conductor y seguimiento GPS"></div><div class="loginbox"><h1>Bienvenido</h1><p class="muted">Inicia sesión para acceder al panel de control</p><form id="loginForm"><label class="field">Cédula<input id="cedula" required autocomplete="username"></label><label class="field">Contraseña<input id="password" type="password" required autocomplete="current-password"></label><label class="field">URL base del backend<input id="apiBase" type="text" value="https://asistencias-backend-production-813270db.up.railway.app" readonly disabled tabindex="-1" aria-readonly="true" autocomplete="off" style="pointer-events:none;user-select:none;"></label><button style="width:100%;margin-top:10px">Iniciar sesión</button></form><p id="loginError" class="hint"></p></div></section>
 <div id="shell" class="shell hidden"><aside class="sidebar"><div class="brand">ASISTENCIAS<small>Panel de operación</small></div><nav id="nav" class="nav">
@@ -4733,7 +4748,13 @@
   <div id="kitDashboardDrivers" class="kit-dashboard-drivers"></div>
  </div>
 </div>
-<div class="twocol"><div class="panel"><h3>Asistencias recientes</h3><div id="recent"></div></div><div class="panel"><h3>Mapa operativo GPS</h3><div id="dashMap" class="map"></div><p class="hint">Solo se dibujan coordenadas recibidas de la API.</p></div></div><div class="panel" style="margin-top:14px"><h3>Estado de conductores</h3><div id="dashboardDriverTools">
+<div class="twocol"><div class="panel"><h3>Asistencias recientes</h3><div id="recent"></div></div><div class="panel"><h3>Mapa operativo GPS</h3><div id="dashMap" class="map"></div><p class="hint">Solo se dibujan coordenadas recibidas de la API.</p></div></div><div class="panel kit-dashboard-module driver-status-module" id="driverStatusModule">
+ <button type="button" class="kit-dashboard-toggle" id="driverStatusToggle" aria-expanded="false" aria-controls="driverStatusContent">
+  <span class="kit-toggle-left"><span class="kit-toggle-icon"><span>◉</span><i></i></span><span class="kit-toggle-copy"><strong>Estado de conductores</strong><small>Seguimiento operativo · Estado, rutas y última señal GPS</small></span></span>
+  <span class="kit-toggle-action" id="driverStatusToggleLabel"><span>Ver conductores</span><b>⌄</b></span>
+ </button>
+ <div id="driverStatusContent" class="kit-dashboard-content" hidden>
+ <div id="dashboardDriverTools">
  <input id="dashboardDriverSearch" type="search" placeholder="Buscar conductor...">
  <select id="dashboardDriverState">
   <option value="all">Todos los estados</option>
@@ -4750,7 +4771,10 @@
  </select>
 </div>
 <div id="dashboardDriverMetrics"></div>
-<div id="driverSummary"></div></div></section>
+<div id="driverSummary"></div>
+ </div>
+</div>
+<div class="twocol"><div class="panel"><h3>Asistencias recientes</h3><div id="recent"></div></div><div class="panel"><h3>Mapa operativo GPS</h3><div id="dashMap" class="map"></div><p class="hint">Solo se dibujan coordenadas recibidas de la API.</p></div></div></section>
 <section id="page-assistances" class="page"><div class="toolbar"><label>Fecha de asistencia<input type="date" id="assistDate"></label><button id="assistToday" class="secondary" type="button">Hoy</button><input id="assistQ" placeholder="Buscar asistencia, técnico, conductor"><select id="assistState"><option value="">Todos los estados</option><option>NUEVA</option><option>ASIGNADA</option><option value="ACCEPTED">ACEPTADA</option><option value="EN_CAMINO">EN CAMINO</option><option value="EN_ASISTENCIA">EN ASISTENCIA</option><option>COMPLETADA</option><option>CANCELADA</option></select><select id="assistDriver"><option value="">Todos los conductores</option></select><button id="reloadAssist" class="secondary">Recargar</button></div><div id="assistTable"></div></section>
 <section id="page-map" class="page">
  <div class="gps-map-layout">
@@ -7084,6 +7108,11 @@ html, body {
 #gpsDriverFilter{min-width:220px;max-width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#172033;font:inherit}
 @media(max-width:600px){#gpsDriverFilter{flex:1;min-width:150px}}
 </style>
+
+<script id="DASHBOARD_DRIVER_STATUS_TOGGLE">
+(()=>{const button=document.getElementById('driverStatusToggle');const content=document.getElementById('driverStatusContent');const label=document.getElementById('driverStatusToggleLabel');if(!button||!content||button.dataset.bound)return;button.dataset.bound='1';button.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(open));content.hidden=!open;if(label)label.innerHTML=open?'<span>Ocultar conductores</span><b>⌄</b>':'<span>Ver conductores</span><b>⌄</b>';});})();
+</script>
+
 </body></html>
 
 
