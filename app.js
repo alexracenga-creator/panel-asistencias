@@ -2309,14 +2309,21 @@ setInterval(refreshAssistAutomatically,15000);
    La actualización general ya consulta ubicaciones y solo reconstruye
    la tabla cuando detecta cambios. Se elimina el refresco duplicado. */
 let panelRefreshBusy=false;
+let panelUsersLastRefresh=0;
 setInterval(async()=>{
  if(document.hidden||!S.token||realtimeConnected||panelRefreshBusy)return;
  panelRefreshBusy=true;
  try{
-  const [usuarios,conductores]=await Promise.all([load('users'),load('locations')]);
+  const conductores=await load('locations');
   await loadUnlocatedLadderMarkers();
-  if(JSON.stringify(usuarios)!==JSON.stringify(S.users)){S.users=usuarios;renderUsers()}
   if(JSON.stringify(conductores)!==JSON.stringify(S.drivers)){S.drivers=conductores;renderDrivers()}
+  // Los usuarios cambian poco; SSE los actualiza al instante y este respaldo
+  // se consulta cada minuto cuando la conexión en tiempo real no está disponible.
+  if(Date.now()-panelUsersLastRefresh>=60000){
+   const usuarios=await load('users');
+   if(JSON.stringify(usuarios)!==JSON.stringify(S.users)){S.users=usuarios;renderUsers()}
+   panelUsersLastRefresh=Date.now();
+  }
  }catch(e){console.warn('Actualización automática del panel:',e.message)}
  finally{panelRefreshBusy=false}
 },15000);
