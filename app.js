@@ -1652,6 +1652,8 @@ async function loadDashboardKitOverview(){
  const drivers=Array.isArray(S.drivers)?S.drivers.filter(d=>d&&d.id!=null):[];
  const inventoryResults=await Promise.allSettled(drivers.map(d=>kitApi('/api/admin/kit/conductores/'+encodeURIComponent(d.id))));
  const inventoryByName=new Map();
+ const occupiedDriverNames=new Set();
+ let extraAssignedTotal=0;
  let inventoryErrors=0;
  for(let i=0;i<inventoryResults.length;i++){
   const result=inventoryResults[i];
@@ -1679,8 +1681,10 @@ async function loadDashboardKitOverview(){
    const current=inventoryByName.get(key)||{nombre:name,cantidad:0,disponibles:0,ocupadas:0,conductores:new Set(),ocupaciones:[]};
    const number=unit.numero_unidad!=null?'Unidad '+unit.numero_unidad:'Unidad ocupada';
    const technician=unit.tecnico_nombre?(' · Técnico: '+unit.tecnico_nombre):'';
-   const assistance=unit.asistencia_id?(' · Asistencia #'+unit.asistencia_id):'';
-   current.ocupaciones.push({conductor:driverName,detalle:number+technician+assistance});
+   const state=unit.asistencia_estado?(' · Estado: '+String(unit.asistencia_estado).replace(/_/g,' ').toLowerCase()):'';
+   const address=unit.asistencia_direccion?(' · Lugar: '+unit.asistencia_direccion):'';
+   current.ocupaciones.push({conductor:driverName,detalle:number+technician+state+address});
+   occupiedDriverNames.add(driverName);
    inventoryByName.set(key,current);
   }
   for(const extra of extras){
@@ -1690,14 +1694,25 @@ async function loadDashboardKitOverview(){
    const current=inventoryByName.get(key)||{nombre:name,cantidad:0,disponibles:0,ocupadas:0,conductores:new Set(),ocupaciones:[]};
    const qty=Math.max(1,Number(extra.cantidad)||1);
    const technician=extra.tecnico_nombre?(' · Técnico: '+extra.tecnico_nombre):'';
-   const assistance=extra.asistencia_id?(' · Asistencia #'+extra.asistencia_id):'';
-   current.ocupaciones.push({conductor:driverName,detalle:'Recurso adicional · '+qty+' unidad(es)'+technician+assistance});
+   const state=extra.asistencia_estado?(' · Estado: '+String(extra.asistencia_estado).replace(/_/g,' ').toLowerCase()):'';
+   const address=extra.asistencia_direccion?(' · Lugar: '+extra.asistencia_direccion):'';
+   current.cantidad+=qty;
+   current.ocupadas+=qty;
+   extraAssignedTotal+=qty;
+   current.ocupaciones.push({conductor:driverName,detalle:'Recurso adicional · '+qty+' unidad(es)'+technician+state+address});
+   occupiedDriverNames.add(driverName);
    inventoryByName.set(key,current);
   }
  }
+ const inventory=[...inventoryByName.values()].sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
+ const totals=inventory.reduce((acc,item)=>({assigned:acc.assigned+item.cantidad,available:acc.available+item.disponibles,occupied:acc.occupied+item.ocupadas}),{assigned:0,available:0,occupied:0});
+ const summary=$('dashboardKitSummary');
+ if(summary){
+  const values={resources:inventory.length,assigned:totals.assigned,available:totals.available,occupied:totals.occupied,drivers:occupiedDriverNames.size};
+  summary.querySelectorAll('[data-kit-summary]').forEach(el=>{el.textContent=inventoryErrors?'—':String(values[el.dataset.kitSummary]??0);});
+ }
  const inventoryBox=$('dashboardKitInventory');
  if(inventoryBox){
-  const inventory=[...inventoryByName.values()].sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
   inventoryBox.innerHTML=inventory.length
    ?'<table><thead><tr><th>Recurso</th><th>Unidades asignadas</th><th>Disponibles</th><th>En uso</th><th>Conductores</th><th>Ocupación por conductor</th></tr></thead><tbody>'+inventory.map(x=>{
       const occupied=x.ocupaciones.length
