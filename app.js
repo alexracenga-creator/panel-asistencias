@@ -103,7 +103,9 @@ async function applyRealtimeRefresh() {
    if (JSON.stringify(assist) !== JSON.stringify(S.assist)) { S.assist = assist; renderAssist(); renderDrivers(); }
    if (JSON.stringify(drivers) !== JSON.stringify(S.drivers)) { S.drivers = drivers; renderDrivers(); }
   } else if (kinds.has('gps') || kinds.has('drivers')) {
-   const drivers = await load('locations');
+   const tasks = [load('locations')];
+   if (kinds.has('gps')) tasks.push(loadUnlocatedLadderMarkers());
+   const [drivers] = await Promise.all(tasks);
    if (JSON.stringify(drivers) !== JSON.stringify(S.drivers)) { S.drivers = drivers; renderDrivers(); }
   }
   if (kinds.has('users')) {
@@ -123,6 +125,7 @@ function queueRealtimeRefresh(kind) {
 }
 function stopRealtime() {
  realtimeStarted = false;
+ realtimeConnected = false;
  if (realtimeAbort) { try { realtimeAbort.abort(); } catch {} realtimeAbort = null; }
 }
 async function startRealtime() {
@@ -138,6 +141,7 @@ async function startRealtime() {
     cache: 'no-store', signal: controller.signal
    });
    if (!response.ok || !response.body) throw new Error('Canal SSE no disponible: HTTP ' + response.status);
+   realtimeConnected = true;
    const reader = response.body.getReader();
    const decoder = new TextDecoder();
    let buffer = '';
@@ -156,6 +160,7 @@ async function startRealtime() {
   } catch (e) {
    if (realtimeStarted && S.token && e.name !== 'AbortError') console.warn('Canal en tiempo real; reintentando:', e.message);
   }
+  realtimeConnected = false;
   if (realtimeAbort === controller) realtimeAbort = null;
   if (realtimeStarted && S.token) await new Promise(resolve => setTimeout(resolve, 2500));
  }
