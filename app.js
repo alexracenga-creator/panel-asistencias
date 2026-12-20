@@ -4995,72 +4995,56 @@ try {
         }
     };
 })();
-// OJITO_CAMBIO_PASSWORD_V1
+// OJITO_CAMBIO_PASSWORD_V2
 (function () {
   function instalarOjitos() {
-    var campos = Array.from(document.querySelectorAll('input[type="password"]'));
+    document.querySelectorAll('input[type="password"]').forEach(function (input) {
+      if (input.dataset.ojitoInstalado === '1') return;
 
-    campos.forEach(function (input) {
-      var contenedor = input.parentElement;
-      if (!contenedor || contenedor.querySelector('.ojito-password')) return;
+      var contenedor = document.createElement('span');
+      contenedor.className = 'campo-password-con-ojito';
+      contenedor.style.cssText = 'position:relative;display:block;width:100%;min-width:0;';
 
-      contenedor.style.position = 'relative';
-      input.style.paddingRight = '42px';
+      input.parentNode.insertBefore(contenedor, input);
+      contenedor.appendChild(input);
+      input.dataset.ojitoInstalado = '1';
+      input.style.boxSizing = 'border-box';
+      input.style.width = '100%';
+      input.style.paddingRight = '44px';
 
       var boton = document.createElement('button');
       boton.type = 'button';
       boton.className = 'ojito-password';
-      boton.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+      boton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
       boton.title = 'Mostrar contraseña';
       boton.setAttribute('aria-label', 'Mostrar contraseña');
+      boton.style.cssText = 'position:absolute!important;right:7px!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;margin:0!important;box-sizing:border-box!important;width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;padding:0!important;border:1px solid #168dbd!important;background:#087fb8!important;color:#fff!important;border-radius:8px!important;display:flex!important;align-items:center!important;justify-content:center!important;cursor:pointer!important;z-index:20!important;line-height:1!important;box-shadow:none!important;';
+      boton.querySelector('svg').style.cssText = 'width:16px;height:16px;display:block;flex:none;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;';
 
-      boton.style.cssText =
-        'position:absolute;right:7px;top:50%;transform:translateY(-50%);margin-top:0;' +
-        'box-sizing:border-box;width:30px;height:30px;min-width:30px;min-height:30px;' +
-        'padding:0;border:1px solid #168dbd;background:#087fb8;color:#ffffff;' +
-        'border-radius:8px;display:flex;align-items:center;justify-content:center;' +
-        'cursor:pointer;z-index:10;line-height:1;box-shadow:none;';
-
-      var icono = boton.querySelector('svg');
-      icono.setAttribute('width','16');
-      icono.setAttribute('height','16');
-      icono.style.cssText = 'width:16px;height:16px;display:block;flex:none;stroke:#ffffff;fill:none;';      boton.addEventListener('click', function () {
+      boton.addEventListener('click', function () {
         var mostrar = input.type === 'password';
         input.type = mostrar ? 'text' : 'password';
-        boton.innerHTML = mostrar ? '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A11 11 0 0 1 12 5c6.4 0 10 7 10 7a15 15 0 0 1-3.1 3.8"/><path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10 10 0 0 0 4-.8"/></svg>' : '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
-        boton.querySelector('svg').setAttribute('width','16');
-        boton.querySelector('svg').setAttribute('height','16');
+        boton.innerHTML = mostrar
+          ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A11 11 0 0 1 12 5c6.4 0 10 7 10 7a15 15 0 0 1-3.1 3.8"/><path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10 10 0 0 0 4-.8"/></svg>'
+          : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+        var svg = boton.querySelector('svg');
+        svg.style.cssText = 'width:16px;height:16px;display:block;flex:none;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;';
         boton.title = mostrar ? 'Ocultar contraseña' : 'Mostrar contraseña';
         boton.setAttribute('aria-label', boton.title);
       });
 
       contenedor.appendChild(boton);
-
-      function centrarOjitoPassword() {
-        if (input.id === 'password') {
-          var campo = input.getBoundingClientRect();
-          var caja = contenedor.getBoundingClientRect();
-          boton.style.top = (campo.top - caja.top + campo.height / 2) + 'px';
-          boton.style.right = (caja.right - campo.right + 7) + 'px';
-        } else {
-          boton.style.top = '50%';
-          boton.style.right = '7px';
-        }
-        boton.style.transform = 'translateY(-50%)';
-      }
-
-      centrarOjitoPassword();
-      window.addEventListener('resize', centrarOjitoPassword);
     });
   }
 
   instalarOjitos();
-
   new MutationObserver(instalarOjitos).observe(document.body, {
     childList: true,
     subtree: true
   });
 })();
+
+// FIN OJITO_CAMBIO_PASSWORD_V2
 
 
 // KIT_CARGA_SIN_SPINNER_EN_REFRESCOS_V1
