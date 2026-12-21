@@ -1288,7 +1288,7 @@ if(driverSelect){
   driverSelect.value=selectedDriver;
  }
 }let dateInput=$('assistDate');if(dateInput&&!dateInput.value)dateInput.value=colombiaToday();let selectedDate=dateInput?dateInput.value:colombiaToday();let dailyRows=S.assist.filter(r=>assistRecordDate(r)===selectedDate).sort((a,b)=>new Date(val(a,'solicitada_at','created_at','requested_at')).getTime()-new Date(val(b,'solicitada_at','created_at','requested_at')).getTime());let q=($('assistQ')?.value||'').toLowerCase(),st=$('assistState')?.value||'',driverId=$('assistDriver')?.value||'';
-let rows=dailyRows.filter(r=>(!driverId||String(r.conductor_id??'')===String(driverId))&&JSON.stringify(r).toLowerCase().includes(q)&&(!st||String(r.estado||r.status).toUpperCase()===st));table('assistTable',rows,[{label:'ID',v:r=>r.id},{label:'Técnico',v:r=>val(r,'tecnico_nombre','nombre_tecnico','tecnico_id')},{label:'Dirección',v:r=>val(r,'direccion_tecnico','direccion','address')},{label:'Recurso',v:r=>{let otro=r.recurso_otro;if(otro)return String(otro).trim().toUpperCase();let nombre=val(r,'recurso_nombre','resource','nombre_recurso');if(nombre)return String(nombre).trim().toUpperCase()==='AMBAS'?'AMBAS ESCALERAS':String(nombre).trim().toUpperCase();let id=val(r,'recurso_id');let recurso=S.resources.find(x=>String(x.id)===String(id));return recurso?String(val(recurso,'nombre','nombre_recurso','descripcion')).trim().toUpperCase():(id||'Sin recurso especificado')}},{label:'Ciudad de atención',v:r=>val(r,'ubicacion_nombre','ubicacion_atencion_nombre','assistance_location_name','ciudad_atencion','ciudad','location_name') || 'Sin ciudad registrada'},{label:'Conductor',html:r=>'<span style="white-space:nowrap;word-break:normal;overflow-wrap:normal;display:inline-block">'+esc(val(r,'conductor_nombre','conductor_id'))+'</span>'},{label:'Estado',html:r=>{const estado=String(val(r,'estado','status')).toUpperCase();return ['COMPLETADA','ASIGNADA','EN_CAMINO','EN_ASISTENCIA'].includes(estado)?`<button type="button" class="pill ${estado==='COMPLETADA'?'green':'yellow'}" ${estado==='COMPLETADA'?'data-completed-detail':(estado==='EN_CAMINO'?'data-enroute-detail':(estado==='EN_ASISTENCIA'?'data-assistance-arrival-detail':'data-assigned-detail'))} data-id="${esc(r.id)}" aria-label="Ver detalle de asistencia" style="border:0;cursor:pointer;font:inherit">${esc(String(val(r,'estado','status')).replace(/_/g,' '))}</button>`:pill(val(r,'estado','status'))}},{label:'Creada',v:r=>colombiaDateTime(val(r,'solicitada_at','created_at','requested_at'))},{label:'Acciones',html:r=>`<div class="assist-actions-wrap"><button type="button" class="assist-actions-toggle" data-actions-toggle aria-expanded="false">Acciones <span class="assist-actions-arrow" aria-hidden="true"></span></button><div class="assist-actions-menu" hidden>${!['COMPLETADA','CANCELADA'].includes(String(val(r,'estado','status')).toUpperCase())?'<button type="button" data-act="assign" data-id="'+esc(r.id)+'">Asignar conductor</button>':''}<button type="button" data-act="state" data-id="${esc(r.id)}" data-state="EN_CAMINO">Marcar en camino</button><button type="button" data-act="state" data-id="${esc(r.id)}" data-state="EN_ASISTENCIA">Marcar en asistencia</button><button type="button" data-act="state" data-id="${esc(r.id)}" data-state="COMPLETADA">Completar asistencia</button><div class="assist-actions-divider"></div><button type="button" class="assist-cancel-action" data-act="state" data-id="${esc(r.id)}" data-state="CANCELADA">Cancelar asistencia</button></div></div>`}]);table('recent',dailyRows.slice(0,8),[{label:'Técnico',v:r=>val(r,'tecnico_nombre','tecnico_id')},{label:'Estado',html:r=>pill(r.estado)},{label:'Hora',v:r=>colombiaDateTime(val(r,'solicitada_at','created_at','requested_at'))}]);let states=['NUEVA','ASIGNADA','EN_CAMINO','EN_ASISTENCIA','COMPLETADA','CANCELADA'];$('metrics').innerHTML=states.map(st=>`<div class="metric"><div class="label">${st.replace('_',' ')}</div><div class="number">${dailyRows.filter(r=>String(r.estado).toUpperCase()===st).length}</div></div>`).join('')}/* DRIVER_ASSIST_COUNT_V2 */
+let rows=dailyRows.filter(r=>(!driverId||String(r.conductor_id??'')===String(driverId))&&JSON.stringify(r).toLowerCase().includes(q)&&(!st||String(r.estado||r.status).toUpperCase()===st));table('assistTable',rows,[{label:'ID',v:r=>r.id},{label:'Técnico',v:r=>val(r,'tecnico_nombre','nombre_tecnico','tecnico_id')},{label:'Dirección',v:r=>val(r,'direccion_tecnico','direccion','address')},{label:'Recurso',v:r=>{let otro=r.recurso_otro;if(otro)return String(otro).trim().toUpperCase();let nombre=val(r,'recurso_nombre','resource','nombre_recurso');if(nombre)return String(nombre).trim().toUpperCase()==='AMBAS'?'AMBAS ESCALERAS':String(nombre).trim().toUpperCase();let id=val(r,'recurso_id');let recurso=S.resources.find(x=>String(x.id)===String(id));return recurso?String(val(recurso,'nombre','nombre_recurso','descripcion')).trim().toUpperCase():(id||'Sin recurso especificado')}},{label:'Ciudad de atención',v:r=>val(r,'ubicacion_nombre','ubicacion_atencion_nombre','assistance_location_name','ciudad_atencion','ciudad','location_name') || 'Sin ciudad registrada'},{label:'Conductor',html:r=>'<span style="white-space:nowrap;word-break:normal;overflow-wrap:normal;display:inline-block">'+esc(val(r,'conductor_nombre','conductor_id'))+'</span>'},{label:'Estado',html:r=>{const estado=String(val(r,'estado','status')).toUpperCase();return ['COMPLETADA','ASIGNADA','EN_CAMINO','EN_ASISTENCIA'].includes(estado)?`<button type="button" class="pill ${estado==='COMPLETADA'?'green':'yellow'}" ${estado==='COMPLETADA'?'data-completed-detail':(estado==='EN_CAMINO'?'data-enroute-detail':(estado==='EN_ASISTENCIA'?'data-assistance-arrival-detail':'data-assigned-detail'))} data-id="${esc(r.id)}" aria-label="Ver detalle de asistencia" style="border:0;cursor:pointer;font:inherit">${esc(String(val(r,'estado','status')).replace(/_/g,' '))}</button>`:pill(val(r,'estado','status'))}},{label:'Creada',v:r=>colombiaDateTime(val(r,'solicitada_at','created_at','requested_at'))},{label:'Acciones',html:r=>`<div class="assist-actions-wrap"><button type="button" class="assist-actions-toggle" data-actions-toggle aria-expanded="false">Acciones <span class="assist-actions-arrow" aria-hidden="true"></span></button><div class="assist-actions-menu" hidden>${!['COMPLETADA','CANCELADA'].includes(String(val(r,'estado','status')).toUpperCase())?'<button type="button" data-act="assign" data-id="'+esc(r.id)+'">Asignar conductor</button>':''}<button type="button" data-act="state" data-id="${esc(r.id)}" data-state="EN_CAMINO">Marcar en camino</button><button type="button" data-act="state" data-id="${esc(r.id)}" data-state="EN_ASISTENCIA">Marcar en asistencia</button><button type="button" data-act="state" data-id="${esc(r.id)}" data-state="COMPLETADA">Completar asistencia</button><div class="assist-actions-divider"></div><button type="button" class="assist-cancel-action" data-act="state" data-id="${esc(r.id)}" data-state="CANCELADA">Cancelar asistencia</button></div></div>`}]);table('recent',dailyRows.slice(0,8),[{label:'Técnico',v:r=>val(r,'tecnico_nombre','tecnico_id')},{label:'Estado',html:r=>pill(r.estado)},{label:'Hora',v:r=>colombiaDateTime(val(r,'solicitada_at','created_at','requested_at'))}]);renderDriverPerformanceDashboard();let states=['NUEVA','ASIGNADA','EN_CAMINO','EN_ASISTENCIA','COMPLETADA','CANCELADA'];$('metrics').innerHTML=states.map(st=>`<div class="metric"><div class="label">${st.replace('_',' ')}</div><div class="number">${dailyRows.filter(r=>String(r.estado).toUpperCase()===st).length}</div></div>`).join('')}/* DRIVER_ASSIST_COUNT_V2 */
 function driverAssistCount(r, states) {
     const estados = (Array.isArray(states) ? states : [])
         .map(s => String(s).trim().toUpperCase());
@@ -1345,7 +1345,53 @@ function driverAssistCell(r, states) {
   const date=r.route_date?colombiaDateKey(r.route_date):'';
   if(!active||(date&&date!==colombiaToday()))return 'NO DISPONIBLE';
   return val(r,'estado','actividad');
-}function renderDashboardDrivers(){
+
+}
+function renderDriverPerformanceDashboard(){
+ const start=document.getElementById('driverStatsStart')?.value||colombiaToday();
+ const end=document.getElementById('driverStatsEnd')?.value||colombiaToday();
+ const selected=document.getElementById('driverStatsSelect')?.value||'all';
+ const records=(S.assist||[]).filter(a=>{
+  const date=assistRecordDate(a);
+  return date&&date>=start&&date<=end;
+ });
+ const driverId=a=>a?.conductor_id??a?.conductorId??a?.driver_id??a?.driverId??a?.usuario_conductor_id??a?.conductor_usuario_id;
+ const state=a=>String(val(a,'estado','status')||'').trim().toUpperCase();
+ const pendingStates=['NUEVA','ASIGNADA','ACCEPTED','EN_CAMINO','EN_ASISTENCIA'];
+ const completedStates=['COMPLETADA'];
+ const cancelledStates=['CANCELADA'];
+ const drivers=[...(S.drivers||[])];
+ const fromRecords=[...new Map(records.filter(a=>driverId(a)!=null).map(a=>[String(driverId(a)),{id:driverId(a),nombre_completo:a.conductor_nombre||a.nombre_conductor||String(driverId(a))}])).values()];
+ const allDrivers=[...new Map([...drivers.map(d=>[String(d.id??d.usuario_id),d]),...fromRecords.map(d=>[String(d.id),d])])].map(([id,d])=>({id,name:gpsDriverName(d)||d.nombre_completo||id}));
+ const select=document.getElementById('driverStatsSelect');
+ if(select){
+  const prior=selected;
+  select.innerHTML='<option value="all">Todos los conductores</option>'+allDrivers.sort((a,b)=>String(a.name).localeCompare(String(b.name),'es')).map(d=>'<option value="'+esc(d.id)+'">'+esc(d.name)+'</option>').join('');
+  select.value=allDrivers.some(d=>String(d.id)===String(prior))?prior:'all';
+ }
+ const scoped=records.filter(a=>select?.value==='all'||String(driverId(a)??'')===String(select?.value));
+ const total=scoped.length,completed=scoped.filter(a=>completedStates.includes(state(a))).length,cancelled=scoped.filter(a=>cancelledStates.includes(state(a))).length,pending=scoped.filter(a=>pendingStates.includes(state(a))).length;
+ const activeDrivers=new Set(scoped.map(driverId).filter(x=>x!=null).map(String)).size;
+ const kpis=document.getElementById('driverStatsKpis');
+ if(kpis)kpis.innerHTML=[['Asistencias',total,'#2563eb'],['Completadas',completed,'#16a34a'],['Pendientes / activas',pending,'#d97706'],['Canceladas',cancelled,'#dc2626'],['Conductores con actividad',activeDrivers,'#7c3aed']].map(x=>'<article class="driver-stats-kpi"><span>'+x[0]+'</span><strong style="color:'+x[2]+'">'+x[1]+'</strong></article>').join('');
+ const grouped=allDrivers.map(d=>{
+  const own=scoped.filter(a=>String(driverId(a)??'')===String(d.id));
+  const done=own.filter(a=>completedStates.includes(state(a))).length;
+  const pend=own.filter(a=>pendingStates.includes(state(a))).length;
+  const canc=own.filter(a=>cancelledStates.includes(state(a))).length;
+  return {...d,total:own.length,done,pend,canc,effect:own.length?done/own.length*100:0};
+ }).filter(d=>d.total>0).sort((a,b)=>b.total-a.total||a.name.localeCompare(b.name,'es'));
+ const tableBox=document.getElementById('driverStatsTable');
+ if(tableBox)tableBox.innerHTML=grouped.length?'<div class="tablewrap"><table><thead><tr><th>Conductor</th><th>Asistencias</th><th>Completadas</th><th>Pendientes / activas</th><th>Canceladas</th><th>Efectividad</th></tr></thead><tbody>'+grouped.map(d=>'<tr><td>'+esc(d.name)+'</td><td><strong>'+d.total+'</strong></td><td class="driver-stat-good">'+d.done+'</td><td class="driver-stat-warn">'+d.pend+'</td><td class="driver-stat-bad">'+d.canc+'</td><td><span class="driver-stat-rate">'+d.effect.toFixed(1).replace('.',',')+'%</span></td></tr>').join('')+'</tbody></table></div>':'<div class="empty">No hay asistencias asignadas a conductores en el período seleccionado.</div>';
+ const chart=document.getElementById('driverStatsChart');
+ if(chart){
+  const max=Math.max(1,...grouped.map(d=>d.total));
+  chart.innerHTML=grouped.length?grouped.slice(0,8).map(d=>'<div class="driver-stat-bar-row"><span title="'+esc(d.name)+'">'+esc(d.name)+'</span><div class="driver-stat-track"><i style="width:'+Math.max(3,d.total/max*100)+'%"></i></div><b>'+d.total+'</b></div>').join(''):'<div class="empty">Sin datos para graficar.</div>';
+ }
+ const status=document.getElementById('driverStatsStatus');
+ if(status)status.textContent='Datos calculados a partir de asistencias registradas y conductor asignado. No se estiman tiempos ni kilómetros.';
+}
+function renderDashboardDrivers(){
  const all=S.drivers||[];
  const search=(document.getElementById('dashboardDriverSearch')?.value||'').trim().toLowerCase();
  const state=document.getElementById('dashboardDriverState')?.value||'all';
