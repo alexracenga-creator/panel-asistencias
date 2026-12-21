@@ -1454,7 +1454,7 @@ function renderDashboardInsights(){
   const fastest=byDriver[0],slowest=byDriver[byDriver.length-1];
   timeBox.innerHTML=[
    ['Menor tiempo',fastest?fastest.name:'—',fastest?fmt(fastest.ms):'Sin asistencias completadas','good'],
-   ['Promedio general','—',(Number.isFinite(avg)?fmt(avg):'Sin asistencias completadas'),'normal'],
+   ['Promedio general','Todos los conductores',(Number.isFinite(avg)?fmt(avg):'Sin asistencias completadas'),'normal'],
    ['Mayor tiempo',slowest?slowest.name:'—',slowest?fmt(slowest.ms):'Sin asistencias completadas','bad']
   ].map(x=>'<div class="insight-time-row"><span>'+x[0]+'</span><strong>'+esc(x[1])+'</strong><b class="'+x[3]+'">'+x[2]+'</b></div>').join('');
   const note=timeBox.parentElement?.querySelector('.insight-footnote');
