@@ -4856,7 +4856,11 @@
  <div id="driverPerformanceContent" class="kit-dashboard-content" hidden>
    <div class="driver-performance-heading"><div><h3>Estadísticas por conductor</h3><p class="hint">Rendimiento de asistencias según el conductor asignado.</p></div><div class="driver-performance-filters"><label>Desde<input type="date" id="driverStatsStart"></label><label>Hasta<input type="date" id="driverStatsEnd"></label><label>Conductor<select id="driverStatsSelect"><option value="all">Todos los conductores</option></select></label></div></div>
  <div id="driverStatsKpis" class="driver-stats-kpis"></div>
- <div class="driver-stats-layout"><section class="driver-stats-card"><h4>Rendimiento por conductor</h4><div id="driverStatsTable"></div>
+ <div class="driver-stats-layout"><section class="driver-stats-card"><h4>Rendimiento por conductor</h4><div id="driverStatsTable"></div></section><section class="driver-stats-card"><h4>Asistencias por conductor</h4><div id="driverStatsChart"></div></section></div>
+ <p class="hint driver-stats-note" id="driverStatsStatus">Las estadísticas se calculan con los registros disponibles.</p>
+
+ </div>
+</div>
 
 <div class="panel kit-dashboard-module driver-status-module" id="driverStatusModule">
  <button type="button" class="kit-dashboard-toggle" id="driverStatusToggle" aria-expanded="false" aria-controls="driverStatusContent">
@@ -4895,11 +4899,7 @@
   <div id="overdueAssistancesTable"><div class="empty">No hay asistencias que superen una hora.</div></div>
  </div>
 </div>
-<div class="twocol"><div class="panel"><h3>Asistencias recientes</h3><div id="recent"></div></div><div class="panel"><h3>Mapa operativo GPS</h3><div id="dashMap" class="map"></div><p class="hint">Solo se dibujan coordenadas recibidas de la API.</p></div></div></section><section class="driver-stats-card"><h4>Asistencias por conductor</h4><div id="driverStatsChart"></div></section></div>
- <p class="hint driver-stats-note" id="driverStatsStatus">Las estadísticas se calculan con los registros disponibles.</p>
-
- </div>
-</div></section>
+<div class="twocol"><div class="panel"><h3>Asistencias recientes</h3><div id="recent"></div></div><div class="panel"><h3>Mapa operativo GPS</h3><div id="dashMap" class="map"></div><p class="hint">Solo se dibujan coordenadas recibidas de la API.</p></div></div></section>
 <section id="page-assistances" class="page"><div class="toolbar"><label>Fecha de asistencia<input type="date" id="assistDate"></label><button id="assistToday" class="secondary" type="button">Hoy</button><input id="assistQ" placeholder="Buscar asistencia, técnico, conductor"><select id="assistState"><option value="">Todos los estados</option><option>NUEVA</option><option>ASIGNADA</option><option value="ACCEPTED">ACEPTADA</option><option value="EN_CAMINO">EN CAMINO</option><option value="EN_ASISTENCIA">EN ASISTENCIA</option><option>COMPLETADA</option><option>CANCELADA</option></select><select id="assistDriver"><option value="">Todos los conductores</option></select><button id="reloadAssist" class="secondary">Recargar</button></div><div id="assistTable"></div></section>
 <section id="page-map" class="page">
  <div class="gps-map-layout">
