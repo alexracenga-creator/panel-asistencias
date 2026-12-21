@@ -5289,39 +5289,42 @@ async function kitDashboardLoad(options={}){
  summary.innerHTML='<div class="kit-dash-kpi"><span>Unidades consultadas</span><strong>'+totalAssigned+'</strong></div><div class="kit-dash-kpi available"><span>Disponibles</span><strong>'+totalAvailable+'</strong></div><div class="kit-dash-kpi occupied"><span>En uso</span><strong>'+totalOccupied+'</strong></div><div class="kit-dash-kpi"><span>Conductores consultados</span><strong>'+success+'</strong></div>'+(errors?'<div class="kit-dashboard-error" style="grid-column:1/-1">'+errors+' conductor(es) no pudieron consultarse; los totales corresponden solo a consultas exitosas.</div>':'');
  kitDashboardRender();
 }
+const dashboardAccordionItems=[
+ {toggle:'driverPerformanceToggle',content:'driverPerformanceContent',label:'driverPerformanceToggleLabel',open:'Ocultar estadísticas',closed:'Ver estadísticas',after:()=>renderDriverPerformanceDashboard()},
+ {toggle:'kitDashboardToggle',content:'kitDashboardContent',label:'kitDashboardToggleLabel',open:'Ocultar inventario',closed:'Explorar inventario',after:()=>{if(!kitDashboardLoaded)kitDashboardLoad();}},
+ {toggle:'driverStatusToggle',content:'driverStatusContent',label:'driverStatusToggleLabel',open:'Ocultar conductores',closed:'Ver conductores',after:()=>renderDashboardDrivers()},
+ {toggle:'overdueAssistancesToggle',content:'overdueAssistancesContent',label:'overdueAssistancesToggleLabel',open:'Ocultar asistencias',closed:'Ver asistencias',after:()=>renderOverdueAssistances()}
+];
+dashboardAccordionItems.forEach(item=>{
+ const button=document.getElementById(item.toggle);
+ if(!button||button.dataset.accordionBound==='1')return;
+ button.dataset.accordionBound='1';
+ button.addEventListener('click',event=>{
+  event.preventDefault();
+  event.stopPropagation();
+  const content=document.getElementById(item.content);
+  if(!content)return;
+  const opening=button.getAttribute('aria-expanded')!=='true';
+  dashboardAccordionItems.forEach(other=>{
+   const panel=document.getElementById(other.content);
+   const trigger=document.getElementById(other.toggle);
+   const label=document.getElementById(other.label);
+   const active=other===item&&opening;
+   if(panel){
+    panel.hidden=!active;
+    panel.style.removeProperty('display');
+   }
+   if(trigger)trigger.setAttribute('aria-expanded',String(active));
+   if(label)label.innerHTML=(active?other.open:other.closed)+' <b>'+(active?'⌃':'⌄')+'</b>';
+  });
+  if(opening){
+   try{item.after();}catch(error){console.error('Error actualizando '+item.toggle,error);}
+  }
+ },true);
+});
 document.addEventListener('click',event=>{
  const target=event.target instanceof Element?event.target:null;
- if(!target)return;
- const configs=[
-  {toggle:'driverPerformanceToggle',content:'driverPerformanceContent',label:'driverPerformanceToggleLabel',open:'Ocultar estadísticas',closed:'Ver estadísticas',after:()=>renderDriverPerformanceDashboard()},
-  {toggle:'kitDashboardToggle',content:'kitDashboardContent',label:'kitDashboardToggleLabel',open:'Ocultar inventario',closed:'Explorar inventario',after:()=>{if(!kitDashboardLoaded)kitDashboardLoad();}},
-  {toggle:'driverStatusToggle',content:'driverStatusContent',label:'driverStatusToggleLabel',open:'Ocultar conductores',closed:'Ver conductores',after:()=>renderDashboardDrivers()},
-  {toggle:'overdueAssistancesToggle',content:'overdueAssistancesContent',label:'overdueAssistancesToggleLabel',open:'Ocultar asistencias',closed:'Ver asistencias',after:()=>renderOverdueAssistances()}
- ];
- const clicked=configs.find(item=>target.closest('button#'+item.toggle));
- if(clicked){
-  event.preventDefault();
-  const content=document.getElementById(clicked.content);
-  const button=document.getElementById(clicked.toggle);
-  if(!content||!button)return;
-  const opening=button.getAttribute('aria-expanded')!=='true';
-  configs.forEach(item=>{
-   const other=document.getElementById(item.content);
-   const otherButton=document.getElementById(item.toggle);
-   const label=document.getElementById(item.label);
-   const isCurrent=item===clicked;
-   const shouldOpen=isCurrent&&opening;
-   if(other){
-    other.hidden=!shouldOpen;
-    if(shouldOpen)other.style.removeProperty('display');
-    else other.style.setProperty('display','none','important');
-   }
-   if(otherButton)otherButton.setAttribute('aria-expanded',String(shouldOpen));
-   if(label)label.innerHTML=(shouldOpen?item.open:item.closed)+' <b>'+(shouldOpen?'⌃':'⌄')+'</b>';
-  });
-  if(opening){try{clicked.after();}catch(error){console.error('No se pudo actualizar el contenido de '+clicked.toggle,error);}}
- }
- if(target.closest('#kitDashboardRefresh'))kitDashboardLoad();
-},true);
+ if(target?.closest('#kitDashboardRefresh'))kitDashboardLoad();
+});
 document.addEventListener('input',event=>{if(event.target.id==='kitDashboardSearch')kitDashboardRender();});
 
