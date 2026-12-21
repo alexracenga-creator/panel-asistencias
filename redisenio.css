@@ -317,3 +317,29 @@
   color: #991b1b;
   border: 1px solid #f5b7b7;
 }
+
+/* Estadísticas operativas por conductor */
+.driver-performance-module{margin:0 0 15px;padding:18px}
+.driver-performance-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.driver-performance-heading h3{margin:0 0 5px;font-size:18px}
+.driver-performance-filters{display:flex;gap:9px;align-items:end;flex-wrap:wrap}
+.driver-performance-filters label{min-width:145px}
+.driver-stats-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:17px 0}
+.driver-stats-kpi{padding:14px;border:1px solid var(--line);border-radius:11px;background:linear-gradient(145deg,#fff,#f7faff)}
+.driver-stats-kpi span{display:block;color:var(--muted);font-size:12px}
+.driver-stats-kpi strong{display:block;font-size:27px;margin-top:7px}
+.driver-stats-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:12px}
+.driver-stats-card{min-width:0;border:1px solid var(--line);border-radius:11px;padding:14px}
+.driver-stats-card h4{margin:0 0 12px;font-size:14px}
+.driver-stats-card table{min-width:650px}
+.driver-stat-good{color:#15803d;font-weight:750}
+.driver-stat-warn{color:#b45309;font-weight:750}
+.driver-stat-bad{color:#b91c1c;font-weight:750}
+.driver-stat-rate{display:inline-block;padding:4px 8px;border-radius:20px;background:#dcfce7;color:#166534;font-weight:750}
+.driver-stat-bar-row{display:grid;grid-template-columns:minmax(85px,1fr) minmax(60px,2fr) 24px;gap:9px;align-items:center;margin:13px 0;font-size:12px}
+.driver-stat-bar-row>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.driver-stat-track{height:13px;background:#e8eef6;border-radius:20px;overflow:hidden}
+.driver-stat-track i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#0ea5e9,#16a34a)}
+.driver-stats-note{margin:12px 0 0}
+@media(max-width:1050px){.driver-stats-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.driver-stats-layout{grid-template-columns:1fr}}
+@media(max-width:600px){.driver-stats-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.driver-performance-filters{width:100%}.driver-performance-filters label{flex:1;min-width:120px}}
