@@ -4862,6 +4862,23 @@
  </div>
 </div>
 
+
+<div class="dashboard-insights-grid" id="dashboardInsights">
+ <section class="dashboard-insight-card">
+  <h3>Estado de asistencias</h3>
+  <div class="insight-donut-layout"><div class="insight-donut" id="assistStatusDonut"><div><strong id="assistStatusTotal">0</strong><span>Total</span></div></div><div class="insight-legend" id="assistStatusLegend"></div></div>
+ </section>
+ <section class="dashboard-insight-card">
+  <h3>Tiempo promedio por conductor</h3>
+  <div class="insight-time-rows" id="driverTimeSummary"></div>
+  <p class="insight-footnote">Duración calculada con la fecha real de creación y finalización de cada asistencia completada.</p>
+ </section>
+ <section class="dashboard-insight-card">
+  <h3>GPS de conductores</h3>
+  <div class="insight-donut-layout"><div class="insight-donut gps-donut" id="driverGpsDonut"><div><strong id="driverGpsPercent">0%</strong><span>Conectados</span></div></div><div class="insight-legend" id="driverGpsLegend"></div></div>
+  <p class="insight-footnote">En línea: señal GPS recibida en los últimos 5 minutos.</p>
+ </section>
+</div>
 <div class="panel kit-dashboard-module driver-status-module" id="driverStatusModule">
  <button type="button" class="kit-dashboard-toggle" id="driverStatusToggle" aria-expanded="false" aria-controls="driverStatusContent">
   <span class="kit-toggle-left"><span class="kit-toggle-icon"><span>◉</span><i></i></span><span class="kit-toggle-copy"><strong>Estado de conductores</strong><small>Seguimiento operativo · Estado, rutas y última señal GPS</small></span></span>
