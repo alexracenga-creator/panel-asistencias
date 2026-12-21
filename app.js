@@ -1373,6 +1373,8 @@ function renderDriverPerformanceDashboard(){
  const total=scoped.length,completed=scoped.filter(a=>completedStates.includes(state(a))).length,cancelled=scoped.filter(a=>cancelledStates.includes(state(a))).length,pending=scoped.filter(a=>pendingStates.includes(state(a))).length;
  const activeDrivers=new Set(scoped.map(driverId).filter(x=>x!=null).map(String)).size;
  const kpis=document.getElementById('driverStatsKpis');
+ const totalBadge=document.getElementById('driverStatsTotalBadge');if(totalBadge)totalBadge.textContent=String(total);
+ const completedBadge=document.getElementById('driverStatsCompletedBadge');if(completedBadge)completedBadge.textContent=String(completed);
  if(kpis)kpis.innerHTML=[['Asistencias',total,'#2563eb'],['Completadas',completed,'#16a34a'],['Pendientes / activas',pending,'#d97706'],['Canceladas',cancelled,'#dc2626'],['Conductores con actividad',activeDrivers,'#7c3aed']].map(x=>'<article class="driver-stats-kpi"><span>'+x[0]+'</span><strong style="color:'+x[2]+'">'+x[1]+'</strong></article>').join('');
  const grouped=allDrivers.map(d=>{
   const own=scoped.filter(a=>String(driverId(a)??'')===String(d.id));
@@ -5210,6 +5212,16 @@ async function kitDashboardLoad(options={}){
  kitDashboardRender();
 }
 document.addEventListener('click',event=>{
+ const performanceToggle=event.target.closest('#driverPerformanceToggle');
+ if(performanceToggle){
+  const content=document.getElementById('driverPerformanceContent');
+  const opening=content?.hidden===true;
+  if(content)content.hidden=!opening;
+  performanceToggle.setAttribute('aria-expanded',String(opening));
+  const label=document.getElementById('driverPerformanceToggleLabel');
+  if(label)label.innerHTML=opening?'Ocultar estadísticas <b>⌃</b>':'Ver estadísticas <b>⌄</b>';
+  if(opening)renderDriverPerformanceDashboard();
+ }
  const toggle=event.target.closest('#kitDashboardToggle');
  if(toggle){
   const content=document.getElementById('kitDashboardContent');
