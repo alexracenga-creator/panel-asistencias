@@ -361,3 +361,27 @@
 #driverStatsTable td:not(:first-child){width:15.2%}
 #driverStatsTable td strong,
 #driverStatsTable td .driver-stat-rate{margin-left:auto;margin-right:auto}
+
+/* Paneles de resumen del Dashboard */
+.dashboard-insights-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+.dashboard-insight-card{min-width:0;padding:17px;border:1px solid #d7e2ee;border-radius:13px;background:linear-gradient(145deg,#071522,#0b1d2b);color:#e8f2fb;box-shadow:0 6px 18px rgba(2,12,24,.13)}
+.dashboard-insight-card h3{margin:0 0 15px;color:#eaf4ff;font-size:15px;font-weight:800}
+.insight-donut-layout{display:flex;align-items:center;justify-content:space-around;gap:12px;min-height:135px}
+.insight-donut{width:132px;height:132px;flex:0 0 132px;display:grid;place-items:center;border-radius:50%;position:relative;background:#334155}
+.insight-donut:before{content:"";position:absolute;inset:12px;border-radius:50%;background:#0b1a27}
+.insight-donut>div{position:relative;z-index:1;display:grid;gap:2px;text-align:center}
+.insight-donut strong{font-size:24px;color:#f8fbff}
+.insight-donut span{font-size:11px;color:#c4d4e2}
+.insight-legend{display:grid;gap:13px;min-width:0;flex:1}
+.insight-legend-row{display:grid;grid-template-columns:10px minmax(55px,1fr) auto;align-items:center;gap:8px;font-size:11px;color:#d5e2ee}
+.insight-legend-row i{width:10px;height:10px;border-radius:3px}
+.insight-legend-row b{font-size:11px;color:#f5f9fc;white-space:nowrap}
+.insight-time-rows{display:grid;gap:8px}
+.insight-time-row{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;gap:8px;padding:12px 10px;border-radius:9px;background:#102538;font-size:12px}
+.insight-time-row span{color:#d5e2ee}
+.insight-time-row strong{color:#f1f6fb;text-align:center}
+.insight-time-row b{white-space:nowrap}
+.insight-time-row b.good{color:#22c879}.insight-time-row b.normal{color:#38bdf8}.insight-time-row b.bad{color:#fb7185}
+.insight-footnote{margin:12px 0 0;color:#9fb3c7;font-size:10px;line-height:1.45}
+@media(max-width:1100px){.dashboard-insights-grid{grid-template-columns:1fr}.insight-donut-layout{justify-content:flex-start}.dashboard-insight-card{padding:15px}}
+@media(max-width:540px){.insight-time-row{grid-template-columns:1fr auto}.insight-time-row strong{display:none}.insight-donut{width:112px;height:112px;flex-basis:112px}}
