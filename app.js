@@ -1419,8 +1419,9 @@ function renderDashboardInsights(){
  const getDriverId=r=>r?.conductor_id??r?.conductorId??r?.driver_id??r?.driverId??r?.usuario_conductor_id??r?.conductor_usuario_id;
  const getDriverName=r=>r?.conductor_nombre||r?.nombre_conductor||r?.driver_name||gpsDriverName(drivers.find(d=>String(d.id??d.usuario_id)===String(getDriverId(r)))||{})||String(getDriverId(r)||'Sin conductor');
  const completedDurations=assist.filter(r=>state(r)==='COMPLETADA').map(r=>{
-  const startRaw=r.created_at||r.solicitada_at||r.requested_at;
-  const endRaw=r.completada_at;
+  // Medir desde la asignación/aceptación, no desde la creación de la solicitud.
+  const startRaw=r.asignada_at||r.asignado_at||r.aceptada_at||r.assigned_at||r.accepted_at||r.assignedAt||r.acceptedAt;
+  const endRaw=r.completada_at||r.completed_at||r.completedAt;
   const start=startRaw?new Date(startRaw).getTime():NaN;
   const end=endRaw?new Date(endRaw).getTime():NaN;
   return {name:getDriverName(r),ms:end-start,valid:Number.isFinite(start)&&Number.isFinite(end)&&end>=start};
@@ -1444,6 +1445,8 @@ function renderDashboardInsights(){
    ['Promedio general','—',(Number.isFinite(avg)?fmt(avg):'Sin asistencias completadas'),'normal'],
    ['Mayor tiempo',slowest?slowest.name:'—',slowest?fmt(slowest.ms):'Sin asistencias completadas','bad']
   ].map(x=>'<div class="insight-time-row"><span>'+x[0]+'</span><strong>'+esc(x[1])+'</strong><b class="'+x[3]+'">'+x[2]+'</b></div>').join('');
+  const note=timeBox.parentElement?.querySelector('.insight-footnote');
+  if(note)note.textContent='Desde asignación/aceptación hasta finalización. Registros válidos: '+completedDurations.length+' de '+assist.filter(r=>state(r)==='COMPLETADA').length+' asistencias completadas.';
  }
  const gpsInfo=drivers.map(d=>{
   const lat=Number(d.latitud??d.latitude),lon=Number(d.longitud??d.longitude);
