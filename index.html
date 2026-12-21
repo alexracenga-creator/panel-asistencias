@@ -4661,6 +4661,59 @@
 #page-dashboard .kit-dashboard-error{padding:12px;border:1px solid #fecaca;border-radius:9px;background:#fff7f7;color:#991b1b;font-size:11px}
 @media(max-width:850px){#page-dashboard .kit-dashboard-summary{grid-template-columns:repeat(2,minmax(0,1fr))}#page-dashboard .kit-dashboard-drivers{grid-template-columns:1fr}}
 @media(max-width:520px){#page-dashboard .kit-dashboard-toggle{align-items:flex-start;flex-direction:column}#page-dashboard .kit-dashboard-actions{width:100%}#page-dashboard .kit-dashboard-actions input{width:100%;box-sizing:border-box}}
+
+/* Estadísticas por conductor: pastilla premium a juego con los módulos KIT */
+#page-dashboard #driverPerformanceModule{
+  margin-top:14px!important;
+  padding:0!important;
+  overflow:hidden!important;
+  border:1px solid #d5e3f1!important;
+  border-left:4px solid #35c5d5!important;
+  border-radius:16px!important;
+  background:#fff!important;
+  box-shadow:0 7px 22px rgba(12,42,75,.10)!important;
+}
+#page-dashboard #driverPerformanceToggle{
+  min-height:98px;
+  padding:18px 20px!important;
+  background:linear-gradient(112deg,#102844 0%,#12395f 58%,#18547b 100%)!important;
+  position:relative;
+}
+#page-dashboard #driverPerformanceToggle:hover{
+  background:linear-gradient(112deg,#0d223b 0%,#123657 58%,#176087 100%)!important;
+}
+#page-dashboard #driverPerformanceToggle .kit-toggle-icon{
+  width:52px;height:52px;border:1px solid #ffffff30;border-radius:14px;
+  background:linear-gradient(145deg,#ffffff25,#ffffff0b);
+  box-shadow:inset 0 1px 0 #ffffff20;
+}
+#page-dashboard #driverPerformanceToggle .kit-toggle-icon i{
+  position:absolute;width:9px;height:9px;margin:0 0 35px 35px;
+  border-radius:50%;background:#43ddb0;box-shadow:0 0 10px #43ddb0;
+}
+#page-dashboard #driverPerformanceToggle .kit-toggle-copy strong{font-size:16px;letter-spacing:.1px}
+#page-dashboard #driverPerformanceToggle .kit-toggle-copy small{color:#d0e2f2}
+#page-dashboard #driverPerformanceToggle .kit-toggle-metrics{display:flex;gap:8px;margin-left:auto}
+#page-dashboard #driverPerformanceToggle .kit-toggle-metrics>span{
+  min-width:76px;padding:8px 10px;border:1px solid #ffffff25;border-radius:12px;
+  background:#ffffff12;text-align:center;
+}
+#page-dashboard #driverPerformanceToggle .kit-toggle-metrics b{
+  display:block;color:#fff;font-size:19px;line-height:1.1;font-weight:850;
+}
+#page-dashboard #driverPerformanceToggle .kit-toggle-metrics small{
+  display:block;margin-top:3px;color:#d5e7f6;font-size:10px;font-weight:700;
+}
+#page-dashboard #driverPerformanceToggle .kit-toggle-action{
+  padding:11px 13px;border:1px solid #ffffff25;border-radius:10px;
+  background:#ffffff18;white-space:nowrap;
+}
+#page-dashboard #driverPerformanceContent{background:#fff}
+@media(max-width:650px){
+  #page-dashboard #driverPerformanceToggle{align-items:flex-start;flex-direction:row;flex-wrap:wrap;gap:12px}
+  #page-dashboard #driverPerformanceToggle .kit-toggle-metrics{margin-left:64px}
+  #page-dashboard #driverPerformanceToggle .kit-toggle-action{margin-left:auto}
+}
 </style>
 <style id="KIT_TOGGLE_PREMIUM_V2">
 #page-dashboard .kit-dashboard-module{margin-top:18px;border:1px solid #cbd9e9;border-radius:17px;box-shadow:0 9px 26px rgba(13,39,70,.12);transition:box-shadow .2s ease,border-color .2s ease}
