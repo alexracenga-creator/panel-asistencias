@@ -1418,14 +1418,26 @@ function renderDashboardInsights(){
  ].map(x=>'<div class="insight-legend-row"><i style="background:'+x[2]+'"></i><span>'+x[0]+'</span><b>'+x[1]+' ('+(total?(x[1]/total*100).toFixed(1).replace('.',','):'0,0')+' %)</b></div>').join('');
  const getDriverId=r=>r?.conductor_id??r?.conductorId??r?.driver_id??r?.driverId??r?.usuario_conductor_id??r?.conductor_usuario_id;
  const getDriverName=r=>r?.conductor_nombre||r?.nombre_conductor||r?.driver_name||gpsDriverName(drivers.find(d=>String(d.id??d.usuario_id)===String(getDriverId(r)))||{})||String(getDriverId(r)||'Sin conductor');
+ const toTimestamp=value=>{
+  if(value===null||value===undefined||value==='')return NaN;
+  if(value instanceof Date)return value.getTime();
+  if(typeof value==='number')return Number.isFinite(value)?value:NaN;
+  const text=String(value).trim();
+  const parsed=Date.parse(text);
+  if(Number.isFinite(parsed))return parsed;
+  // Compatibilidad con fechas SQL sin zona horaria.
+  const sql=text.match(/^(\\d{4})-(\\d{2})-(\\d{2})[ T](\\d{2}):(\\d{2})(?::(\\d{2})(?:\\.(\\d+))?)?$/);
+  if(sql)return new Date(Number(sql[1]),Number(sql[2])-1,Number(sql[3]),Number(sql[4]),Number(sql[5]),Number(sql[6]||0),Number(('0.'+(sql[7]||'0'))*1000)).getTime();
+  return NaN;
+ };
  const completedDurations=assist.filter(r=>state(r)==='COMPLETADA').map(r=>{
-  // Medir desde la asignación/aceptación, no desde la creación de la solicitud.
-  const startRaw=r.asignada_at||r.asignado_at||r.aceptada_at||r.assigned_at||r.accepted_at||r.assignedAt||r.acceptedAt;
-  const endRaw=r.completada_at||r.completed_at||r.completedAt;
-  const start=startRaw?new Date(startRaw).getTime():NaN;
-  const end=endRaw?new Date(endRaw).getTime():NaN;
-  return {name:getDriverName(r),ms:end-start,valid:Number.isFinite(start)&&Number.isFinite(end)&&end>=start};
- }).filter(r=>r.valid&&getDriverId(r)!=null);
+  // Medir desde asignación/aceptación, nunca desde creación de la solicitud.
+  const assignment=r.fecha_asignacion_calculo||r.asignada_at||r.asignado_at||r.aceptada_at||r.assigned_at||r.accepted_at||r.assignedAt||r.acceptedAt||r.asignacion?.aceptado_at||r.assignment?.accepted_at;
+  const finish=r.fecha_fin_operativa||r.completada_at||r.completed_at||r.completedAt;
+  const start=toTimestamp(assignment),end=toTimestamp(finish);
+  const id=getDriverId(r);
+  return {name:id!=null?getDriverName(r):'Conductor sin identificar',ms:end-start,valid:Number.isFinite(start)&&Number.isFinite(end)&&end>=start};
+ }).filter(r=>r.valid);
  const byDriver=[...new Set(completedDurations.map(r=>r.name))].map(name=>{
   const values=completedDurations.filter(r=>r.name===name).map(r=>r.ms);
   return {name,ms:values.reduce((a,b)=>a+b,0)/values.length,count:values.length};
