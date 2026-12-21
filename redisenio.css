@@ -343,3 +343,21 @@
 .driver-stats-note{margin:12px 0 0}
 @media(max-width:1050px){.driver-stats-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.driver-stats-layout{grid-template-columns:1fr}}
 @media(max-width:600px){.driver-stats-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.driver-performance-filters{width:100%}.driver-performance-filters label{flex:1;min-width:120px}}
+
+
+/* Estadísticas por conductor: encabezados y valores alineados por columna */
+#driverStatsTable .tablewrap{width:100%;overflow-x:auto}
+#driverStatsTable table{width:100%;min-width:650px;table-layout:fixed;border-collapse:separate;border-spacing:0}
+#driverStatsTable th,
+#driverStatsTable td{
+  text-align:center!important;
+  vertical-align:middle!important;
+  padding:11px 8px!important;
+  white-space:normal;
+}
+#driverStatsTable th:first-child,
+#driverStatsTable td:first-child{width:24%;text-align:center!important}
+#driverStatsTable th:not(:first-child),
+#driverStatsTable td:not(:first-child){width:15.2%}
+#driverStatsTable td strong,
+#driverStatsTable td .driver-stat-rate{margin-left:auto;margin-right:auto}
