@@ -4847,6 +4847,17 @@
   <div id="kitDashboardDrivers" class="kit-dashboard-drivers"></div>
  </div>
 </div>
+<div class="panel kit-dashboard-module driver-performance-module" id="driverPerformanceModule">
+ <button type="button" class="kit-dashboard-toggle" id="driverPerformanceToggle" aria-expanded="false" aria-controls="driverPerformanceContent">
+  <span class="kit-toggle-left"><span class="kit-toggle-icon"><span>▤</span><i></i></span><span class="kit-toggle-copy"><strong>Estadísticas por conductor</strong><small>Indicadores de gestión · Rendimiento de asistencias por conductor</small></span></span>
+  <span class="kit-toggle-metrics"><span><b id="driverStatsTotalBadge">0</b><small>Asistencias</small></span><span><b id="driverStatsCompletedBadge">0</b><small>Completadas</small></span></span>
+  <span class="kit-toggle-action" id="driverPerformanceToggleLabel"><span>Ver estadísticas</span><b>⌄</b></span>
+ </button>
+ <div id="driverPerformanceContent" class="kit-dashboard-content" hidden>
+   <div class="driver-performance-heading"><div><h3>Estadísticas por conductor</h3><p class="hint">Rendimiento de asistencias según el conductor asignado.</p></div><div class="driver-performance-filters"><label>Desde<input type="date" id="driverStatsStart"></label><label>Hasta<input type="date" id="driverStatsEnd"></label><label>Conductor<select id="driverStatsSelect"><option value="all">Todos los conductores</option></select></label></div></div>
+ <div id="driverStatsKpis" class="driver-stats-kpis"></div>
+ <div class="driver-stats-layout"><section class="driver-stats-card"><h4>Rendimiento por conductor</h4><div id="driverStatsTable"></div>
+
 <div class="panel kit-dashboard-module driver-status-module" id="driverStatusModule">
  <button type="button" class="kit-dashboard-toggle" id="driverStatusToggle" aria-expanded="false" aria-controls="driverStatusContent">
   <span class="kit-toggle-left"><span class="kit-toggle-icon"><span>◉</span><i></i></span><span class="kit-toggle-copy"><strong>Estado de conductores</strong><small>Seguimiento operativo · Estado, rutas y última señal GPS</small></span></span>
@@ -4884,16 +4895,7 @@
   <div id="overdueAssistancesTable"><div class="empty">No hay asistencias que superen una hora.</div></div>
  </div>
 </div>
-<div class="twocol"><div class="panel"><h3>Asistencias recientes</h3><div id="recent"></div></div><div class="panel"><h3>Mapa operativo GPS</h3><div id="dashMap" class="map"></div><p class="hint">Solo se dibujan coordenadas recibidas de la API.</p></div></div><div class="panel kit-dashboard-module driver-performance-module" id="driverPerformanceModule">
- <button type="button" class="kit-dashboard-toggle" id="driverPerformanceToggle" aria-expanded="false" aria-controls="driverPerformanceContent">
-  <span class="kit-toggle-left"><span class="kit-toggle-icon"><span>▤</span><i></i></span><span class="kit-toggle-copy"><strong>Estadísticas por conductor</strong><small>Indicadores de gestión · Rendimiento de asistencias por conductor</small></span></span>
-  <span class="kit-toggle-metrics"><span><b id="driverStatsTotalBadge">0</b><small>Asistencias</small></span><span><b id="driverStatsCompletedBadge">0</b><small>Completadas</small></span></span>
-  <span class="kit-toggle-action" id="driverPerformanceToggleLabel"><span>Ver estadísticas</span><b>⌄</b></span>
- </button>
- <div id="driverPerformanceContent" class="kit-dashboard-content" hidden>
-   <div class="driver-performance-heading"><div><h3>Estadísticas por conductor</h3><p class="hint">Rendimiento de asistencias según el conductor asignado.</p></div><div class="driver-performance-filters"><label>Desde<input type="date" id="driverStatsStart"></label><label>Hasta<input type="date" id="driverStatsEnd"></label><label>Conductor<select id="driverStatsSelect"><option value="all">Todos los conductores</option></select></label></div></div>
- <div id="driverStatsKpis" class="driver-stats-kpis"></div>
- <div class="driver-stats-layout"><section class="driver-stats-card"><h4>Rendimiento por conductor</h4><div id="driverStatsTable"></div></section><section class="driver-stats-card"><h4>Asistencias por conductor</h4><div id="driverStatsChart"></div></section></div>
+<div class="twocol"><div class="panel"><h3>Asistencias recientes</h3><div id="recent"></div></div><div class="panel"><h3>Mapa operativo GPS</h3><div id="dashMap" class="map"></div><p class="hint">Solo se dibujan coordenadas recibidas de la API.</p></div></div></section><section class="driver-stats-card"><h4>Asistencias por conductor</h4><div id="driverStatsChart"></div></section></div>
  <p class="hint driver-stats-note" id="driverStatsStatus">Las estadísticas se calculan con los registros disponibles.</p>
 
  </div>
