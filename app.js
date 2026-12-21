@@ -5290,35 +5290,40 @@ async function kitDashboardLoad(options={}){
  kitDashboardRender();
 }
 document.addEventListener('click',event=>{
+ const target=event.target instanceof Element?event.target:null;
+ if(!target)return;
  const configs=[
   {toggle:'driverPerformanceToggle',content:'driverPerformanceContent',label:'driverPerformanceToggleLabel',open:'Ocultar estadísticas',closed:'Ver estadísticas',after:()=>renderDriverPerformanceDashboard()},
   {toggle:'kitDashboardToggle',content:'kitDashboardContent',label:'kitDashboardToggleLabel',open:'Ocultar inventario',closed:'Explorar inventario',after:()=>{if(!kitDashboardLoaded)kitDashboardLoad();}},
   {toggle:'driverStatusToggle',content:'driverStatusContent',label:'driverStatusToggleLabel',open:'Ocultar conductores',closed:'Ver conductores',after:()=>renderDashboardDrivers()},
   {toggle:'overdueAssistancesToggle',content:'overdueAssistancesContent',label:'overdueAssistancesToggleLabel',open:'Ocultar asistencias',closed:'Ver asistencias',after:()=>renderOverdueAssistances()}
  ];
- const clicked=configs.find(item=>event.target.closest('#'+item.toggle));
+ const clicked=configs.find(item=>target.closest('#'+item.toggle));
  if(clicked){
+  event.preventDefault();
   const content=document.getElementById(clicked.content);
-  const opening=content?.hidden===true;
+  if(!content)return;
+  const opening=content.hidden||content.style.display==='none';
   if(opening){
    configs.forEach(item=>{
     if(item===clicked)return;
     const other=document.getElementById(item.content);
-    if(other)other.hidden=true;
+    if(other){other.hidden=true;other.style.display='none';}
     const button=document.getElementById(item.toggle);
     if(button)button.setAttribute('aria-expanded','false');
     const label=document.getElementById(item.label);
     if(label)label.innerHTML=item.closed+' <b>⌄</b>';
    });
   }
-  if(content)content.hidden=!opening;
+  content.hidden=!opening;
+  content.style.display=opening?'block':'none';
   const button=document.getElementById(clicked.toggle);
   if(button)button.setAttribute('aria-expanded',String(opening));
   const label=document.getElementById(clicked.label);
   if(label)label.innerHTML=(opening?clicked.open:clicked.closed)+' <b>'+(opening?'⌃':'⌄')+'</b>';
-  if(opening)clicked.after();
+  if(opening){try{clicked.after();}catch(error){console.error('No se pudo actualizar el contenido de '+clicked.toggle,error);}}
  }
- if(event.target.closest('#kitDashboardRefresh'))kitDashboardLoad();
-});
+ if(target.closest('#kitDashboardRefresh'))kitDashboardLoad();
+},true);
 document.addEventListener('input',event=>{if(event.target.id==='kitDashboardSearch')kitDashboardRender();});
 
