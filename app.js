@@ -5290,25 +5290,33 @@ async function kitDashboardLoad(options={}){
  kitDashboardRender();
 }
 document.addEventListener('click',event=>{
- const performanceToggle=event.target.closest('#driverPerformanceToggle');
- if(performanceToggle){
-  const content=document.getElementById('driverPerformanceContent');
+ const configs=[
+  {toggle:'driverPerformanceToggle',content:'driverPerformanceContent',label:'driverPerformanceToggleLabel',open:'Ocultar estadísticas',closed:'Ver estadísticas',after:()=>renderDriverPerformanceDashboard()},
+  {toggle:'kitDashboardToggle',content:'kitDashboardContent',label:'kitDashboardToggleLabel',open:'Ocultar inventario',closed:'Explorar inventario',after:()=>{if(!kitDashboardLoaded)kitDashboardLoad();}},
+  {toggle:'driverStatusToggle',content:'driverStatusContent',label:'driverStatusToggleLabel',open:'Ocultar conductores',closed:'Ver conductores',after:()=>renderDashboardDrivers()},
+  {toggle:'overdueAssistancesToggle',content:'overdueAssistancesContent',label:'overdueAssistancesToggleLabel',open:'Ocultar asistencias',closed:'Ver asistencias',after:()=>renderOverdueAssistances()}
+ ];
+ const clicked=configs.find(item=>event.target.closest('#'+item.toggle));
+ if(clicked){
+  const content=document.getElementById(clicked.content);
   const opening=content?.hidden===true;
+  if(opening){
+   configs.forEach(item=>{
+    if(item===clicked)return;
+    const other=document.getElementById(item.content);
+    if(other)other.hidden=true;
+    const button=document.getElementById(item.toggle);
+    if(button)button.setAttribute('aria-expanded','false');
+    const label=document.getElementById(item.label);
+    if(label)label.innerHTML=item.closed+' <b>⌄</b>';
+   });
+  }
   if(content)content.hidden=!opening;
-  performanceToggle.setAttribute('aria-expanded',String(opening));
-  const label=document.getElementById('driverPerformanceToggleLabel');
-  if(label)label.innerHTML=opening?'Ocultar estadísticas <b>⌃</b>':'Ver estadísticas <b>⌄</b>';
-  if(opening)renderDriverPerformanceDashboard();
- }
- const toggle=event.target.closest('#kitDashboardToggle');
- if(toggle){
-  const content=document.getElementById('kitDashboardContent');
-  const opening=content?.hidden===true;
-  if(content)content.hidden=!opening;
-  toggle.setAttribute('aria-expanded',String(opening));
-  const label=document.getElementById('kitDashboardToggleLabel');
-  if(label)label.innerHTML=opening?'Ocultar inventario <b>⌃</b>':'Ver inventario <b>⌄</b>';
-  if(opening&&!kitDashboardLoaded)kitDashboardLoad();
+  const button=document.getElementById(clicked.toggle);
+  if(button)button.setAttribute('aria-expanded',String(opening));
+  const label=document.getElementById(clicked.label);
+  if(label)label.innerHTML=(opening?clicked.open:clicked.closed)+' <b>'+(opening?'⌃':'⌄')+'</b>';
+  if(opening)clicked.after();
  }
  if(event.target.closest('#kitDashboardRefresh'))kitDashboardLoad();
 });
