@@ -100,13 +100,27 @@ async function applyRealtimeRefresh() {
   if (kinds.has('config')) { await refreshAll(); return; }
   if (kinds.has('assistances')) {
    const [assist, drivers] = await Promise.all([load('assist'), load('locations')]);
-   if (JSON.stringify(assist) !== JSON.stringify(S.assist)) { S.assist = assist; renderAssist(); renderDrivers(); }
-   if (JSON.stringify(drivers) !== JSON.stringify(S.drivers)) { S.drivers = drivers; renderDrivers(); }
+   const assistChanged = JSON.stringify(assist) !== JSON.stringify(S.assist);
+   const driversChanged = JSON.stringify(drivers) !== JSON.stringify(S.drivers);
+   S.assist = assist;
+   S.drivers = drivers;
+   if (assistChanged) { renderAssist(); renderDrivers(); }
+   if (driversChanged) renderDrivers();
+   // El Dashboard tiene vistas derivadas: refrescarlas también al llegar cambios SSE.
+   if (assistChanged || driversChanged) {
+    renderDashboardInsights();
+    renderDriverPerformanceDashboard();
+   }
   } else if (kinds.has('gps') || kinds.has('drivers')) {
    const tasks = [load('locations')];
    if (kinds.has('gps')) tasks.push(loadUnlocatedLadderMarkers());
    const [drivers] = await Promise.all(tasks);
-   if (JSON.stringify(drivers) !== JSON.stringify(S.drivers)) { S.drivers = drivers; renderDrivers(); }
+   if (JSON.stringify(drivers) !== JSON.stringify(S.drivers)) {
+    S.drivers = drivers;
+    renderDrivers();
+    renderDashboardInsights();
+    renderDriverPerformanceDashboard();
+   }
   }
   if (kinds.has('users')) {
    const users = await load('users');
@@ -2434,10 +2448,12 @@ async function refreshAssistAutomatically(){
  if(!S.token||realtimeConnected||assistAutoRefreshBusy||document.hidden)return;
  assistAutoRefreshBusy=true;
  try{
-  const next=await load('assist');
-  if(JSON.stringify(next)!==JSON.stringify(S.assist)){
-   S.assist=next; renderAssist(); renderDrivers();
-  }
+  const [next,drivers]=await Promise.all([load('assist'),load('locations')]);
+  const assistChanged=JSON.stringify(next)!==JSON.stringify(S.assist);
+  const driversChanged=JSON.stringify(drivers)!==JSON.stringify(S.drivers);
+  if(assistChanged){S.assist=next;renderAssist();renderDrivers();}
+  if(driversChanged){S.drivers=drivers;renderDrivers();}
+  if(assistChanged||driversChanged){renderDashboardInsights();renderDriverPerformanceDashboard();}
  }catch(e){
   console.warn('Actualización automática de asistencias:',e.message||e);
  }finally{
