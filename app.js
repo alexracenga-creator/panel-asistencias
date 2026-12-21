@@ -2383,7 +2383,7 @@ $('assistQ').oninput=renderAssist;$('assistDate').onchange=renderAssist;$('assis
   el.dataset.dashboardFilterReady='1';
   el.addEventListener(id==='dashboardDriverSearch'?'input':'change',renderDashboardDrivers);
  }
-});$('userQ').oninput=renderUsers;$('historyQ').oninput=renderHistory;
+});['driverStatsStart','driverStatsEnd','driverStatsSelect'].forEach(id=>{const el=document.getElementById(id);if(el&&!el.dataset.ready){el.dataset.ready='1';if(id==='driverStatsStart'||id==='driverStatsEnd')el.value=colombiaToday();el.addEventListener('change',renderDriverPerformanceDashboard);}});renderDriverPerformanceDashboard();$('userQ').oninput=renderUsers;$('historyQ').oninput=renderHistory;
 const historyCustomDate=document.getElementById('historyCustomDate');
 if(historyCustomDate&&!historyCustomDate.dataset.ready){historyCustomDate.dataset.ready='1';historyCustomDate.value=colombiaToday();historyCustomDate.addEventListener('change',renderHistory);}
 
