@@ -2487,7 +2487,30 @@ setInterval(async()=>{
 document.addEventListener('visibilitychange',()=>{
  if(!document.hidden)refreshAssistAutomatically();
 });[['reloadAssist',refreshAll],['reloadDrivers',refreshAll],['reloadUsers',refreshAll],['reloadVehicles',refreshAll],['reloadHistory',refreshAll],['reloadResources',refreshAll],['reloadSites',refreshAll]].forEach(([id,fn])=>$(id).onclick=fn);
-$('assistQ').oninput=renderAssist;$('assistDate').onchange=renderAssist;$('assistToday').onclick=()=>{$('assistDate').value=colombiaToday();renderAssist()};let assistObservedDate=colombiaToday();setInterval(()=>{const today=colombiaToday();if(today!==assistObservedDate){assistObservedDate=today;$('assistDate').value=today;renderAssist()}},1000);$('assistState').onchange=renderAssist;$('assistDriver').onchange=renderAssist;$('driverQ').oninput=renderDrivers;
+$('assistQ').oninput=renderAssist;
+$('assistDate').onchange=renderAssist;
+$('assistToday').onclick=()=>{
+ $('assistDate').value=colombiaToday();
+ renderAssist();
+};
+function syncPanelDateFilters(today=colombiaToday()){
+ // Al iniciar y al cambiar el día, los tres filtros diarios deben apuntar a hoy en Colombia.
+ ['assistDate','driverStatsStart','driverStatsEnd'].forEach(id=>{
+  const input=document.getElementById(id);
+  if(input)input.value=today;
+ });
+}
+syncPanelDateFilters();
+let assistObservedDate=colombiaToday();
+setInterval(()=>{
+ const today=colombiaToday();
+ if(today!==assistObservedDate){
+  assistObservedDate=today;
+  syncPanelDateFilters(today);
+  renderAssist();
+  renderDriverPerformanceDashboard();
+ }
+},1000);$('assistState').onchange=renderAssist;$('assistDriver').onchange=renderAssist;$('driverQ').oninput=renderDrivers;
 ['dashboardDriverSearch','dashboardDriverState','dashboardDriverSite','dashboardDriverOrder'].forEach(id=>{
  const el=document.getElementById(id);
  if(el&&!el.dataset.dashboardFilterReady){
