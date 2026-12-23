@@ -3,7 +3,7 @@ const S={base:'https://asistencias-backend-production-813270db.up.railway.app',t
 login:{method:'POST',path:'/api/panel/auth/login',body:'{"username":{{cedula}},"password":{{password}}}'},
 resources:{method:'GET',path:'/api/resources'},locations:{method:'GET',path:'/api/locations/drivers/manager'},
 assist:{method:'GET',path:'/api/assistances/mine'},createAssist:{method:'POST',path:'',body:'{}'},assign:{method:'POST',path:'/api/assistances/{{id}}/assign',body:'{"conductorId":{{conductorId}}}'},state:{method:'POST',path:'/api/assistances/{{id}}/status',body:'{"status":"{{status}}"}'},cancel:{method:'POST',path:'/api/assistances/{{id}}/cancel',body:'{"reason":"{{reason}}"}'},
-users:{method:'GET',path:'/api/usuarios'},createUser:{method:'POST',path:'/api/usuarios',body:'{}'},deleteUser:{method:'DELETE',path:'/api/usuarios/{{id}}'},assistanceLocations:{method:'GET',path:'/api/assistance-locations'},createAssistanceLocation:{method:'POST',path:'/api/assistance-locations'},assistanceLocationStatus:{method:'PATCH',path:'/api/assistance-locations/{{id}}/estado'},deleteAssistanceLocation:{method:'DELETE',path:'/api/assistance-locations/{{id}}'},sites:{method:'GET',path:'/api/sedes'},createSite:{method:'POST',path:'/api/sedes'},siteStatus:{method:'PATCH',path:'/api/sedes/{{id}}/estado'},deleteSite:{method:'DELETE',path:'/api/sedes/{{id}}'},vehicles:{method:'GET',path:''},createVehicle:{method:'POST',path:'',body:'{}'},history:{method:'GET',path:'/api/historial'},
+users:{method:'GET',path:'/api/usuarios'},createUser:{method:'POST',path:'/api/usuarios',body:'{}'},updateUser:{method:'PUT',path:'/api/usuarios/{{id}}'},resetUserPassword:{method:'POST',path:'/api/usuarios/{{id}}/restablecer-password'},deleteUser:{method:'DELETE',path:'/api/usuarios/{{id}}'},assistanceLocations:{method:'GET',path:'/api/assistance-locations'},createAssistanceLocation:{method:'POST',path:'/api/assistance-locations'},assistanceLocationStatus:{method:'PATCH',path:'/api/assistance-locations/{{id}}/estado'},deleteAssistanceLocation:{method:'DELETE',path:'/api/assistance-locations/{{id}}'},sites:{method:'GET',path:'/api/sedes'},createSite:{method:'POST',path:'/api/sedes'},siteStatus:{method:'PATCH',path:'/api/sedes/{{id}}/estado'},deleteSite:{method:'DELETE',path:'/api/sedes/{{id}}'},vehicles:{method:'GET',path:''},createVehicle:{method:'POST',path:'',body:'{}'},history:{method:'GET',path:'/api/historial'},
 lunchStart:{method:'POST',path:'',body:'{"usuario_id":{{usuario_id}}}'},lunchEnd:{method:'POST',path:'',body:'{"usuario_id":{{usuario_id}}}'},driverRouteAdmin:{method:'POST',path:'/api/driver/route/admin'}
 }};
 const CONFIG_STORAGE_KEY = 'panel_asistencia_api_config_v1';
@@ -1633,7 +1633,7 @@ function renderUsers(){
   );
   table('usersTable',usuariosActivos.filter(r=>
     JSON.stringify(r).toLowerCase().includes(q)
-  ),[{label:'ID',v:r=>r.id},{label:'Cédula',v:r=>r.cedula},{label:'Nombre',v:r=>val(r,'nombre_completo','nombre')},{label:'Teléfono',v:r=>val(r,'telefono','teléfono','celular')},{label:'Rol',v:r=>val(r,'rol_nombre','rol','rol_id')},{label:'Sede',v:r=>val(r,'sede_nombre','sede_id')},{label:'Activo',html:r=>pill('ACTIVO')},{label:'Acciones',html:r=>`<button type="button" data-user-delete="${esc(r.id)}">Eliminar</button>`}]);
+  ),[{label:'ID',v:r=>r.id},{label:'Cédula',v:r=>r.cedula},{label:'Nombre',v:r=>val(r,'nombre_completo','nombre')},{label:'Teléfono',v:r=>val(r,'telefono','teléfono','celular')},{label:'Rol',v:r=>val(r,'rol_nombre','rol','rol_id')},{label:'Sede',v:r=>val(r,'sede_nombre','sede_id')},{label:'Activo',html:r=>pill('ACTIVO')},{label:'Acciones',html:r=>`<div class="actions"><button type="button" data-user-edit="${esc(r.id)}">Editar</button><button type="button" data-user-reset="${esc(r.id)}">Restablecer contraseña</button><button type="button" data-user-delete="${esc(r.id)}">Eliminar</button></div>`}]);
 }
 function renderVehicles(){table('vehiclesTable',S.vehicles,[{label:'ID',v:r=>r.id},{label:'Placa',v:r=>r.placa},{label:'Tipo',v:r=>r.tipo},{label:'Marca/modelo',v:r=>[r.marca,r.modelo].filter(Boolean).join(' ')},{label:'Sede',v:r=>val(r,'sede_nombre','sede_id')},{label:'Activo',v:r=>val(r,'activo','estado')}])}
 function renderHistory(){
@@ -3056,11 +3056,34 @@ function openModal(title,key,fields){
 }
 function closeModal(){$('modalBack').classList.add('hidden')}
 $('modalClose').onclick=closeModal;$('modalCancel').onclick=closeModal;
-$('modalForm').onsubmit=async e=>{e.preventDefault();let key=$('modalBack').dataset.route,body={};new FormData(e.target).forEach((v,k)=>body[k]=v===''?null:v);try{await api(key,{}, {body:JSON.stringify(body)});closeModal();toast('La API aceptó la operación');await refreshAll()}catch(err){$('modalError').textContent=err.message+' — confirma método, ruta y esquema de JSON.'}};
+$('modalForm').onsubmit=async e=>{e.preventDefault();let key=$('modalBack').dataset.route,body={};new FormData(e.target).forEach((v,k)=>body[k]=v===''?null:v);try{if(key==='resetUserPassword'&&String(body.password||'').length<8)throw new Error('La contraseña temporal debe tener al menos 8 caracteres.');await api(key,{id:$('modalBack').dataset.userId},{body:JSON.stringify(body)});closeModal();toast(key==='resetUserPassword'?'Contraseña restablecida. El usuario deberá cambiarla al ingresar.':'Usuario actualizado correctamente');await refreshAll()}catch(err){$('modalError').textContent=err.message+' — revisa los datos e inténtalo de nuevo.'}};
 $('usersTable').addEventListener('click',async e=>{
+  const editBtn=e.target.closest('[data-user-edit]');
+  const resetBtn=e.target.closest('[data-user-reset]');
   const btn=e.target.closest('[data-user-delete]');
-  if(!btn)return;
-  const id=String(btn.getAttribute('data-user-delete')||'').trim();
+  const actionBtn=editBtn||resetBtn||btn;
+  if(!actionBtn)return;
+  const id=String(actionBtn.getAttribute('data-user-edit')||actionBtn.getAttribute('data-user-reset')||actionBtn.getAttribute('data-user-delete')||'').trim();
+  if(editBtn){
+    const user=(S.users||[]).find(r=>String(r.id)===id);
+    if(!user)return;
+    openModal('Editar usuario','updateUser',[['cedula','Cédula','text'],['nombre_completo','Nombre completo','text'],['telefono','Número de teléfono','tel']]);
+    $('modalBack').dataset.userId=id;
+    for(const [key,value] of Object.entries({cedula:user.cedula,nombre_completo:user.nombre_completo,telefono:user.telefono||''})){
+      const field=$('modalFields').querySelector('[name="'+key+'"]');
+      if(field)field.value=value??'';
+    }
+    return;
+  }
+  if(resetBtn){
+    openModal('Restablecer contraseña','resetUserPassword',[['password','Nueva contraseña temporal','password']]);
+    $('modalBack').dataset.userId=id;
+    const note=document.createElement('p');
+    note.className='hint wide';
+    note.textContent='El usuario deberá cambiar esta contraseña al iniciar sesión. Usa al menos 8 caracteres y entrégasela por un canal seguro.';
+    $('modalFields').appendChild(note);
+    return;
+  }
   if(!/^\d+$/.test(id)||Number(id)<=0){alert('ID de usuario invalido.');return;}
   const usuario=(S.users||[]).find(r=>String(r.id)===id);
   const nombre=usuario?.nombre_completo||usuario?.cedula||('ID '+id);
