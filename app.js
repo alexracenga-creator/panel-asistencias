@@ -2494,8 +2494,8 @@ $('assistToday').onclick=()=>{
  renderAssist();
 };
 function syncPanelDateFilters(today=colombiaToday()){
- // Al iniciar y al cambiar el día, los tres filtros diarios deben apuntar a hoy en Colombia.
- ['assistDate','driverStatsStart','driverStatsEnd'].forEach(id=>{
+ // Todos los calendarios del panel deben iniciar y cambiar al día actual de Colombia.
+ ['assistDate','driverStatsStart','driverStatsEnd','historyCustomDate','fromDate','toDate'].forEach(id=>{
   const input=document.getElementById(id);
   if(input)input.value=today;
  });
@@ -2509,6 +2509,9 @@ setInterval(()=>{
   syncPanelDateFilters(today);
   renderAssist();
   renderDriverPerformanceDashboard();
+  renderHistory();
+  // Si ya se generó un informe, volver a consultarlo con el nuevo día.
+  if(reportData)requestReportData();
  }
 },1000);$('assistState').onchange=renderAssist;$('assistDriver').onchange=renderAssist;$('driverQ').oninput=renderDrivers;
 ['dashboardDriverSearch','dashboardDriverState','dashboardDriverSite','dashboardDriverOrder'].forEach(id=>{
