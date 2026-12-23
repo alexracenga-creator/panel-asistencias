@@ -5441,3 +5441,32 @@ document.addEventListener('input',event=>{if(event.target.id==='kitDashboardSear
   document.head.appendChild(style);
 })();
 // FIN ESTILO_BOTONES_USUARIOS_GRIS_V1
+
+
+// HOVER_VERDE_MENTA_BOTONES_USUARIOS_V1
+(function () {
+  const id = 'hoverVerdeMentaBotonesUsuariosV1';
+  if (document.getElementById(id)) return;
+  const style = document.createElement('style');
+  style.id = id;
+  style.textContent = `
+    #usersTable button[data-user-edit]:hover,
+    #usersTable button[data-user-reset]:hover {
+      background: #d1fae5 !important;
+      background-color: #d1fae5 !important;
+      color: #065f46 !important;
+      border-color: #a7f3d0 !important;
+      box-shadow: none !important;
+      transform: none !important;
+    }
+    #usersTable button[data-user-edit]:active,
+    #usersTable button[data-user-reset]:active {
+      background: #a7f3d0 !important;
+      background-color: #a7f3d0 !important;
+      color: #064e3b !important;
+      border-color: #6ee7b7 !important;
+    }
+  `;
+  document.head.appendChild(style);
+})();
+// FIN HOVER_VERDE_MENTA_BOTONES_USUARIOS_V1
