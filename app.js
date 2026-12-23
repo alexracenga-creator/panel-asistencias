@@ -5405,3 +5405,39 @@ document.addEventListener('click',event=>{
 });
 document.addEventListener('input',event=>{if(event.target.id==='kitDashboardSearch')kitDashboardRender();});
 
+
+
+// ESTILO_BOTONES_USUARIOS_GRIS_V1
+(function () {
+  const id = 'estiloBotonesUsuariosGrisV1';
+  if (document.getElementById(id)) return;
+  const style = document.createElement('style');
+  style.id = id;
+  style.textContent = `
+    #usersTable button[data-user-edit],
+    #usersTable button[data-user-reset] {
+      background: #f1f5f9 !important;
+      background-color: #f1f5f9 !important;
+      color: #334155 !important;
+      border: 1px solid #cbd5e1 !important;
+      box-shadow: none !important;
+    }
+    #usersTable button[data-user-edit]:hover,
+    #usersTable button[data-user-reset]:hover {
+      background: #e2e8f0 !important;
+      background-color: #e2e8f0 !important;
+      color: #334155 !important;
+      border-color: #94a3b8 !important;
+      box-shadow: none !important;
+      transform: none !important;
+    }
+    #usersTable button[data-user-edit]:active,
+    #usersTable button[data-user-reset]:active {
+      background: #cbd5e1 !important;
+      background-color: #cbd5e1 !important;
+      color: #1e293b !important;
+    }
+  `;
+  document.head.appendChild(style);
+})();
+// FIN ESTILO_BOTONES_USUARIOS_GRIS_V1
