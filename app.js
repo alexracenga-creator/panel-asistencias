@@ -468,9 +468,16 @@ fetchRoute().then(data=>{
  entry.routeError=null;
 }).catch(error=>{
  entry.routeError=error.message||'No fue posible calcular la ruta vial';
- // Reintenta tras el siguiente ciclo de actualización (15 s) si falla el proveedor.
+ // Reintenta en 3 segundos si falla el proveedor, sin esperar al refresco general.
  // Conserva cualquier línea anterior hasta que se calcule correctamente la nueva.
- entry.fetchedAt=Date.now()-30000;
+ entry.fetchedAt=Date.now()-45000;
+ if(entry.retryTimer)clearTimeout(entry.retryTimer);
+ entry.retryTimer=setTimeout(()=>{
+  entry.retryTimer=null;
+  if(map._driverRouteLayers?.[routeKey]===entry&&gpsMapFilterEnabled('Activas')&&String(S.selectedDriverId||'')){
+   drawDriverStreetRoutes(map,rows);
+  }
+ },3000);
  console.warn('Ruta vial de asistencia no disponible:',routeKey,entry.routeError);
 });
  });
