@@ -468,6 +468,9 @@ fetchRoute().then(data=>{
  entry.routeError=null;
 }).catch(error=>{
  entry.routeError=error.message||'No fue posible calcular la ruta vial';
+ // Reintenta tras el siguiente ciclo de actualización (15 s) si falla el proveedor.
+ // Conserva cualquier línea anterior hasta que se calcule correctamente la nueva.
+ entry.fetchedAt=Date.now()-30000;
  console.warn('Ruta vial de asistencia no disponible:',routeKey,entry.routeError);
 });
  });
