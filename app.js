@@ -5467,3 +5467,54 @@ document.addEventListener('input',event=>{if(event.target.id==='kitDashboardSear
   document.head.appendChild(style);
 })();
 // FIN HOVER_VERDE_MENTA_BOTONES_USUARIOS_V1
+
+// CIERRE_AUTOMATICO_POR_INACTIVIDAD_15_MIN_V1
+(function () {
+  'use strict';
+  const LIMITE_INACTIVIDAD_MS = 15 * 60 * 1000;
+  let ultimaActividad = Date.now();
+  let sesionActivaAnterior = Boolean(S.token);
+  let ultimoMovimientoPuntero = 0;
+
+  function registrarActividad(event) {
+    if (!S.token) return;
+    if (event.type === 'pointermove') {
+      const ahora = Date.now();
+      if (ahora - ultimoMovimientoPuntero < 10000) return;
+      ultimoMovimientoPuntero = ahora;
+    }
+    ultimaActividad = Date.now();
+  }
+
+  function cerrarPorInactividad() {
+    stopRealtime();
+    S.token = '';
+    S.user = null;
+    S.apiPermissionsToken = null;
+    sessionStorage.removeItem('panel_auth_session_v1');
+    $('shell')?.classList.add('hidden');
+    $('login')?.classList.remove('hidden');
+    if ($('password')) $('password').value = '';
+    if ($('loginError')) {
+      $('loginError').textContent = 'Sesión cerrada automáticamente por 15 minutos sin actividad. Inicia sesión nuevamente.';
+    }
+    sesionActivaAnterior = false;
+  }
+
+  ['pointerdown', 'pointermove', 'keydown', 'touchstart', 'wheel', 'scroll', 'click'].forEach(tipo => {
+    document.addEventListener(tipo, registrarActividad, { capture: true, passive: true });
+  });
+
+  setInterval(() => {
+    const sesionActiva = Boolean(S.token);
+    if (sesionActiva && !sesionActivaAnterior) {
+      ultimaActividad = Date.now();
+    }
+    sesionActivaAnterior = sesionActiva;
+    if (sesionActiva && Date.now() - ultimaActividad >= LIMITE_INACTIVIDAD_MS) {
+      cerrarPorInactividad();
+    }
+  }, 5000);
+})();
+// FIN CIERRE_AUTOMATICO_POR_INACTIVIDAD_15_MIN_V1
+
