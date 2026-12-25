@@ -181,7 +181,13 @@ async function startRealtime() {
  realtimeStarted = false;
 }
 document.addEventListener('visibilitychange', () => {
- if (!document.hidden && S.token) { startRealtime(); refreshAssistAutomatically(); }
+ if (document.hidden) {
+  // Cierra SSE al dejar el panel en segundo plano para no mantener el backend activo.
+  stopRealtime();
+ } else if (S.token) {
+  startRealtime();
+  refreshAssistAutomatically();
+ }
 });
 function coords(r){let a=Number(val(r,'latitud','latitude','lat')),b=Number(val(r,'longitud','longitude','lng','lon'));return Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a)<=90&&Math.abs(b)<=180&&val(r,'latitud','latitude','lat')!=='—'&&val(r,'longitud','longitude','lng','lon')!=='—'?[a,b]:null}
 function gpsPositionAge(r){
@@ -2444,46 +2450,34 @@ $('loginForm').onsubmit=async e=>{e.preventDefault();S.apiPermissionsToken=null;
 $("logout").onclick=()=>{stopRealtime();sessionStorage.removeItem("panel_auth_session_v1");S.token="";S.user=null;S.apiPermissionsToken=null;$('shell').classList.add('hidden');$('login').classList.remove('hidden');$('password').value=''};
 $('refresh').onclick=refreshAll;
 let assistAutoRefreshBusy=false;
+let assistAutoRefreshBusy=false;
+let panelUsersLastRefresh=0;
 async function refreshAssistAutomatically(){
  if(!S.token||realtimeConnected||assistAutoRefreshBusy||document.hidden)return;
  assistAutoRefreshBusy=true;
  try{
+  // Respaldo único: agrupa asistencias, ubicaciones y marcadores cuando SSE no está disponible.
   const [next,drivers]=await Promise.all([load('assist'),load('locations')]);
   const assistChanged=JSON.stringify(next)!==JSON.stringify(S.assist);
   const driversChanged=JSON.stringify(drivers)!==JSON.stringify(S.drivers);
   if(assistChanged){S.assist=next;renderAssist();renderDrivers();}
   if(driversChanged){S.drivers=drivers;renderDrivers();}
   if(assistChanged||driversChanged){renderDashboardInsights();renderDriverPerformanceDashboard();}
+  await loadUnlocatedLadderMarkers();
+  // Los usuarios cambian poco; se consulta como respaldo una vez por minuto.
+  if(Date.now()-panelUsersLastRefresh>=60000){
+   const users=await load('users');
+   if(JSON.stringify(users)!==JSON.stringify(S.users)){S.users=users;renderUsers();}
+   panelUsersLastRefresh=Date.now();
+  }
  }catch(e){
-  console.warn('Actualización automática de asistencias:',e.message||e);
+  console.warn('Actualización automática del panel:',e.message||e);
  }finally{
   assistAutoRefreshBusy=false;
  }
 }
-setInterval(refreshAssistAutomatically,15000);
-// OPTIMIZACION_POLLING_SSE_V1: SSE mantiene actualizaciones inmediatas; estos intervalos son respaldo.
-/* REFRESCO GPS UNIFICADO:
-   La actualización general ya consulta ubicaciones y solo reconstruye
-   la tabla cuando detecta cambios. Se elimina el refresco duplicado. */
-let panelRefreshBusy=false;
-let panelUsersLastRefresh=0;
-setInterval(async()=>{
- if(document.hidden||!S.token||realtimeConnected||panelRefreshBusy)return;
- panelRefreshBusy=true;
- try{
-  const conductores=await load('locations');
-  await loadUnlocatedLadderMarkers();
-  if(JSON.stringify(conductores)!==JSON.stringify(S.drivers)){S.drivers=conductores;renderDrivers()}
-  // Los usuarios cambian poco; SSE los actualiza al instante y este respaldo
-  // se consulta cada minuto cuando la conexión en tiempo real no está disponible.
-  if(Date.now()-panelUsersLastRefresh>=60000){
-   const usuarios=await load('users');
-   if(JSON.stringify(usuarios)!==JSON.stringify(S.users)){S.users=usuarios;renderUsers()}
-   panelUsersLastRefresh=Date.now();
-  }
- }catch(e){console.warn('Actualización automática del panel:',e.message)}
- finally{panelRefreshBusy=false}
-},15000);
+// Un solo sondeo de respaldo cada minuto; con SSE activo no genera consultas.
+setInterval(refreshAssistAutomatically,60000);
 document.addEventListener('visibilitychange',()=>{
  if(!document.hidden)refreshAssistAutomatically();
 });[['reloadAssist',refreshAll],['reloadDrivers',refreshAll],['reloadUsers',refreshAll],['reloadVehicles',refreshAll],['reloadHistory',refreshAll],['reloadResources',refreshAll],['reloadSites',refreshAll]].forEach(([id,fn])=>$(id).onclick=fn);
