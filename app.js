@@ -1362,21 +1362,20 @@ function driverAssistCell(r, states) {
 
 }
 function renderDriverPerformanceDashboard(){
- const start=document.getElementById('driverStatsStart')?.value||colombiaToday();
- const end=document.getElementById('driverStatsEnd')?.value||colombiaToday();
+ const today=colombiaToday();
+ const startInput=document.getElementById('driverStatsStart');
+ if(startInput){startInput.value=today;startInput.disabled=true;}
+ const endInput=document.getElementById('driverStatsEnd');
+ if(endInput){endInput.value=today;endInput.disabled=true;}
  const selected=document.getElementById('driverStatsSelect')?.value||'all';
- const records=(S.assist||[]).filter(a=>{
-  const date=assistRecordDate(a);
-  return date&&date>=start&&date<=end;
- });
+ const records=(S.assist||[]).filter(a=>assistRecordDate(a)===today);
  const driverId=a=>a?.conductor_id??a?.conductorId??a?.driver_id??a?.driverId??a?.usuario_conductor_id??a?.conductor_usuario_id;
  const state=a=>String(val(a,'estado','status')||'').trim().toUpperCase();
  const pendingStates=['NUEVA','ASIGNADA','ACCEPTED','EN_CAMINO','EN_ASISTENCIA'];
  const completedStates=['COMPLETADA'];
  const cancelledStates=['CANCELADA'];
  const drivers=[...(S.drivers||[])];
- const fromRecords=[...new Map(records.filter(a=>driverId(a)!=null).map(a=>[String(driverId(a)),{id:driverId(a),nombre_completo:a.conductor_nombre||a.nombre_conductor||String(driverId(a))}])).values()];
- const allDrivers=[...new Map([...drivers.map(d=>[String(d.id??d.usuario_id),d]),...fromRecords.map(d=>[String(d.id),d])])].map(([id,d])=>({id,name:gpsDriverName(d)||d.nombre_completo||id}));
+ const allDrivers=[...new Map(drivers.filter(d=>(d.id??d.usuario_id)!=null).map(d=>[String(d.id??d.usuario_id),d]))].map(([id,d])=>({id,name:gpsDriverName(d)||d.nombre_completo||id}));
  const select=document.getElementById('driverStatsSelect');
  if(select){
   const prior=selected;
@@ -1409,7 +1408,8 @@ function renderDriverPerformanceDashboard(){
 }
 
 function renderDashboardInsights(){
- const assist=Array.isArray(S.assist)?S.assist:[];
+ const today=colombiaToday();
+ const assist=(Array.isArray(S.assist)?S.assist:[]).filter(r=>assistRecordDate(r)===today);
  const drivers=Array.isArray(S.drivers)?S.drivers:[];
  const state=r=>String(val(r,'estado','status')||'').trim().toUpperCase();
  const completed=assist.filter(r=>state(r)==='COMPLETADA').length;
