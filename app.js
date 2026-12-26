@@ -2450,7 +2450,6 @@ $('loginForm').onsubmit=async e=>{e.preventDefault();S.apiPermissionsToken=null;
 $("logout").onclick=()=>{stopRealtime();sessionStorage.removeItem("panel_auth_session_v1");S.token="";S.user=null;S.apiPermissionsToken=null;$('shell').classList.add('hidden');$('login').classList.remove('hidden');$('password').value=''};
 $('refresh').onclick=refreshAll;
 let assistAutoRefreshBusy=false;
-let assistAutoRefreshBusy=false;
 let panelUsersLastRefresh=0;
 async function refreshAssistAutomatically(){
  if(!S.token||realtimeConnected||assistAutoRefreshBusy||document.hidden)return;
