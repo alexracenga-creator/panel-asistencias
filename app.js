@@ -1606,7 +1606,7 @@ function renderDashboardDrivers(){
   });
  }
 }
-function renderDrivers(){let q=($('driverQ')?.value||'').toLowerCase(),rows=S.drivers.filter(r=>JSON.stringify(r).toLowerCase().includes(q));drawMap('dash','dashMap',S.drivers);drawMap('live','liveMap',S.drivers);table('driversTable',rows,[{label:'Conductor',v:r=>val(r,'nombre_completo','nombre','usuario_nombre','usuario_id')},{label:'Estado operativo',html:r=>pill(effectiveDriverStatus(r))},{label:'Ruta',html:r=>{
+function renderDrivers(){let q=($('driverQ')?.value||'').toLowerCase(),rows=S.drivers.filter(r=>JSON.stringify(r).toLowerCase().includes(q));drawMap('dash','dashMap',S.drivers);drawMap('live','liveMap',S.drivers);table('driversTable',rows,[{label:'Cédula',v:r=>val(r,'cedula')},{label:'Conductor',v:r=>val(r,'nombre_completo','nombre','usuario_nombre','usuario_id')},{label:'Estado operativo',html:r=>pill(effectiveDriverStatus(r))},{label:'Ruta',html:r=>{
 const isPanelAdmin=String(S.user?.rol||'').toUpperCase()==='ADMIN'&&String(S.user?.scope||'').toUpperCase()==='PANEL';
 if(!isPanelAdmin)return '';
 const active=(r.route_active===true||String(r.route_active).toLowerCase()==='true')&&(!r.route_date||colombiaDateKey(r.route_date)===colombiaToday());
