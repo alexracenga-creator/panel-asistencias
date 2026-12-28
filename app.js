@@ -361,6 +361,8 @@ function drawUnlocatedLadderMarkers(key){
     <div><b>Fecha:</b> ${fecha}</div>
     <div><b>Precisión GPS:</b> ${precisionTexto}</div>
     <div><b>Coordenadas:</b> ${lat.toFixed(6)}, ${lng.toFixed(6)}</div>
+    ${item.assistance_id&&requestStatus==='NUEVA'?'<button type="button" data-map-assignment data-act="assign" data-id="'+esc(item.assistance_id)+'" style="margin-top:10px;width:100%;border:0;border-radius:8px;padding:10px 12px;background:#2563eb;color:#fff;font-weight:700;cursor:pointer">ASIGNAR CONDUCTOR</button>':''}
+    ${!item.assistance_id?'<div style="margin-top:8px;color:#64748b;font-size:12px">Esta ubicación no tiene una asistencia vinculada para asignar.</div>':''}
    </div>`;
 
   let marker=registry[markerId];
@@ -3528,6 +3530,7 @@ function showPendingDriverAssignmentsModal(driver, pending){
 document.addEventListener('click',async e=>{
 const clickedTable=e.target.closest('#assistTable');
 const clickedFloating=e.target.closest('#assistActionsFloatingLayer');
+const clickedMapAssignment=e.target.closest('[data-map-assignment][data-act="assign"]');
 
 const closeFloatingAssistMenu=()=>{
  const root=document.getElementById('assistActionsFloatingLayer');
@@ -3547,7 +3550,7 @@ const closeFloatingAssistMenu=()=>{
  menu.querySelectorAll('button').forEach(b=>b.style.cssText='');
 };
 
-if(!clickedTable&&!clickedFloating){
+if(!clickedTable&&!clickedFloating&&!clickedMapAssignment){
  closeFloatingAssistMenu();
  return;
 }
@@ -3685,10 +3688,14 @@ if(asistenciaActualizada){
 }
 }else{let state=b.dataset.state;if(state==='CANCELADA'&&!await showCancelAssistanceConfirm())return;if(state==="CANCELADA"){let motivo=await showCancelReasonModal();if(motivo===null)return;await api("cancel",{id:id},{method:"POST",body:JSON.stringify({reason:motivo})})}else{await api("state",{id:id},{method:"POST",body:JSON.stringify({status:state})})}}toast('Operación aceptada por el backend');
 if(b.dataset.act==='assign'){
-  load('assist').then(next=>{
+  load('assist').then(async next=>{
     S.assist=next;
     renderAssist();
     renderDrivers();
+    if(b.dataset.mapAssignment){
+      await loadUnlocatedLadderMarkers();
+      Object.keys(S.maps||{}).forEach(key=>drawUnlocatedLadderMarkers(key));
+    }
   }).catch(err=>console.warn('Error sincronizando asistencia:',err.message||err));
 }else{
   await refreshAll();
