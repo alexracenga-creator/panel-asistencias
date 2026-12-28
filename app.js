@@ -376,6 +376,7 @@ function drawUnlocatedLadderMarkers(key){
   }
 
   marker.bindPopup(popup);
+  marker.bindTooltip(popup,{direction:'top',sticky:true,opacity:0.98,className:'gps-hover-tooltip'});
  });
 
  Object.keys(registry).forEach(id=>{
@@ -629,6 +630,8 @@ function drawMap(key,id,rows){
   marker._gpsMembers=group.members;
   marker._gpsDriverIds=group.ids;
   marker.bindPopup(popup);
+  const hoverInfo='<div class="gps-group-popup"><b>'+(count>1?count+' conductores en esta ubicación':'Conductor')+'</b><div style="margin-top:6px;display:grid;gap:5px">'+group.members.map(x=>'<div><strong>'+esc(gpsDriverName(x))+'</strong><br><small>'+esc(gpsDriverStatus(x).label)+'</small></div>').join('')+'</div></div>';
+  marker.bindTooltip(hoverInfo,{direction:'top',sticky:true,opacity:0.98,className:'gps-hover-tooltip'});
   valid.push({id:group.key,coords:group.coords});
  });
 
@@ -719,10 +722,12 @@ function drawInProgressAssistances(key,map){
    marker.setStyle({color:isArrived?'#c2410c':(['NUEVA','ASIGNADA','ACCEPTED'].includes(state)?'#7c3aed':'#1d4ed8'),fillColor:isArrived?'#fb923c':(['NUEVA','ASIGNADA','ACCEPTED'].includes(state)?'#c4b5fd':'#60a5fa')});
    if(!map.hasLayer(marker))marker.addTo(map);
   }
-  marker.bindPopup('<div><b>'+esc(stateLabel)+'</b>'+
+  const hoverInfo='<div><b>'+esc(stateLabel)+'</b>'+
    '<br><b>Técnico:</b> '+esc(technician)+'<br><b>Conductor:</b> '+esc(driver)+
    '<br><b>Recurso solicitado:</b> '+esc(resource)+'<br><b>Ciudad de atención:</b> '+esc(attentionCity)+
-   '<br><b>Dirección:</b> '+esc(address)+'</div>');
+   '<br><b>Dirección:</b> '+esc(address)+'</div>';
+  marker.bindPopup(hoverInfo);
+  marker.bindTooltip(hoverInfo,{direction:'top',sticky:true,opacity:0.98,className:'gps-hover-tooltip'});
  });
  Object.keys(registry).forEach(id=>{
   if(!valid.has(String(id))){
