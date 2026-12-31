@@ -176,7 +176,7 @@ async function startRealtime() {
   }
   realtimeConnected = false;
   if (realtimeAbort === controller) realtimeAbort = null;
-  if (realtimeStarted && S.token) await new Promise(resolve => setTimeout(resolve, 2500));
+  if (realtimeStarted && S.token) await new Promise(resolve => setTimeout(resolve, 15000));
  }
  realtimeStarted = false;
 }
