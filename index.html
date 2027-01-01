@@ -3517,6 +3517,18 @@
 #page-map .gps-map-heading{align-items:flex-start;flex-wrap:nowrap;min-height:0}
 #page-map .gps-map-heading>div:first-child{flex:1 1 auto;min-width:180px;padding-top:2px}
 #page-map .gps-map-side-inline{flex:0 1 330px;width:330px;max-width:38%;margin:0 0 0 auto;padding:8px 10px;box-sizing:border-box}
+#page-map .gps-active-side{flex:0 1 260px;width:260px;max-width:30%;margin:0;padding:8px 10px;box-sizing:border-box}
+#page-map .gps-active-side h3{font-size:13px;line-height:1.15;margin:0 0 7px;color:#15803d}
+#page-map .gps-active-side .gps-active-assistance-summary{margin:0!important;padding:8px!important;border:0!important;background:transparent!important;border-radius:8px!important}
+#page-map .gps-active-side .gps-active-assistance-summary>div:first-child{margin-bottom:6px!important}
+#page-map .gps-active-side .gps-active-assistance-summary>div:first-child strong{font-size:10px!important}
+#page-map .gps-active-side .gps-active-assistance-summary>div:first-child span{font-size:19px!important}
+#page-map .gps-active-side .gps-active-assistance-summary>div:nth-child(2){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px!important}
+#page-map .gps-active-side .gps-active-assistance-summary>div:nth-child(2)>div{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:1px!important;border:0!important;padding:0!important;min-height:0}
+#page-map .gps-active-side .gps-active-assistance-summary>div:nth-child(2)>div>span{font-size:10px!important}
+#page-map .gps-active-side .gps-active-assistance-summary>div:nth-child(2)>div>strong{font-size:13px!important}
+@media(max-width:900px){#page-map .gps-active-side{flex:1 1 100%;width:100%;max-width:none;margin:8px 0 0}}
+
 #page-map .gps-map-side-inline h3{font-size:13px;line-height:1.15;margin:0 0 5px}
 #page-map .gps-map-side-inline .gps-detail-head{margin-bottom:5px;gap:5px}
 #page-map .gps-map-side-inline .gps-detail-head small{font-size:8px;margin-bottom:1px}
@@ -5003,6 +5015,10 @@
    <aside class="gps-map-side panel gps-map-side-inline">
     <h3>Información del conductor</h3>
     <div id="gpsDriverDetail"><div class="gps-detail-empty">Selecciona un conductor en el mapa para consultar sus datos GPS.</div></div>
+   </aside>
+   <aside class="gps-active-side panel" id="gpsActiveAssistancePanel">
+    <h3>Asistencias activas</h3>
+    <div id="gpsActiveAssistanceDetail"><div class="gps-detail-empty">Selecciona un conductor para consultar sus asistencias.</div></div>
    </aside>
    </div>
    <div class="gps-map-toolbar">
