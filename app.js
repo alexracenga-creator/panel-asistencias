@@ -3721,7 +3721,7 @@ if(b.dataset.act==='assign'){
   }else{
     const errorText=String(err?.data?.error||err?.message||'').toUpperCase();
     if(errorText.includes('CONDUCTOR_EN_ACTIVIDAD')){
-      alert('Asignación pendiente de confirmación.\\n\\nEl conductor seleccionado figura en OTRA ACTIVIDAD. Verifica su disponibilidad antes de continuar.\\n\\nNo se realizó ningún cambio en la asistencia.');
+      await showAssignmentNoticeModal();
     }else if(errorText.includes('RUTA_CONDUCTOR_NO_ACTIVA')||errorText.includes('VEHICULO_VARADO')){
       alert('No es posible asignar este conductor.\\n\\nSu ruta no se encuentra habilitada para realizar la asistencia. Verifica su estado operativo en el panel de Conductores.\\n\\nNo se realizó ningún cambio en la asistencia.');
     }else{
@@ -3730,6 +3730,46 @@ if(b.dataset.act==='assign'){
   }
 }});
 
+
+// AVISO_VISUAL_ASIGNACION
+function showAssignmentNoticeModal(){
+  return new Promise(resolve=>{
+    const overlay=document.createElement('div');
+    overlay.style.cssText='position:fixed;inset:0;z-index:100090;background:rgba(15,23,42,.48);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:20px;';
+    const modal=document.createElement('div');
+    modal.style.cssText='width:min(100%,440px);background:#fff;color:#172033;border:1px solid #e2e8f0;border-radius:18px;padding:26px 26px 20px;box-shadow:0 24px 70px rgba(15,23,42,.28);font-family:inherit;animation:assignmentNoticeIn .18s ease-out;';
+    const style=document.createElement('style');
+    style.textContent='@keyframes assignmentNoticeIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}';
+    const head=document.createElement('div');
+    head.style.cssText='display:flex;align-items:center;gap:13px;margin-bottom:18px;';
+    const icon=document.createElement('div');
+    icon.innerHTML='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 2.7 17a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/></svg>';
+    icon.style.cssText='width:48px;height:48px;flex:0 0 48px;border-radius:14px;background:#fff7ed;color:#c2410c;display:grid;place-items:center;';
+    const title=document.createElement('h2');
+    title.textContent='Asignación no permitida sin revisión';
+    title.style.cssText='font-size:19px;line-height:1.3;font-weight:750;margin:0;color:#172033;';
+    head.append(icon,title);
+    const pill=document.createElement('span');
+    pill.textContent='OTRA ACTIVIDAD';
+    pill.style.cssText='display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;background:#fff7ed;color:#9a3412;font-size:11px;font-weight:800;letter-spacing:.045em;margin:0 0 13px;';
+    const message=document.createElement('p');
+    message.textContent='El conductor seleccionado se encuentra registrado en OTRA ACTIVIDAD. Verifica su disponibilidad antes de intentar asignarle esta asistencia.';
+    message.style.cssText='font-size:14px;line-height:1.6;color:#475569;margin:0 0 12px;';
+    const note=document.createElement('div');
+    note.textContent='No se realizó ningún cambio en la asistencia.';
+    note.style.cssText='padding:11px 13px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;color:#475569;font-size:12px;font-weight:600;margin-bottom:21px;';
+    const actions=document.createElement('div');
+    actions.style.cssText='display:flex;justify-content:flex-end;';
+    const button=document.createElement('button');
+    button.type='button';button.textContent='Entendido';
+    button.style.cssText='min-width:112px;padding:11px 18px;border:0;border-radius:9px;background:#1d4ed8;color:#fff;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 2px 5px rgba(29,78,216,.2);';
+    const close=()=>{document.removeEventListener('keydown',onKey);overlay.remove();resolve();};
+    const onKey=e=>{if(e.key==='Escape'||e.key==='Enter')close();};
+    button.onclick=close;overlay.onclick=e=>{if(e.target===overlay)close();};
+    document.addEventListener('keydown',onKey);
+    actions.append(button);modal.append(head,pill,message,note,actions);overlay.append(style,modal);document.body.appendChild(overlay);button.focus();
+  });
+}
 
 // MODAL_CONFIRMACION_OTRA_ACTIVIDAD
 function showOtherActivityAssignmentModal(activityType='OTRA'){
