@@ -3719,7 +3719,14 @@ if(b.dataset.act==='assign'){
   }else if(String(err?.message||'').includes('VEHICULO_VARADO')||String(err?.message||'').includes('RUTA_CONDUCTOR_NO_ACTIVA')){
     await showVehicleUnavailableModal();
   }else{
-    alert('No se pudo completar la operación:\n'+err.message+'\nNo se ha simulado ningún cambio. Revisa ruta y contrato en Configuración API.');
+    const errorText=String(err?.data?.error||err?.message||'').toUpperCase();
+    if(errorText.includes('CONDUCTOR_EN_ACTIVIDAD')){
+      alert('Asignación pendiente de confirmación.\\n\\nEl conductor seleccionado figura en OTRA ACTIVIDAD. Verifica su disponibilidad antes de continuar.\\n\\nNo se realizó ningún cambio en la asistencia.');
+    }else if(errorText.includes('RUTA_CONDUCTOR_NO_ACTIVA')||errorText.includes('VEHICULO_VARADO')){
+      alert('No es posible asignar este conductor.\\n\\nSu ruta no se encuentra habilitada para realizar la asistencia. Verifica su estado operativo en el panel de Conductores.\\n\\nNo se realizó ningún cambio en la asistencia.');
+    }else{
+      alert('No fue posible completar la operación.\\n\\n'+String(err?.message||'Se presentó un error inesperado.')+'\\n\\nNo se realizó ningún cambio. Si el problema continúa, contacta al administrador del sistema.');
+    }
   }
 }});
 
