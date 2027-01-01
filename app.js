@@ -239,9 +239,11 @@ function gpsSelectedAssistanceBreakdown(driver){
 
 function renderGpsSelection(r){
  const box=document.getElementById('gpsDriverDetail');
+ const activeBox=document.getElementById('gpsActiveAssistanceDetail');
  if(!box)return;
  if(!r){
   box.innerHTML='<div class="gps-detail-empty">Selecciona un conductor en el mapa para consultar sus datos GPS.</div>';
+  if(activeBox)activeBox.innerHTML='<div class="gps-detail-empty">Selecciona un conductor para consultar sus asistencias.</div>';
   return;
  }
  const c=coords(r),st=gpsDriverStatus(r),age=gpsPositionAge(r);
@@ -257,10 +259,12 @@ function renderGpsSelection(r){
  <div><small>Rumbo</small><strong>${fmt(r.rumbo_grados,'°')}</strong></div>
  <div><small>Antigüedad</small><strong>${age===null?'Sin dato':age===0?'Menos de un minuto':age+' min'}</strong></div>
  </div>
- <div class="gps-detail-time">Última posición: ${esc(raw?colombiaDateTime(raw):'No disponible')}</div>
- ${gpsMapFilterEnabled('Activas')?(()=>{const b=gpsSelectedAssistanceBreakdown(r);const active=b.assigned+b.enRoute+b.atWork;return '<div class="gps-active-assistance-summary" style="margin-top:14px;padding:14px;border:1px solid #dbe4ee;background:#fff;border-radius:12px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:11px"><strong style="font-size:12px;color:#334155">ASISTENCIAS ACTIVAS</strong><span style="font-size:22px;font-weight:800;color:#0f172a">'+active+'</span></div><div style="display:grid;gap:9px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:#475569">Asignadas</span><strong style="color:#7c3aed">'+b.assigned+'</strong></div><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:#475569">En camino</span><strong style="color:#2563eb">'+b.enRoute+'</strong></div><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:#475569">En asistencia</span><strong style="color:#d97706">'+b.atWork+'</strong></div><div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid #e2e8f0"><span style="font-size:12px;color:#15803d;font-weight:700">Completadas</span><strong style="color:#15803d">'+b.completed+'</strong></div></div></div>'})():''}`;
+ <div class="gps-detail-time">Última posición: ${esc(raw?colombiaDateTime(raw):'No disponible')}</div>`;
+ if(activeBox){
+  const b=gpsSelectedAssistanceBreakdown(r),active=b.assigned+b.enRoute+b.atWork;
+  activeBox.innerHTML='<div class="gps-active-assistance-summary" style="padding:8px;border:1px solid #dbe4ee;background:#fff;border-radius:10px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><strong style="font-size:12px;color:#334155">TOTAL ACTIVAS</strong><span style="font-size:22px;font-weight:800;color:#0f172a">'+active+'</span></div><div style="display:grid;gap:8px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:#475569">Asignadas</span><strong style="color:#7c3aed">'+b.assigned+'</strong></div><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:#475569">En camino</span><strong style="color:#2563eb">'+b.enRoute+'</strong></div><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:#475569">En asistencia</span><strong style="color:#d97706">'+b.atWork+'</strong></div><div style="display:flex;justify-content:space-between;align-items:center;padding-top:6px;border-top:1px solid #e2e8f0"><span style="font-size:12px;color:#15803d;font-weight:700">Completadas</span><strong style="color:#15803d">'+b.completed+'</strong></div></div></div>';
+ }
 }
-
 async function loadUnlocatedLadderMarkers(){
  if(!S.token)return;
  const response=await fetch(
