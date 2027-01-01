@@ -417,11 +417,15 @@ function drawUnlocatedLadderMarkers(key){
   if(!marker){
    marker=L.marker([lat,lng],{
    title:'Ubicación del técnico',
-   icon:ladderIconForZoom(map.getZoom())
+   icon:ladderIconForZoom(map.getZoom()),
+   // Prioriza la solicitud de escalera sobre el icono GPS del conductor cuando coinciden.
+   zIndexOffset:10000,
+   riseOnHover:true
   }).addTo(map);
    registry[markerId]=marker;
   }else{
    marker.setLatLng([lat,lng]);
+   marker.setZIndexOffset(10000);
   }
 
   marker.bindPopup(popup);
