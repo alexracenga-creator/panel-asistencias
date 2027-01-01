@@ -529,6 +529,51 @@ function syncGpsDriverFilter(){
   select.dataset.driverSignature=signature;
   select.value=drivers.some(d=>gpsDriverRecordId(d)===selected)?selected:'';
  }
+ syncGpsDriverCustomPicker();
+}
+function syncGpsDriverCustomPicker(){
+ const select=document.getElementById('gpsDriverFilter');
+ const picker=document.getElementById('gpsDriverPicker');
+ if(!select||!picker)return;
+ const trigger=picker.querySelector('.gps-driver-picker-trigger');
+ const menu=picker.querySelector('.gps-driver-picker-menu');
+ if(!trigger||!menu)return;
+ const current=String(select.value||'');
+ const selected=Array.from(select.options).find(o=>o.value===current);
+ trigger.innerHTML='<span>'+esc(selected?.textContent||'Mostrar todo')+'</span><span aria-hidden="true">▾</span>';
+ if(menu.dataset.signature!==select.dataset.driverSignature){
+  menu.innerHTML=Array.from(select.options).map(o=>
+   '<button type="button" class="gps-driver-picker-option" data-value="'+esc(o.value)+'" aria-selected="'+(o.value===current?'true':'false')+'">'+esc(o.textContent)+'</button>'
+  ).join('');
+  menu.dataset.signature=select.dataset.driverSignature||'';
+ }
+ menu.querySelectorAll('.gps-driver-picker-option').forEach(button=>{
+  button.setAttribute('aria-selected',button.dataset.value===current?'true':'false');
+ });
+ if(!picker.dataset.ready){
+  picker.dataset.ready='1';
+  trigger.addEventListener('click',()=>{
+   const open=menu.hidden;
+   menu.hidden=!open;
+   trigger.setAttribute('aria-expanded',open?'true':'false');
+  });
+  menu.addEventListener('click',event=>{
+   const option=event.target.closest('.gps-driver-picker-option');
+   if(!option)return;
+   select.value=option.dataset.value||'';
+   select.dispatchEvent(new Event('change',{bubbles:true}));
+   menu.hidden=true;
+   trigger.setAttribute('aria-expanded','false');
+   syncGpsDriverCustomPicker();
+  });
+  document.addEventListener('click',event=>{
+   if(!picker.contains(event.target)){
+    menu.hidden=true;
+    trigger.setAttribute('aria-expanded','false');
+   }
+  });
+  select.addEventListener('change',()=>syncGpsDriverCustomPicker());
+ }
 }
 function drawMap(key,id,rows){
  if(!window.L)return;

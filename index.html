@@ -3534,8 +3534,15 @@
 #page-map .gps-map-side-inline .gps-active-assistance-summary>div:nth-child(2)>div{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:1px!important;border:0!important;padding:0!important;min-height:0}
 #page-map .gps-map-side-inline .gps-active-assistance-summary>div:nth-child(2)>div>span{font-size:8px!important;white-space:nowrap}
 #page-map .gps-map-side-inline .gps-active-assistance-summary>div:nth-child(2)>div>strong{font-size:10px!important}
-#page-map #gpsDriverFilter{height:32px;min-height:32px;padding:5px 30px 5px 10px;font-size:12px;line-height:1.2}
-#page-map #gpsDriverFilter option{font-size:11px;line-height:1.15;padding:2px 7px}
+#page-map #gpsDriverFilter{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;left:-10000px!important}
+#page-map .gps-driver-picker{position:relative;flex:1 1 260px;min-width:180px;max-width:360px;z-index:30}
+#page-map .gps-driver-picker-trigger{width:100%;height:34px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 11px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#243b58;font-size:12px;font-weight:600;text-align:left;cursor:pointer}
+#page-map .gps-driver-picker-trigger:hover{border-color:#2563eb}
+#page-map .gps-driver-picker-menu{position:absolute;top:calc(100% + 4px);left:0;right:0;max-height:220px;overflow-y:auto;overscroll-behavior:contain;background:#fff;border:1px solid #cbd5e1;border-radius:8px;box-shadow:0 8px 22px rgba(15,23,42,.16);padding:4px;z-index:1000}
+#page-map .gps-driver-picker-menu[hidden]{display:none}
+#page-map .gps-driver-picker-option{display:block;width:100%;min-height:27px;padding:5px 9px;border:0;border-radius:5px;background:transparent;color:#334155;font-size:11px;line-height:1.25;text-align:left;cursor:pointer}
+#page-map .gps-driver-picker-option:hover,#page-map .gps-driver-picker-option[aria-selected="true"]{background:#eaf2ff;color:#1d4ed8}
+@media(max-width:700px){#page-map .gps-driver-picker{max-width:none;flex-basis:100%}}
 @media(max-width:900px){
  #page-map .gps-map-heading{flex-wrap:wrap}
  #page-map .gps-map-side-inline{flex:1 1 100%;width:100%;max-width:none;margin:8px 0 0}
@@ -5003,6 +5010,10 @@
     <select id="gpsDriverFilter" aria-label="Filtrar mapa por conductor">
      <option value="">Mostrar todo</option>
     </select>
+    <div id="gpsDriverPicker" class="gps-driver-picker">
+     <button type="button" class="gps-driver-picker-trigger" aria-expanded="false">Mostrar todo <span aria-hidden="true">▾</span></button>
+     <div class="gps-driver-picker-menu" hidden></div>
+    </div>
     <button type="button" id="gpsCenterSelected" class="secondary">Centrar conductor</button>
     <div class="gps-layer-filters" aria-label="Capas del mapa">
      <label><input type="checkbox" id="gpsFilterGps" checked> Ubicación GPS</label>
