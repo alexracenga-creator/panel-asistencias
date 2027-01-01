@@ -1367,12 +1367,15 @@ function driverAssistCell(r, states) {
     return cantidad > 0 ? String(cantidad) : '';
 }function effectiveDriverStatus(r){
   const hasRoute=Object.prototype.hasOwnProperty.call(r||{},'route_active');
-  if(!hasRoute)return val(r,'estado','actividad');
-  const active=r.route_active===true||String(r.route_active).toLowerCase()==='true';
-  const date=r.route_date?colombiaDateKey(r.route_date):'';
-  if(!active||(date&&date!==colombiaToday()))return 'NO DISPONIBLE';
-  return val(r,'estado','actividad');
-
+  if(hasRoute){
+    const active=r.route_active===true||String(r.route_active).toLowerCase()==='true';
+    const date=r.route_date?colombiaDateKey(r.route_date):'';
+    if(!active||(date&&date!==colombiaToday()))return 'NO DISPONIBLE';
+  }
+  const raw=String(val(r,'estado','actividad')||'').trim().toUpperCase().replace(/\\s+/g,'_');
+  if(['OTRA','OTRA_ACTIVIDAD'].includes(raw))return 'OTRA ACTIVIDAD';
+  if(['VEHICULO_VARADO','VEHÍCULO_VARADO'].includes(raw))return 'VEHÍCULO VARADO';
+  return raw.replace(/_/g,' ')||'SIN ESTADO';
 }
 function renderDriverPerformanceDashboard(){
  const today=colombiaToday();
