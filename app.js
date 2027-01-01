@@ -265,6 +265,24 @@ function renderGpsSelection(r){
   activeBox.innerHTML='<div class="gps-active-assistance-summary" style="padding:8px;border:1px solid #dbe4ee;background:#fff;border-radius:10px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><strong style="font-size:12px;color:#334155">TOTAL ACTIVAS</strong><span style="font-size:22px;font-weight:800;color:#0f172a">'+active+'</span></div><div style="display:grid;gap:8px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:#475569">Asignadas</span><strong style="color:#7c3aed">'+b.assigned+'</strong></div><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:#475569">En camino</span><strong style="color:#2563eb">'+b.enRoute+'</strong></div><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:#475569">En asistencia</span><strong style="color:#d97706">'+b.atWork+'</strong></div><div style="display:flex;justify-content:space-between;align-items:center;padding-top:6px;border-top:1px solid #e2e8f0"><span style="font-size:12px;color:#15803d;font-weight:700">Completadas</span><strong style="color:#15803d">'+b.completed+'</strong></div></div></div>';
  }
 }
+/* GPS_SELECTED_ASSISTANCE_AUTOLOAD_V1
+ * La tarjeta de resumen se alimenta independientemente de la capa visual del mapa.
+ */
+let gpsSelectedAssistanceRequest=0;
+async function refreshGpsSelectedAssistance(){
+ const selectedId=String(S.selectedDriverId||'');
+ if(!selectedId)return;
+ const requestId=++gpsSelectedAssistanceRequest;
+ try{
+  const assist=await load('assist');
+  if(requestId!==gpsSelectedAssistanceRequest||String(S.selectedDriverId||'')!==selectedId)return;
+  S.assist=assist;
+  const driver=S.drivers.find(r=>String(r.id??r.usuario_id??gpsDriverName(r))===selectedId);
+  if(driver)renderGpsSelection(driver);
+ }catch(error){
+  console.warn('No fue posible actualizar el resumen de asistencias del conductor:',error);
+ }
+}
 async function loadUnlocatedLadderMarkers(){
  if(!S.token)return;
  const response=await fetch(
@@ -671,6 +689,7 @@ function drawMap(key,id,rows){
      const only=marker._gpsMembers[0];
      S.selectedDriverId=String(only.id??only.usuario_id??gpsDriverName(only));
      drawMap(key,id,S.drivers);
+     refreshGpsSelectedAssistance();
     }
    });
 
@@ -696,6 +715,7 @@ function drawMap(key,id,rows){
      m.closePopup();
      renderGpsSelection(chosen);
      drawMap(key,id,S.drivers);
+     refreshGpsSelectedAssistance();
     });
    });
   }else{
@@ -1075,6 +1095,8 @@ function ensureMapLayerControl(key,map){
   select.dataset.ready='1';
   select.addEventListener('change',()=>{
    S.selectedDriverId=String(select.value||'');
+   // El resumen de asistencias se consulta siempre; no depende del checkbox de capas.
+   if(S.selectedDriverId)refreshGpsSelectedAssistance();
    // Al elegir un conductor, activar automáticamente su capa de ubicación GPS.
    if(S.selectedDriverId){
     const gpsCheckbox=document.getElementById('gpsFilterGps');
