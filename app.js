@@ -2459,7 +2459,7 @@ $('refresh').onclick=refreshAll;
 let assistAutoRefreshBusy=false;
 let panelUsersLastRefresh=0;
 async function refreshAssistAutomatically(){
- if(!S.token||realtimeConnected||assistAutoRefreshBusy||document.hidden)return;
+ if(!S.token||assistAutoRefreshBusy||document.hidden)return;
  assistAutoRefreshBusy=true;
  try{
   // Respaldo único: agrupa asistencias, ubicaciones y marcadores cuando SSE no está disponible.
@@ -2482,8 +2482,9 @@ async function refreshAssistAutomatically(){
   assistAutoRefreshBusy=false;
  }
 }
-// Un solo sondeo de respaldo cada minuto; con SSE activo no genera consultas.
-setInterval(refreshAssistAutomatically,60000);
+// Sondeo de respaldo cada 15 segundos. No se desactiva cuando SSE conecta,
+// porque algunos cambios de estado pueden no emitir un evento realtime.
+setInterval(refreshAssistAutomatically,15000);
 document.addEventListener('visibilitychange',()=>{
  if(!document.hidden)refreshAssistAutomatically();
 });[['reloadAssist',refreshAll],['reloadDrivers',refreshAll],['reloadUsers',refreshAll],['reloadVehicles',refreshAll],['reloadHistory',refreshAll],['reloadResources',refreshAll],['reloadSites',refreshAll]].forEach(([id,fn])=>$(id).onclick=fn);
