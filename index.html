@@ -7672,6 +7672,41 @@ html, body {
 }
 </style>
 
+
+<style id="GPS_HEADER_LEFT_ALIGN_REMOVE_COUNT_V3">
+/* Ocultar la pastilla de ubicación y acercar las dos tarjetas al título. */
+#page-map .gps-map-heading>#gpsMapCount{
+  display:none!important;
+}
+#page-map .gps-map-heading{
+  justify-content:flex-start!important;
+  gap:10px!important;
+}
+#page-map .gps-map-heading>div:first-child{
+  flex:0 0 190px!important;
+  width:190px!important;
+  min-width:190px!important;
+  max-width:190px!important;
+}
+#page-map .gps-map-heading .gps-map-side-inline,
+#page-map .gps-map-heading .gps-active-side{
+  flex:0 0 250px!important;
+  width:250px!important;
+  min-width:250px!important;
+  max-width:250px!important;
+  margin:0!important;
+}
+@media(max-width:1050px){
+  #page-map .gps-map-heading{flex-wrap:wrap!important}
+  #page-map .gps-map-heading>div:first-child{
+    flex:1 1 100%!important;
+    width:auto!important;
+    min-width:0!important;
+    max-width:none!important;
+  }
+}
+</style>
+
 </body></html>
 
 
