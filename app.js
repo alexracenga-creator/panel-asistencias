@@ -110,6 +110,7 @@ async function applyRealtimeRefresh() {
    if (assistChanged || driversChanged) {
     renderDashboardInsights();
     renderDriverPerformanceDashboard();
+    if (assistChanged && S.maps?.live) drawMap('live', 'liveMap', S.drivers);
    }
   } else if (kinds.has('gps') || kinds.has('drivers')) {
    const tasks = [load('locations')];
@@ -213,6 +214,23 @@ function gpsDriverStatus(r){
 }function gpsDriverName(r){
  return val(r,'nombre_completo','nombre','conductor_nombre','tecnico_nombre','usuario_nombre','usuario_id');
 }
+/* GPS_ACTIVE_ASSISTANCE_COUNT_V1 */
+function gpsSelectedActiveAssistanceCount(driver){
+ if(!driver)return 0;
+ const driverId=gpsDriverRecordId(driver);
+ const selectedDate=$('assistDate')?.value||colombiaToday();
+ const activeStates=new Set(['ASIGNADA','ACCEPTED','EN_CAMINO','EN_ASISTENCIA']);
+ const found=new Set();
+ (Array.isArray(S.assist)?S.assist:[]).forEach(assistance=>{
+  const state=String(val(assistance,'estado','status')||'').trim().toUpperCase();
+  if(gpsAssistanceDriverId(assistance)!==driverId)return;
+  if(!activeStates.has(state))return;
+  if(assistRecordDate(assistance)!==selectedDate)return;
+  found.add(String(assistance.id??JSON.stringify(assistance)));
+ });
+ return found.size;
+}
+
 function renderGpsSelection(r){
  const box=document.getElementById('gpsDriverDetail');
  if(!box)return;
@@ -233,7 +251,8 @@ function renderGpsSelection(r){
  <div><small>Rumbo</small><strong>${fmt(r.rumbo_grados,'°')}</strong></div>
  <div><small>Antigüedad</small><strong>${age===null?'Sin dato':age===0?'Menos de un minuto':age+' min'}</strong></div>
  </div>
- <div class="gps-detail-time">Última posición: ${esc(raw?colombiaDateTime(raw):'No disponible')}</div>`;
+ <div class="gps-detail-time">Última posición: ${esc(raw?colombiaDateTime(raw):'No disponible')}</div>
+ ${gpsMapFilterEnabled('Activas')?'<div class="gps-active-assistance-summary" style="margin-top:14px;padding:13px 14px;border:1px solid #bbf7d0;background:#f0fdf4;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:10px"><div><small style="display:block;font-size:10px;letter-spacing:.5px;font-weight:800;color:#166534;margin-bottom:5px">ASISTENCIAS ACTIVAS</small><strong style="display:block;font-size:28px;line-height:1;color:#15803d">'+gpsSelectedActiveAssistanceCount(r)+'</strong></div><span style="font-size:11px;font-weight:700;color:#166534;background:#dcfce7;border-radius:20px;padding:6px 9px">En curso</span></div>':''}`;
 }
 
 async function loadUnlocatedLadderMarkers(){
