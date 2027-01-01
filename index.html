@@ -3514,26 +3514,31 @@
 <style id="gps-map-modern-style">
 #page-map .gps-map-layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:14px;align-items:stretch}
 #page-map .gps-map-layout{display:block}
-#page-map .gps-map-side-inline{width:min(390px,100%);margin:10px 0 10px auto;padding:10px 12px;box-sizing:border-box}
-#page-map .gps-map-side-inline h3{font-size:15px;line-height:1.2;margin-bottom:7px}
-#page-map .gps-map-side-inline .gps-detail-head{margin-bottom:8px;gap:7px}
-#page-map .gps-map-side-inline .gps-detail-head small{font-size:9px;margin-bottom:2px}
-#page-map .gps-map-side-inline .gps-detail-head strong{font-size:14px;line-height:1.2}
-#page-map .gps-map-side-inline .gps-detail-head span{font-size:9px;padding:4px 7px}
-#page-map .gps-map-side-inline .gps-detail-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 9px}
-#page-map .gps-map-side-inline .gps-detail-grid small{font-size:9px;margin-bottom:1px}
-#page-map .gps-map-side-inline .gps-detail-grid strong{font-size:11px;line-height:1.2}
-#page-map .gps-map-side-inline .gps-detail-time{margin-top:7px;padding-top:6px;font-size:10px}
-#page-map .gps-map-side-inline .gps-active-assistance-summary{margin-top:7px!important;padding:6px 8px!important;border-radius:9px!important}
-#page-map .gps-map-side-inline .gps-active-assistance-summary>div:first-child{margin-bottom:4px!important}
-#page-map .gps-map-side-inline .gps-active-assistance-summary>div:first-child strong{font-size:10px!important}
-#page-map .gps-map-side-inline .gps-active-assistance-summary>div:first-child span{font-size:17px!important}
-#page-map .gps-map-side-inline .gps-active-assistance-summary>div:nth-child(2){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px!important}
-#page-map .gps-map-side-inline .gps-active-assistance-summary>div:nth-child(2)>div{border-top:0!important;padding-top:0!important;min-height:0}
-#page-map .gps-map-side-inline .gps-active-assistance-summary>div:nth-child(2)>div>span{font-size:9px!important}
-#page-map .gps-map-side-inline .gps-active-assistance-summary>div:nth-child(2)>div>strong{font-size:11px!important}
+#page-map .gps-map-heading{align-items:flex-start;flex-wrap:nowrap;min-height:0}
+#page-map .gps-map-heading>div:first-child{flex:1 1 auto;min-width:180px;padding-top:2px}
+#page-map .gps-map-side-inline{flex:0 1 330px;width:330px;max-width:38%;margin:0 0 0 auto;padding:8px 10px;box-sizing:border-box}
+#page-map .gps-map-side-inline h3{font-size:13px;line-height:1.15;margin:0 0 5px}
+#page-map .gps-map-side-inline .gps-detail-head{margin-bottom:5px;gap:5px}
+#page-map .gps-map-side-inline .gps-detail-head small{font-size:8px;margin-bottom:1px}
+#page-map .gps-map-side-inline .gps-detail-head strong{font-size:12px;line-height:1.15}
+#page-map .gps-map-side-inline .gps-detail-head span{font-size:8px;padding:3px 6px}
+#page-map .gps-map-side-inline .gps-detail-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 7px}
+#page-map .gps-map-side-inline .gps-detail-grid small{font-size:8px;margin-bottom:0}
+#page-map .gps-map-side-inline .gps-detail-grid strong{font-size:10px;line-height:1.15}
+#page-map .gps-map-side-inline .gps-detail-time{margin-top:5px;padding-top:4px;font-size:9px}
+#page-map .gps-map-side-inline .gps-active-assistance-summary{margin-top:5px!important;padding:5px 6px!important;border-radius:8px!important}
+#page-map .gps-map-side-inline .gps-active-assistance-summary>div:first-child{margin-bottom:3px!important}
+#page-map .gps-map-side-inline .gps-active-assistance-summary>div:first-child strong{font-size:9px!important}
+#page-map .gps-map-side-inline .gps-active-assistance-summary>div:first-child span{font-size:15px!important}
+#page-map .gps-map-side-inline .gps-active-assistance-summary>div:nth-child(2){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px!important}
+#page-map .gps-map-side-inline .gps-active-assistance-summary>div:nth-child(2)>div{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:1px!important;border:0!important;padding:0!important;min-height:0}
+#page-map .gps-map-side-inline .gps-active-assistance-summary>div:nth-child(2)>div>span{font-size:8px!important;white-space:nowrap}
+#page-map .gps-map-side-inline .gps-active-assistance-summary>div:nth-child(2)>div>strong{font-size:10px!important}
+@media(max-width:900px){
+ #page-map .gps-map-heading{flex-wrap:wrap}
+ #page-map .gps-map-side-inline{flex:1 1 100%;width:100%;max-width:none;margin:8px 0 0}
+}
 @media(max-width:700px){
- #page-map .gps-map-side-inline{width:100%;margin:8px 0 10px;padding:10px}
  #page-map .gps-map-side-inline .gps-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  #page-map .gps-map-side-inline .gps-active-assistance-summary>div:nth-child(2){grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -4986,11 +4991,11 @@
    <div class="gps-map-heading">
     <div><h3>Seguimiento GPS en tiempo real</h3><p class="hint">Ubicaciones y estados de los conductores.</p></div>
     <span id="gpsMapCount" class="gps-map-count">Consultando posiciones...</span>
-   </div>
    <aside class="gps-map-side panel gps-map-side-inline">
     <h3>Información del conductor</h3>
     <div id="gpsDriverDetail"><div class="gps-detail-empty">Selecciona un conductor en el mapa para consultar sus datos GPS.</div></div>
    </aside>
+   </div>
    <div class="gps-map-toolbar">
     <label for="gpsDriverFilter" class="gps-driver-filter-label">Conductor</label>
     <select id="gpsDriverFilter" aria-label="Filtrar mapa por conductor">
