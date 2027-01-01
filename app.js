@@ -215,20 +215,26 @@ function gpsDriverStatus(r){
  return val(r,'nombre_completo','nombre','conductor_nombre','tecnico_nombre','usuario_nombre','usuario_id');
 }
 /* GPS_ACTIVE_ASSISTANCE_COUNT_V1 */
-function gpsSelectedActiveAssistanceCount(driver){
- if(!driver)return 0;
+/* GPS_ASSISTANCE_REAL_STATUS_BREAKDOWN_V1 */
+function gpsSelectedAssistanceBreakdown(driver){
+ const result={assigned:0,enRoute:0,atWork:0,completed:0};
+ if(!driver)return result;
  const driverId=gpsDriverRecordId(driver);
  const selectedDate=$('assistDate')?.value||colombiaToday();
- const activeStates=new Set(['ASIGNADA','ACCEPTED','EN_CAMINO','EN_ASISTENCIA']);
- const found=new Set();
+ const seen=new Set();
  (Array.isArray(S.assist)?S.assist:[]).forEach(assistance=>{
-  const state=String(val(assistance,'estado','status')||'').trim().toUpperCase();
   if(gpsAssistanceDriverId(assistance)!==driverId)return;
-  if(!activeStates.has(state))return;
   if(assistRecordDate(assistance)!==selectedDate)return;
-  found.add(String(assistance.id??JSON.stringify(assistance)));
+  const state=String(val(assistance,'estado','status')||'').trim().toUpperCase();
+  const id=String(assistance.id??JSON.stringify(assistance));
+  if(seen.has(id))return;
+  seen.add(id);
+  if(['ASIGNADA','ACCEPTED'].includes(state))result.assigned++;
+  else if(state==='EN_CAMINO')result.enRoute++;
+  else if(state==='EN_ASISTENCIA')result.atWork++;
+  else if(state==='COMPLETADA')result.completed++;
  });
- return found.size;
+ return result;
 }
 
 function renderGpsSelection(r){
@@ -252,7 +258,7 @@ function renderGpsSelection(r){
  <div><small>Antigüedad</small><strong>${age===null?'Sin dato':age===0?'Menos de un minuto':age+' min'}</strong></div>
  </div>
  <div class="gps-detail-time">Última posición: ${esc(raw?colombiaDateTime(raw):'No disponible')}</div>
- ${gpsMapFilterEnabled('Activas')?'<div class="gps-active-assistance-summary" style="margin-top:14px;padding:13px 14px;border:1px solid #bbf7d0;background:#f0fdf4;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:10px"><div><small style="display:block;font-size:10px;letter-spacing:.5px;font-weight:800;color:#166534;margin-bottom:5px">ASISTENCIAS ACTIVAS</small><strong style="display:block;font-size:28px;line-height:1;color:#15803d">'+gpsSelectedActiveAssistanceCount(r)+'</strong></div><span style="font-size:11px;font-weight:700;color:#166534;background:#dcfce7;border-radius:20px;padding:6px 9px">En curso</span></div>':''}`;
+ ${gpsMapFilterEnabled('Activas')?(()=>{const b=gpsSelectedAssistanceBreakdown(r);const active=b.assigned+b.enRoute+b.atWork;return '<div class="gps-active-assistance-summary" style="margin-top:14px;padding:14px;border:1px solid #dbe4ee;background:#fff;border-radius:12px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:11px"><strong style="font-size:12px;color:#334155">ASISTENCIAS DE HOY</strong><span style="font-size:22px;font-weight:800;color:#0f172a">'+(active+b.completed)+'</span></div><div style="display:grid;gap:9px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:#475569">Asignadas</span><strong style="color:#7c3aed">'+b.assigned+'</strong></div><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:#475569">En camino</span><strong style="color:#2563eb">'+b.enRoute+'</strong></div><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:#475569">En asistencia</span><strong style="color:#d97706">'+b.atWork+'</strong></div><div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid #e2e8f0"><span style="font-size:12px;color:#15803d;font-weight:700">Completadas</span><strong style="color:#15803d">'+b.completed+'</strong></div></div></div>'})():''}`;
 }
 
 async function loadUnlocatedLadderMarkers(){
@@ -766,7 +772,7 @@ function drawCompletedAssistances(key,map){
  const selectedDate=$('assistDate')?.value||colombiaToday();
 
  const selectedDriver=String(S.selectedDriverId||'');
- const rows=selectedDriver&&gpsMapFilterEnabled('Completadas')?(Array.isArray(S.assist)?S.assist:[]).filter(r=>
+ const rows=selectedDriver&&(gpsMapFilterEnabled('Completadas')||gpsMapFilterEnabled('Activas'))?(Array.isArray(S.assist)?S.assist:[]).filter(r=>
   gpsAssistanceDriverId(r)===selectedDriver&&
   String(val(r,'estado','status')||'').trim().toUpperCase()==='COMPLETADA'&&
   assistRecordDate(r)===selectedDate&&coords(r)
@@ -997,7 +1003,8 @@ function applyMapLayerVisibility(key,map){
   const routes=Object.values(map._driverRouteLayers||{}).map(entry=>entry?.layer).filter(Boolean);
   update(drivers,gpsMapFilterEnabled('Gps'));
   update(inProgress,selected&&gpsMapFilterEnabled('Activas'));
-  update(completed,selected&&gpsMapFilterEnabled('Completadas'));
+  // Al mostrar asistencias activas, una que se completa cambia automáticamente al marcador verde.
+  update(completed,selected&&(gpsMapFilterEnabled('Completadas')||gpsMapFilterEnabled('Activas')));
   update(unrelatedLadders,gpsMapFilterEnabled('Escaleras'));
   update(routes,selected&&gpsMapFilterEnabled('Activas'));
   return;
