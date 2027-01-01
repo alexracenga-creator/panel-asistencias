@@ -7586,6 +7586,48 @@ html, body {
 }
 </style>
 
+
+<style id="GPS_HEADER_CARDS_POSITION_V1">
+/* Aprovechar el espacio libre de la cabecera para las dos tarjetas independientes. */
+#page-map .gps-map-heading{
+ display:flex!important;
+ align-items:center!important;
+ justify-content:flex-start!important;
+ gap:12px!important;
+ flex-wrap:nowrap!important;
+}
+#page-map .gps-map-heading>div:first-child{
+ flex:0 0 245px!important;
+ min-width:210px!important;
+}
+#page-map .gps-map-side-inline{
+ order:2!important;
+ flex:0 1 250px!important;
+ width:250px!important;
+ max-width:250px!important;
+ margin:0!important;
+}
+#page-map .gps-active-side{
+ order:3!important;
+ flex:0 1 220px!important;
+ width:220px!important;
+ max-width:220px!important;
+ margin:0!important;
+}
+#page-map .gps-map-heading>#gpsMapCount{
+ order:4!important;
+ margin-left:auto!important;
+ flex:0 0 auto!important;
+ white-space:nowrap!important;
+}
+@media(max-width:1050px){
+ #page-map .gps-map-heading{flex-wrap:wrap!important;align-items:stretch!important}
+ #page-map .gps-map-heading>div:first-child{flex:1 1 100%!important}
+ #page-map .gps-map-side-inline,#page-map .gps-active-side{flex:1 1 220px!important;max-width:none!important}
+ #page-map .gps-map-heading>#gpsMapCount{margin-left:0!important}
+}
+</style>
+
 </body></html>
 
 
