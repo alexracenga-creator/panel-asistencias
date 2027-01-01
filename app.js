@@ -3653,9 +3653,17 @@ const cid=driver.id;
 try {
   await api('assign',{id:id},{method:'POST',body:JSON.stringify({conductorId:Number(cid)})});
 } catch(assignError) {
-  if(assignError?.data?.error!=='REASIGNACION_REQUERIDA')throw assignError;
-
-  const asistenciaReasignada=(S.assist||[]).find(a=>String(a.id)===String(id));
+  if(assignError?.data?.error==='CONDUCTOR_EN_ACTIVIDAD' &&
+     assignError?.data?.actividad==='OTRA' &&
+     assignError?.data?.requiereConfirmacion===true){
+    const confirmed=await showOtherActivityAssignmentModal();
+    if(!confirmed)return;
+    await api('assign',{id:id},{
+      method:'POST',
+      body:JSON.stringify({conductorId:Number(cid),confirmOtherActivity:true})
+    });
+  } else if(assignError?.data?.error==='REASIGNACION_REQUERIDA') {
+    const asistenciaReasignada=(S.assist||[]).find(a=>String(a.id)===String(id));
   const estadoActual=String(val(asistenciaReasignada||{},'estado','status')||'SIN ESTADO').trim().toUpperCase().replace(/_/g,' ');
 
   const confirmed=await showResourceReassignmentModal(
@@ -3665,14 +3673,17 @@ try {
 
   if(!confirmed)return;
 
-  await api('assign',{id:id},{
-    method:'POST',
-    body:JSON.stringify({
-      conductorId:Number(cid),
-      confirmReassignment:true,
-      expectedCurrentConductorId:Number(assignError.data.conductorActualId)
-    })
-  });
+    await api('assign',{id:id},{
+      method:'POST',
+      body:JSON.stringify({
+        conductorId:Number(cid),
+        confirmReassignment:true,
+        expectedCurrentConductorId:Number(assignError.data.conductorActualId)
+      })
+    });
+  } else {
+    throw assignError;
+  }
 }
 const nombreConductorAsignado=String(val(driver,'nombre_completo','nombre','usuario_nombre','conductor_nombre')||'').trim();
 const asistenciaActualizada=(S.assist||[]).find(a=>String(a.id)===String(id));
@@ -3710,6 +3721,36 @@ if(b.dataset.act==='assign'){
   }
 }});
 
+
+// MODAL_CONFIRMACION_OTRA_ACTIVIDAD
+function showOtherActivityAssignmentModal(){
+  return new Promise(resolve=>{
+    const overlay=document.createElement('div');
+    overlay.style.cssText='position:fixed;inset:0;z-index:100060;background:rgba(15,23,42,.65);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px;';
+    const modal=document.createElement('div');
+    modal.style.cssText='width:min(100%,460px);background:#fff;color:#172033;border-radius:18px;padding:28px 25px 22px;text-align:left;box-shadow:0 24px 70px rgba(0,0,0,.28);font-family:inherit;';
+    const title=document.createElement('h2');
+    title.textContent='Conductor en otra actividad';
+    title.style.cssText='font-size:20px;line-height:1.3;font-weight:750;margin:0 0 12px;';
+    const message=document.createElement('p');
+    message.textContent='El conductor seleccionado figura en OTRA ACTIVIDAD. ¿Confirmas que deseas asignarle esta asistencia y, si corresponde, la escalera?';
+    message.style.cssText='font-size:14px;line-height:1.65;color:#64748b;margin:0 0 22px;';
+    const actions=document.createElement('div');
+    actions.style.cssText='display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;';
+    const cancel=document.createElement('button');
+    cancel.type='button';cancel.textContent='Cancelar';
+    cancel.style.cssText='padding:11px 17px;border:1px solid #cbd5e1;border-radius:9px;background:transparent;color:inherit;font-weight:700;cursor:pointer;';
+    const confirm=document.createElement('button');
+    confirm.type='button';confirm.textContent='Asignar de todas formas';
+    confirm.style.cssText='padding:11px 17px;border:0;border-radius:9px;background:#2563eb;color:#fff;font-weight:700;cursor:pointer;';
+    const close=value=>{document.removeEventListener('keydown',key);overlay.remove();resolve(value);};
+    const key=e=>{if(e.key==='Escape')close(false);};
+    cancel.onclick=()=>close(false);confirm.onclick=()=>close(true);
+    overlay.onclick=e=>{if(e.target===overlay)close(false);};
+    document.addEventListener('keydown',key);
+    actions.append(cancel,confirm);modal.append(title,message,actions);overlay.appendChild(modal);document.body.appendChild(overlay);confirm.focus();
+  });
+}
 
 // MODAL_AVISO_VEHICULO_NO_DISPONIBLE
 function showVehicleUnavailableModal(){
