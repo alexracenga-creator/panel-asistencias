@@ -2489,9 +2489,18 @@ async function refreshAssistAutomatically(){
   assistAutoRefreshBusy=false;
  }
 }
-// Sondeo de respaldo cada 15 segundos. No se desactiva cuando SSE conecta,
-// porque algunos cambios de estado pueden no emitir un evento realtime.
-setInterval(refreshAssistAutomatically,15000);
+// Sondeo de respaldo adaptativo:
+// - SSE conectado: respaldo cada 60 s (los cambios normales llegan por eventos).
+// - SSE desconectado: respaldo cada 15 s para conservar la actualización del panel.
+let lastAssistFallbackAt = 0;
+setInterval(() => {
+ if (!S.token || document.hidden) return;
+ const fallbackInterval = realtimeConnected ? 60000 : 15000;
+ const now = Date.now();
+ if (now - lastAssistFallbackAt < fallbackInterval) return;
+ lastAssistFallbackAt = now;
+ refreshAssistAutomatically();
+},15000);
 document.addEventListener('visibilitychange',()=>{
  if(!document.hidden)refreshAssistAutomatically();
 });[['reloadAssist',refreshAll],['reloadDrivers',refreshAll],['reloadUsers',refreshAll],['reloadVehicles',refreshAll],['reloadHistory',refreshAll],['reloadResources',refreshAll],['reloadSites',refreshAll]].forEach(([id,fn])=>$(id).onclick=fn);
