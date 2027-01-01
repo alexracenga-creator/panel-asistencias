@@ -3516,6 +3516,11 @@
 #page-map .gps-map-main,#page-map .gps-map-side{border:1px solid #dce5ef;border-radius:16px;box-shadow:0 5px 18px rgba(15,35,65,.06)}
 #page-map .gps-map-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 #page-map .gps-heading-actions{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap;margin-left:auto}
+#page-map .gps-map-actions-row{display:flex;justify-content:flex-end;align-items:center;width:100%;min-height:42px;margin:2px 0 10px;padding:0 2px}
+#page-map .gps-map-actions-row .gps-heading-actions{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap;margin-left:auto}
+#page-map .gps-map-actions-row .gps-map-count{font-size:12px}
+@media(max-width:700px){#page-map .gps-map-actions-row{justify-content:flex-start}#page-map .gps-map-actions-row .gps-heading-actions{justify-content:flex-start;margin-left:0}}
+
 #page-map .gps-heading-actions .status{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #dbe5ef;border-radius:20px;background:#f8fafc;color:#334155;font-size:12px;font-weight:700;white-space:nowrap}
 #page-map .gps-heading-actions .gps-refresh-button{white-space:nowrap}
 @media(max-width:700px){#page-map .gps-heading-actions{width:100%;justify-content:flex-start;margin-left:0}#page-map .gps-map-heading{align-items:flex-start}}
@@ -4955,6 +4960,8 @@
   <div class="gps-map-main panel">
    <div class="gps-map-heading">
     <div><h3>Seguimiento GPS en tiempo real</h3><p class="hint">Ubicaciones y estados de los conductores.</p></div>
+   </div>
+   <div class="gps-map-actions-row">
     <div class="gps-heading-actions"><span class="status gps-api-status"><i class="dot" id="apiDot"></i><span id="apiStatus">API pendiente</span></span><button id="refresh" class="secondary gps-refresh-button">Actualizar</button><span id="gpsMapCount" class="gps-map-count">Consultando posiciones...</span></div>
    </div>
    <div class="gps-map-toolbar">
