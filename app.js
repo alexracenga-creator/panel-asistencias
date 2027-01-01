@@ -3654,9 +3654,9 @@ try {
   await api('assign',{id:id},{method:'POST',body:JSON.stringify({conductorId:Number(cid)})});
 } catch(assignError) {
   if(assignError?.data?.error==='CONDUCTOR_EN_ACTIVIDAD' &&
-     assignError?.data?.actividad==='OTRA' &&
+     ['OTRA','MANTENIMIENTO_VEHICULO'].includes(assignError?.data?.actividad) &&
      assignError?.data?.requiereConfirmacion===true){
-    const confirmed=await showOtherActivityAssignmentModal();
+    const confirmed=await showOtherActivityAssignmentModal(assignError.data.actividad);
     if(!confirmed)return;
     await api('assign',{id:id},{
       method:'POST',
@@ -3723,17 +3723,17 @@ if(b.dataset.act==='assign'){
 
 
 // MODAL_CONFIRMACION_OTRA_ACTIVIDAD
-function showOtherActivityAssignmentModal(){
+function showOtherActivityAssignmentModal(activityType='OTRA'){
   return new Promise(resolve=>{
     const overlay=document.createElement('div');
     overlay.style.cssText='position:fixed;inset:0;z-index:100060;background:rgba(15,23,42,.65);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px;';
     const modal=document.createElement('div');
     modal.style.cssText='width:min(100%,460px);background:#fff;color:#172033;border-radius:18px;padding:28px 25px 22px;text-align:left;box-shadow:0 24px 70px rgba(0,0,0,.28);font-family:inherit;';
     const title=document.createElement('h2');
-    title.textContent='Conductor en otra actividad';
+    title.textContent=activityType==='MANTENIMIENTO_VEHICULO'?'Conductor en mantenimiento del vehículo':'Conductor en otra actividad';
     title.style.cssText='font-size:20px;line-height:1.3;font-weight:750;margin:0 0 12px;';
     const message=document.createElement('p');
-    message.textContent='El conductor seleccionado figura en OTRA ACTIVIDAD. ¿Confirmas que deseas asignarle esta asistencia y, si corresponde, la escalera?';
+    message.textContent=activityType==='MANTENIMIENTO_VEHICULO'?'El conductor seleccionado figura en MANTENIMIENTO DE VEHÍCULO. ¿Confirmas que deseas asignarle esta asistencia y, si corresponde, la escalera?':'El conductor seleccionado figura en OTRA ACTIVIDAD. ¿Confirmas que deseas asignarle esta asistencia y, si corresponde, la escalera?';
     message.style.cssText='font-size:14px;line-height:1.65;color:#64748b;margin:0 0 22px;';
     const actions=document.createElement('div');
     actions.style.cssText='display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;';
