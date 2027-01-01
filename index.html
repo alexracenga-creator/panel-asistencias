@@ -5016,7 +5016,7 @@
     <h3>Información del conductor</h3>
     <div id="gpsDriverDetail"><div class="gps-detail-empty">Selecciona un conductor en el mapa para consultar sus datos GPS.</div></div>
    </aside>
-   <aside class="gps-active-side panel" id="gpsActiveAssistancePanel">
+   <aside class="gps-active-side panel" id="gpsActiveAssistancePanel" hidden>
     <h3>Asistencias activas</h3>
     <div id="gpsActiveAssistanceDetail"><div class="gps-detail-empty">Selecciona un conductor para consultar sus asistencias.</div></div>
    </aside>
@@ -7635,6 +7635,7 @@ html, body {
   align-items:center!important;
 }
 #page-map .gps-map-heading .gps-map-side-inline,
+#page-map #gpsActiveAssistancePanel[hidden]{display:none!important;}
 #page-map .gps-map-heading .gps-active-side{
   flex:0 0 250px!important;
   width:250px!important;
