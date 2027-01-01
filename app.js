@@ -4,7 +4,7 @@ login:{method:'POST',path:'/api/panel/auth/login',body:'{"username":{{cedula}},"
 resources:{method:'GET',path:'/api/resources'},locations:{method:'GET',path:'/api/locations/drivers/manager'},
 assist:{method:'GET',path:'/api/assistances/mine'},createAssist:{method:'POST',path:'',body:'{}'},assign:{method:'POST',path:'/api/assistances/{{id}}/assign',body:'{"conductorId":{{conductorId}}}'},state:{method:'POST',path:'/api/assistances/{{id}}/status',body:'{"status":"{{status}}"}'},cancel:{method:'POST',path:'/api/assistances/{{id}}/cancel',body:'{"reason":"{{reason}}"}'},
 users:{method:'GET',path:'/api/usuarios'},createUser:{method:'POST',path:'/api/usuarios',body:'{}'},updateUser:{method:'PUT',path:'/api/usuarios/{{id}}'},resetUserPassword:{method:'POST',path:'/api/usuarios/{{id}}/restablecer-password'},changePassword:{method:'POST',path:'/api/auth/change-password'},deleteUser:{method:'DELETE',path:'/api/usuarios/{{id}}'},assistanceLocations:{method:'GET',path:'/api/assistance-locations'},createAssistanceLocation:{method:'POST',path:'/api/assistance-locations'},assistanceLocationStatus:{method:'PATCH',path:'/api/assistance-locations/{{id}}/estado'},deleteAssistanceLocation:{method:'DELETE',path:'/api/assistance-locations/{{id}}'},sites:{method:'GET',path:'/api/sedes'},createSite:{method:'POST',path:'/api/sedes'},siteStatus:{method:'PATCH',path:'/api/sedes/{{id}}/estado'},deleteSite:{method:'DELETE',path:'/api/sedes/{{id}}'},vehicles:{method:'GET',path:''},createVehicle:{method:'POST',path:'',body:'{}'},history:{method:'GET',path:'/api/historial'},
-lunchStart:{method:'POST',path:'',body:'{"usuario_id":{{usuario_id}}}'},lunchEnd:{method:'POST',path:'',body:'{"usuario_id":{{usuario_id}}}'},driverRouteAdmin:{method:'POST',path:'/api/driver/route/admin'}
+lunchStart:{method:'POST',path:'',body:'{"usuario_id":{{usuario_id}}}'},lunchEnd:{method:'POST',path:'',body:'{"usuario_id":{{usuario_id}}}'},driverRouteAdmin:{method:'POST',path:'/api/driver/route/admin'},driverStatusAdmin:{method:'POST',path:'/api/driver/status/admin'}
 }};
 const CONFIG_STORAGE_KEY = 'panel_asistencia_api_config_v1';
 function restoreSavedConfig() {
@@ -1613,7 +1613,11 @@ function renderDashboardDrivers(){
   });
  }
 }
-function renderDrivers(){let q=($('driverQ')?.value||'').toLowerCase(),rows=S.drivers.filter(r=>JSON.stringify(r).toLowerCase().includes(q));drawMap('dash','dashMap',S.drivers);drawMap('live','liveMap',S.drivers);table('driversTable',rows,[{label:'Cédula',v:r=>val(r,'cedula')},{label:'Conductor',v:r=>val(r,'nombre_completo','nombre','usuario_nombre','usuario_id')},{label:'Estado operativo',html:r=>pill(effectiveDriverStatus(r))},{label:'Ruta',html:r=>{
+function renderDrivers(){let q=($('driverQ')?.value||'').toLowerCase(),rows=S.drivers.filter(r=>JSON.stringify(r).toLowerCase().includes(q));drawMap('dash','dashMap',S.drivers);drawMap('live','liveMap',S.drivers);table('driversTable',rows,[{label:'Cédula',v:r=>val(r,'cedula')},{label:'Conductor',v:r=>val(r,'nombre_completo','nombre','usuario_nombre','usuario_id')},{label:'Estado operativo',html:r=>pill(effectiveDriverStatus(r))},{label:'Cambiar estado',html:r=>{
+ const rol=String(S.user?.rol||'').toUpperCase();
+ if(!['ADMIN','GESTOR'].includes(rol))return '';
+ return `<button type="button" class="driver-count-button" data-driver-status="${esc(r.id)}">Cambiar estado</button>`;
+}},{label:'Ruta',html:r=>{
 const isPanelAdmin=String(S.user?.rol||'').toUpperCase()==='ADMIN'&&String(S.user?.scope||'').toUpperCase()==='PANEL';
 if(!isPanelAdmin)return '';
 const active=(r.route_active===true||String(r.route_active).toLowerCase()==='true')&&(!r.route_date||colombiaDateKey(r.route_date)===colombiaToday());
@@ -2946,12 +2950,48 @@ estado.style.background='#f0fdf4';
     }
   },10000);
  }
+function showDriverStatusModal(driver){
+ return new Promise(resolve=>{
+  document.getElementById('driverStatusOverlay')?.remove();
+  const overlay=document.createElement('div');overlay.id='driverStatusOverlay';
+  overlay.style.cssText='position:fixed;inset:0;z-index:100080;background:rgba(15,23,42,.52);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:18px;';
+  const box=document.createElement('section');
+  box.style.cssText='width:min(100%,430px);background:#fff;color:#172033;border:1px solid #e2e8f0;border-radius:16px;padding:25px;box-shadow:0 22px 60px rgba(15,23,42,.25);font-family:inherit;';
+  const name=String(val(driver,'nombre_completo','nombre','usuario_nombre')||'Conductor');
+  box.innerHTML='<div style="font-size:11px;font-weight:800;letter-spacing:.08em;color:#64748b;margin-bottom:8px">GESTIÓN DE CONDUCTORES</div><h2 style="font-size:20px;margin:0 0 7px;color:#0f172a">Cambiar estado operativo</h2><p style="font-size:13px;color:#64748b;margin:0 0 18px"></p><label style="display:block;font-size:12px;font-weight:700;margin-bottom:7px">Nuevo estado</label><select data-status-select style="width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:#0f172a;font-size:14px;margin-bottom:20px"><option value="DISPONIBLE">DISPONIBLE</option><option value="OTRA_ACTIVIDAD">OTRA ACTIVIDAD</option><option value="VEHICULO_VARADO">VEHÍCULO VARADO</option></select><div style="display:flex;justify-content:flex-end;gap:9px"><button type="button" data-status-cancel style="padding:10px 15px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#334155;font-weight:700;cursor:pointer">Cancelar</button><button type="button" data-status-save style="padding:10px 16px;border:0;border-radius:8px;background:#1d4ed8;color:#fff;font-weight:700;cursor:pointer">Guardar estado</button></div>';
+  box.querySelector('p').textContent=name;
+  const finish=value=>{overlay.remove();resolve(value);};
+  box.querySelector('[data-status-cancel]').onclick=()=>finish(null);
+  overlay.onclick=e=>{if(e.target===overlay)finish(null);};
+  box.querySelector('[data-status-save]').onclick=()=>finish(box.querySelector('[data-status-select]').value);
+  document.addEventListener('keydown',function onKey(e){if(e.key==='Escape'){document.removeEventListener('keydown',onKey);finish(null);}});
+  overlay.append(box);document.body.append(overlay);
+ });
+}
 function driverAssistDetailHandler(){
  const tabla=document.getElementById('driversTable');
  if(!tabla||tabla.dataset.detailReady==='1')return;
  tabla.dataset.detailReady='1';
  tabla.addEventListener('click',async e=>{
-  const routeButton=e.target.closest('[data-driver-route]');
+  const statusButton=e.target.closest('[data-driver-status]');
+  if(statusButton){
+   const conductorId=statusButton.dataset.driverStatus;
+   const driver=S.drivers.find(r=>String(r.id)===String(conductorId));
+   if(!driver)return;
+   const status=await showDriverStatusModal(driver);
+   if(!status)return;
+   statusButton.disabled=true;
+   try{
+    await api('driverStatusAdmin',{}, {method:'POST',body:JSON.stringify({conductorId,status})});
+    const drivers=await load('locations');S.drivers=drivers;renderDrivers();
+    toast('Estado operativo actualizado correctamente.');
+   }catch(error){
+    statusButton.disabled=false;
+    toast('No se pudo actualizar el estado: '+error.message);
+   }
+   return;
+  }
+ const routeButton=e.target.closest('[data-driver-route]');
   if(routeButton){
    const conductorId=routeButton.dataset.driverRoute;
    const driver=S.drivers.find(r=>String(r.id)===String(conductorId));
