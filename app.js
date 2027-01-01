@@ -3653,10 +3653,12 @@ const cid=driver.id;
 try {
   await api('assign',{id:id},{method:'POST',body:JSON.stringify({conductorId:Number(cid)})});
 } catch(assignError) {
+  const actividadAsignacion=String(assignError?.data?.actividad||'')
+    .trim().toUpperCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[\\s-]+/g,'_');
   if(assignError?.data?.error==='CONDUCTOR_EN_ACTIVIDAD' &&
-     ['OTRA','MANTENIMIENTO_VEHICULO'].includes(assignError?.data?.actividad) &&
+     ['OTRA','OTRA_ACTIVIDAD','MANTENIMIENTO','MANTENIMIENTO_VEHICULO','MANTENIMIENTO_DE_VEHICULO'].includes(actividadAsignacion) &&
      assignError?.data?.requiereConfirmacion===true){
-    const confirmed=await showOtherActivityAssignmentModal(assignError.data.actividad);
+    const confirmed=await showOtherActivityAssignmentModal(actividadAsignacion.startsWith('MANTENIMIENTO')?'MANTENIMIENTO_VEHICULO':'OTRA');
     if(!confirmed)return;
     await api('assign',{id:id},{
       method:'POST',
