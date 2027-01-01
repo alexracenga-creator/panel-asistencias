@@ -7542,6 +7542,50 @@ html, body {
 }
 </style>
 
+
+<style id="GPS_DRIVER_INFO_CARD_COMPACT_V2">
+/* Tarjeta de información GPS más compacta; conserva todos los datos. */
+#page-map .gps-map-side-inline{
+  flex:0 1 260px!important;
+  width:260px!important;
+  max-width:27%!important;
+  padding:6px 8px!important;
+  border-radius:12px!important;
+}
+#page-map .gps-map-side-inline h3{
+  font-size:12px!important;
+  line-height:1.1!important;
+  margin:0 0 4px!important;
+}
+#page-map .gps-map-side-inline .gps-detail-head{
+  margin-bottom:4px!important;
+  gap:4px!important;
+}
+#page-map .gps-map-side-inline .gps-detail-head small{font-size:7px!important}
+#page-map .gps-map-side-inline .gps-detail-head strong{font-size:11px!important}
+#page-map .gps-map-side-inline .gps-detail-head span{font-size:7px!important;padding:2px 5px!important}
+#page-map .gps-map-side-inline .gps-detail-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:3px 5px!important;
+}
+#page-map .gps-map-side-inline .gps-detail-grid small{
+  font-size:7px!important;line-height:1.1!important;
+}
+#page-map .gps-map-side-inline .gps-detail-grid strong{
+  font-size:9px!important;line-height:1.15!important;
+  overflow-wrap:anywhere;
+}
+#page-map .gps-map-side-inline .gps-detail-time{
+  margin-top:4px!important;padding-top:3px!important;
+  font-size:8px!important;line-height:1.2!important;
+}
+@media(max-width:900px){
+  #page-map .gps-map-side-inline{
+    flex:1 1 100%!important;width:100%!important;max-width:none!important;
+  }
+}
+</style>
+
 </body></html>
 
 
