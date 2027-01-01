@@ -870,8 +870,8 @@ function drawCompletedAssistances(key,map){
 
    const requestMarker=L.circleMarker(requestPosition,{
     radius:8,
-    color:'#15803d',
-    fillColor:'#22c55e',
+    color:'#ca8a04',
+    fillColor:'#facc15',
     fillOpacity:0.9,
     weight:2
    });
