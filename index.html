@@ -5032,7 +5032,7 @@
     </div>
     <button type="button" id="gpsCenterSelected" class="secondary">Centrar conductor</button>
     <div class="gps-layer-filters" aria-label="Capas del mapa">
-     <label><input type="checkbox" id="gpsFilterGps" checked> Ubicación GPS</label>
+     <label><input type="checkbox" id="gpsFilterGps" checked> Ubicación del conductor</label>
      <label><input type="checkbox" id="gpsFilterActivas"> Asistencias activas</label>
      <label><input type="checkbox" id="gpsFilterCompletadas"> Asistencias completadas</label>
      <label><input type="checkbox" id="gpsFilterEscaleras"> Solicitudes de técnicos sin asignar</label>
@@ -7829,6 +7829,51 @@ html, body {
     width:auto!important;
     min-width:220px!important;
     max-width:none!important;
+  }
+}
+</style>
+
+
+<style id="GPS_DRIVER_CARD_FULL_INFO_AND_LABEL_V1">
+/* Mostrar todos los datos GPS sin recortes y mantener ambas tarjetas iguales. */
+#page-map .gps-map-heading .gps-map-side-inline,
+#page-map .gps-map-heading .gps-active-side{
+  flex:0 0 250px!important;
+  width:250px!important;
+  min-width:250px!important;
+  max-width:250px!important;
+  height:190px!important;
+  min-height:190px!important;
+  max-height:190px!important;
+  box-sizing:border-box!important;
+  overflow:visible!important;
+}
+#page-map .gps-map-heading .gps-map-side-inline .gps-detail-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:8px 7px!important;
+}
+#page-map .gps-map-heading .gps-map-side-inline .gps-detail-grid>div{
+  min-width:0!important;
+}
+#page-map .gps-map-heading .gps-map-side-inline .gps-detail-grid strong{
+  display:block!important;
+  overflow-wrap:anywhere!important;
+  white-space:normal!important;
+}
+#page-map .gps-map-heading .gps-map-side-inline .gps-detail-time{
+  margin-top:8px!important;
+  padding-top:6px!important;
+}
+@media(max-width:1050px){
+  #page-map .gps-map-heading .gps-map-side-inline,
+  #page-map .gps-map-heading .gps-active-side{
+    flex:1 1 250px!important;
+    width:auto!important;
+    min-width:220px!important;
+    max-width:none!important;
+    height:190px!important;
+    min-height:190px!important;
+    max-height:190px!important;
   }
 }
 </style>
