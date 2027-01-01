@@ -294,6 +294,20 @@ function gpsMapFilterEnabled(name){
  const el=document.getElementById('gpsFilter'+name);
  return el?!!el.checked:name==='Gps';
 }
+/* GPS_AUTO_ENABLE_ASSISTANCE_FILTER_ON_DRIVER_V1
+ * Al seleccionar un conductor, activa la capa y muestra su resumen de asistencias.
+ */
+function enableGpsAssistanceFilterForSelectedDriver(){
+ const checkbox=document.getElementById('gpsFilterActivas');
+ if(!checkbox)return;
+ if(!checkbox.checked){
+  checkbox.checked=true;
+  checkbox.dispatchEvent(new Event('change',{bubbles:true}));
+ }else{
+  const panel=document.getElementById('gpsActiveAssistancePanel');
+  if(panel)panel.hidden=false;
+ }
+}
 function bindGpsMapFilters(){
  ['Gps','Activas','Completadas','Escaleras'].forEach(name=>{
   const el=document.getElementById('gpsFilter'+name);
@@ -674,6 +688,7 @@ function drawMap(key,id,rows){
     if(marker._gpsMembers?.length===1){
      const only=marker._gpsMembers[0];
      S.selectedDriverId=String(only.id??only.usuario_id??gpsDriverName(only));
+     enableGpsAssistanceFilterForSelectedDriver();
      drawMap(key,id,S.drivers);
     }
    });
@@ -697,6 +712,7 @@ function drawMap(key,id,rows){
      if(!chosen)return;
 
      S.selectedDriverId=chosenId;
+     enableGpsAssistanceFilterForSelectedDriver();
      m.closePopup();
      renderGpsSelection(chosen);
      drawMap(key,id,S.drivers);
@@ -1079,6 +1095,7 @@ function ensureMapLayerControl(key,map){
   select.dataset.ready='1';
   select.addEventListener('change',()=>{
    S.selectedDriverId=String(select.value||'');
+   if(S.selectedDriverId)enableGpsAssistanceFilterForSelectedDriver();
    // Al elegir un conductor, activar automáticamente su capa de ubicación GPS.
    if(S.selectedDriverId){
     const gpsCheckbox=document.getElementById('gpsFilterGps');
