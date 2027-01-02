@@ -8547,3 +8547,65 @@ html body aside.sidebar > nav#nav > details.nav-group[open] > summary::after{
   border-color:#fff!important;
 }
 </style>
+
+
+<style id="sidebar-real-chevron-v7">
+html body aside.sidebar > nav#nav > details.nav-group > summary{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  list-style:none!important;
+  cursor:pointer!important;
+}
+html body aside.sidebar > nav#nav > details.nav-group > summary::marker,
+html body aside.sidebar > nav#nav > details.nav-group > summary::-webkit-details-marker{
+  display:none!important;
+  content:none!important;
+}
+html body aside.sidebar > nav#nav > details.nav-group > summary::before,
+html body aside.sidebar > nav#nav > details.nav-group > summary::after{
+  content:none!important;
+  display:none!important;
+}
+.sidebar-section-chevron{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 16px!important;
+  width:16px!important;
+  height:16px!important;
+  margin-left:10px!important;
+  color:#d7eaff!important;
+  transition:transform .18s ease,color .18s ease!important;
+}
+.sidebar-section-chevron svg{
+  display:block!important;
+  width:14px!important;
+  height:14px!important;
+  fill:none!important;
+  stroke:currentColor!important;
+  stroke-width:2!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+}
+details.nav-group[open] > summary .sidebar-section-chevron{
+  transform:rotate(180deg)!important;
+  color:#fff!important;
+}
+</style>
+<script id="sidebar-real-chevron-script-v7">
+(function(){
+ function installSectionChevrons(){
+  document.querySelectorAll('aside.sidebar nav#nav > details.nav-group > summary').forEach(function(summary){
+   if(summary.querySelector('.sidebar-section-chevron')) return;
+   var span=document.createElement('span');
+   span.className='sidebar-section-chevron';
+   span.setAttribute('aria-hidden','true');
+   span.innerHTML='<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
+   summary.appendChild(span);
+  });
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',installSectionChevrons);
+ else installSectionChevrons();
+})();
+</script>
