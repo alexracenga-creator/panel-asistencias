@@ -8795,3 +8795,20 @@ html body .shell>.sidebar>.brand:before{
  background-size:31px 31px!important;
 }
 </style>
+
+
+<style id="asistencias-brand-map-icon-fix-v2">
+/* Elimina por completo la antigua A superpuesta y deja solo el mapa */
+html body .shell>.sidebar>.brand:after{
+  content:none!important;
+  display:none!important;
+  background:none!important;
+}
+html body .shell>.sidebar>.brand:before{
+  content:""!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M7 13 18 8l12 5 11-5v27l-11 5-12-5-11 5z' fill='none' stroke='white' stroke-width='2.8' stroke-linejoin='round'/%3E%3Cpath d='M18 8v27m12-22v27' fill='none' stroke='white' stroke-width='2.5'/%3E%3Cpath d='M24 31c-4-5 5-7 2-12' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round'/%3E%3Ccircle cx='27' cy='13' r='3.2' fill='white'/%3E%3C/svg%3E")!important;
+  background-repeat:no-repeat!important;
+  background-position:center!important;
+  background-size:29px 29px!important;
+}
+</style>
