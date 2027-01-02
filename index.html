@@ -5135,9 +5135,9 @@
 <button data-page="reports">Informes</button>
 <button data-page="settings">API y permisos</button>
 </div>
+<div class="sidefoot"><div id="userLabel" class="hint" style="color:#dbe5f6"></div><button id="logout" class="secondary" style="width:100%;margin-top:10px">Cerrar sesión</button></div>
 </details>
 </nav>
-<div class="sidefoot"><div id="userLabel" class="hint" style="color:#dbe5f6"></div><button id="logout" class="secondary" style="width:100%;margin-top:10px">Cerrar sesión</button></div>
 </aside>
 <main class="main"><header class="top"><div class="top-heading"><h2 id="pageTitle">Dashboard operativo</h2><p id="pageSubtitle" class="page-subtitle">Centro de Gestión y Seguimiento de Asistencias</p></div><div class="topright"><span class="status"><i class="dot" id="apiDot"></i><span id="apiStatus">API pendiente</span></span><button id="refresh" class="secondary">Actualizar</button></div></header><div class="content"><div id="notice" class="alert hidden"></div>
 <section id="page-dashboard" class="page active"><div class="metrics" id="metrics"></div>
@@ -8763,29 +8763,5 @@ html body aside.sidebar nav#nav > details.nav-group > summary::after{
 
 
 
-<style id="admin-profile-follows-nav-flow-v2">
-/* La tarjeta sigue el final del menú; nunca se ancla al fondo de la barra */
-html body aside.sidebar{
- display:flex!important;
- flex-direction:column!important;
- justify-content:flex-start!important;
-}
-html body aside.sidebar nav#nav.nav{
- flex:0 0 auto!important;
- height:auto!important;
- min-height:0!important;
- max-height:none!important;
- margin-bottom:0!important;
-}
-html body aside.sidebar nav#nav > details.nav-group{
- flex:0 0 auto!important;
-}
-html body aside.sidebar > .sidefoot{
- position:static!important;
- inset:auto!important;
- flex:0 0 auto!important;
- margin:12px 0 0!important;
- align-self:stretch!important;
-}
-</style>
+
 <!-- ADMIN_PROFILE_FOLLOWS_NAV_FLOW_V1 -->
