@@ -8711,3 +8711,50 @@ html body aside.sidebar nav#nav > details.nav-group > summary::after{
  content:none!important;
 }
 </style>
+
+
+<style id="sidebar-chevron-exact-right-edge-v12">
+html body aside.sidebar nav#nav > details.nav-group > summary{
+ position:relative!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:flex-start!important;
+ box-sizing:border-box!important;
+ width:100%!important;
+ min-height:34px!important;
+ padding:7px 38px 7px 9px!important;
+ text-align:left!important;
+}
+html body aside.sidebar nav#nav > details.nav-group > summary > span:first-child{
+ display:block!important;
+ flex:0 1 auto!important;
+ min-width:0!important;
+ margin:0!important;
+}
+html body aside.sidebar nav#nav > details.nav-group > summary > span.sidebar-chevron{
+ position:absolute!important;
+ right:12px!important;
+ top:50%!important;
+ transform:translateY(-50%)!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ width:16px!important;
+ height:16px!important;
+ margin:0!important;
+ padding:0!important;
+}
+html body aside.sidebar nav#nav > details.nav-group[open] > summary > span.sidebar-chevron{
+ transform:translateY(-50%) rotate(180deg)!important;
+}
+html body aside.sidebar nav#nav > details.nav-group:not([open]) > summary > span.sidebar-chevron{
+ transform:translateY(-50%) rotate(0deg)!important;
+}
+html body aside.sidebar nav#nav > details.nav-group > summary > span.sidebar-chevron svg{
+ display:block!important;width:14px!important;height:14px!important;
+}
+html body aside.sidebar nav#nav > details.nav-group > summary::before,
+html body aside.sidebar nav#nav > details.nav-group > summary::after{
+ display:none!important;content:none!important;
+}
+</style>
