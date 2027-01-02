@@ -8812,3 +8812,31 @@ html body .shell>.sidebar>.brand:before{
   background-size:29px 29px!important;
 }
 </style>
+
+
+<style id="sidebar-exact-image-card-v1">
+/* Tarjeta independiente con la portada original del sistema */
+html body .shell > aside.sidebar::after{
+  content:"";
+  display:block;
+  flex:0 0 auto;
+  width:calc(100% - 20px);
+  aspect-ratio:1 / 1;
+  margin:14px auto 0;
+  border-radius:14px;
+  background-color:#062b57;
+  background-image:url("asistencias-portada.webp");
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:100% 100%;
+  border:1px solid rgba(68,169,255,.55);
+  box-shadow:0 8px 20px rgba(0,12,35,.32);
+  overflow:hidden;
+}
+@media(max-width:760px){
+  html body .shell > aside.sidebar::after{
+    width:min(100%,260px);
+    margin:14px auto 8px;
+  }
+}
+</style>
