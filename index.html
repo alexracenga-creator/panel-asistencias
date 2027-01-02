@@ -5138,6 +5138,33 @@
 <div class="sidefoot"><div id="userLabel" class="hint" style="color:#dbe5f6"></div><button id="logout" class="secondary" style="width:100%;margin-top:10px">Cerrar sesión</button></div>
 </details>
 </nav>
+<div class="sidebar-brand-scene" aria-label="Sistema de Asistencias, Gestión Operativa en Terreno">
+  <div class="sidebar-brand-copy">
+    <strong>Sistema de<br>Asistencias</strong>
+    <span>Gestión Operativa<br>en Terreno</span>
+  </div>
+  <svg class="sidebar-brand-art" viewBox="0 0 220 150" role="img" aria-hidden="true">
+    <defs>
+      <linearGradient id="brandSky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#087bdc"/><stop offset="1" stop-color="#03264c"/></linearGradient>
+      <linearGradient id="brandRoad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#22c9ff"/><stop offset="1" stop-color="#0872df"/></linearGradient>
+    </defs>
+    <path d="M0 100 18 83 28 91 42 65 54 84 67 55 80 87 94 72 108 91 121 62 136 87 150 70 164 90 178 59 190 84 205 70 220 86V150H0Z" fill="#0873c8" opacity=".48"/>
+    <path d="M-12 139C28 98 62 107 95 127s74 24 137-34" fill="none" stroke="#0b5aa7" stroke-width="25" stroke-linecap="round"/>
+    <path d="M-12 139C28 98 62 107 95 127s74 24 137-34" fill="none" stroke="url(#brandRoad)" stroke-width="17" stroke-linecap="round"/>
+    <path d="M-12 139C28 98 62 107 95 127s74 24 137-34" fill="none" stroke="#b7f4ff" stroke-width="1.8" stroke-dasharray="9 8"/>
+    <path d="M167 26c-11 0-20 9-20 20 0 15 20 35 20 35s20-20 20-35c0-11-9-20-20-20Z" fill="#20caff" stroke="#d8f8ff" stroke-width="3"/>
+    <circle cx="167" cy="46" r="7" fill="#fff"/>
+    <g transform="translate(35 83)">
+      <rect x="5" y="15" width="91" height="39" rx="8" fill="#f7fbff" stroke="#c7e7ff" stroke-width="2"/>
+      <path d="M68 16 83 2h19l14 14v38H68Z" fill="#fff" stroke="#c7e7ff" stroke-width="2"/>
+      <path d="M85 7h14l10 12H75Z" fill="#8fd7ff"/>
+      <rect x="12" y="23" width="42" height="25" rx="4" fill="#eaf6ff"/>
+      <circle cx="27" cy="55" r="9" fill="#092b50" stroke="#d9efff" stroke-width="3"/>
+      <circle cx="91" cy="55" r="9" fill="#092b50" stroke="#d9efff" stroke-width="3"/>
+      <path d="m30 30 16 16m0-16L30 46" stroke="#0877d8" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </svg>
+</div>
 </aside>
 <main class="main"><header class="top"><div class="top-heading"><h2 id="pageTitle">Dashboard operativo</h2><p id="pageSubtitle" class="page-subtitle">Centro de Gestión y Seguimiento de Asistencias</p></div><div class="topright"><span class="status"><i class="dot" id="apiDot"></i><span id="apiStatus">API pendiente</span></span><button id="refresh" class="secondary">Actualizar</button></div></header><div class="content"><div id="notice" class="alert hidden"></div>
 <section id="page-dashboard" class="page active"><div class="metrics" id="metrics"></div>
@@ -8810,5 +8837,30 @@ html body .shell>.sidebar>.brand:before{
   background-repeat:no-repeat!important;
   background-position:center!important;
   background-size:29px 29px!important;
+}
+</style>
+<style id="sidebar-brand-scene-v1">
+html body .shell>.sidebar>.sidebar-brand-scene{
+  flex:0 0 auto; margin-top:8px; width:100%; min-height:220px;
+  box-sizing:border-box; overflow:hidden; position:relative; isolation:isolate;
+  display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
+  padding:15px 8px 0; color:#fff; text-align:center;
+  background:linear-gradient(180deg,#06264a 0%,#073d70 58%,#075aa0 100%);
+  border-top:1px solid rgba(100,190,255,.2);
+}
+.sidebar-brand-scene:before{
+  content:""; position:absolute; inset:auto -30px -25px; height:125px; z-index:-1;
+  background:radial-gradient(ellipse at 50% 100%,rgba(0,170,255,.35),transparent 68%);
+}
+.sidebar-brand-copy{display:flex; flex-direction:column; gap:9px; align-items:center}
+.sidebar-brand-copy strong{font-size:19px; line-height:1.08; font-weight:850; letter-spacing:-.35px}
+.sidebar-brand-copy span{font-size:12px; line-height:1.35; font-weight:550; color:#dceeff}
+.sidebar-brand-art{display:block;width:100%;max-width:220px;height:135px;margin-top:0;overflow:visible}
+@media(max-height:760px){
+ html body .shell>.sidebar>.sidebar-brand-scene{min-height:160px;padding-top:9px}
+ .sidebar-brand-copy{gap:5px}
+ .sidebar-brand-copy strong{font-size:16px}
+ .sidebar-brand-copy span{font-size:10px}
+ .sidebar-brand-art{height:95px}
 }
 </style>
