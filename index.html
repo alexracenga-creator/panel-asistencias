@@ -8163,3 +8163,22 @@ html, body {
     z-index: 10002 !important;
 }
 </style>
+
+
+<style id="sidebar-icons-single-final">
+/* Última regla del documento: desactivar todos los iconos CSS antiguos */
+html body aside.sidebar nav#nav.nav .nav-group-items button[data-page]::before,
+html body aside.sidebar nav#nav.nav .nav-group-items button[data-page]::after{
+ content:none!important;
+ display:none!important;
+ width:0!important;height:0!important;flex:0 0 0!important;
+ margin:0!important;padding:0!important;border:0!important;background:none!important;
+ box-shadow:none!important;
+}
+/* El punto blanco de selección se dibuja en el botón, no como icono */
+html body aside.sidebar nav#nav.nav .nav-group-items button[data-page].active::after{
+ content:""!important;display:block!important;width:7px!important;height:7px!important;
+ flex:0 0 7px!important;margin-left:auto!important;border:0!important;border-radius:50%!important;
+ background:#fff!important;box-shadow:none!important;
+}
+</style>
