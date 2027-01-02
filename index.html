@@ -8758,3 +8758,32 @@ html body aside.sidebar nav#nav > details.nav-group > summary::after{
  display:none!important;content:none!important;
 }
 </style>
+
+
+<!-- DRIVER_LUNCH_STATUS_ORANGE_V1 -->
+<style id="driver-lunch-status-orange-v1">
+#driversTable .pill.driver-lunch-status{
+  background:#ffedd5!important;
+  background-color:#ffedd5!important;
+  color:#9a3412!important;
+  border:1px solid #fdba74!important;
+}
+</style>
+<script id="driver-lunch-status-orange-v1-script">
+(function(){
+  function paintLunchStatus(){
+    document.querySelectorAll("#driversTable .pill").forEach(function(pill){
+      var status=(pill.textContent||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").trim().toUpperCase();
+      pill.classList.toggle("driver-lunch-status", status==="EN ALMUERZO" || status==="ALMUERZO");
+    });
+  }
+  paintLunchStatus();
+  if(document.readyState==="loading"){
+    document.addEventListener("DOMContentLoaded",paintLunchStatus);
+  }
+  new MutationObserver(paintLunchStatus).observe(document.documentElement,{
+    childList:true,subtree:true,characterData:true
+  });
+})();
+</script>
+<!-- DRIVER_LUNCH_STATUS_ORANGE_V1_FIN -->
