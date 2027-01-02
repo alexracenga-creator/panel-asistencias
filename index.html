@@ -4985,6 +4985,98 @@
 @media(max-width:760px){.shell{grid-template-columns:1fr!important}.shell>.sidebar{position:relative!important;height:auto!important;min-height:0!important}.shell>.sidebar>.sidefoot{margin-top:12px!important}}
 </style>
 
+
+<style id="sidebar-reference-force-v3">
+/* Referencia visual aprobada: selectores deliberadamente globales para cubrir el contenedor real */
+.sidebar{
+ background:linear-gradient(180deg,#06264d 0%,#031b3b 72%,#062b57 100%)!important;
+ color:#f5faff!important;border-right:1px solid #0b4781!important;
+ display:flex!important;flex-direction:column!important;position:sticky!important;top:0!important;
+ height:100vh!important;min-height:100vh!important;padding:16px 11px 14px!important;overflow-y:auto!important;
+}
+.brand{
+ background:transparent!important;border:0!important;border-bottom:1px solid #1b568a!important;
+ border-radius:0!important;box-shadow:none!important;color:#fff!important;
+ position:relative!important;display:flex!important;flex-direction:column!important;justify-content:center!important;
+ min-height:78px!important;margin:0 0 14px!important;padding:10px 4px 12px 59px!important;
+ font-size:18px!important;font-weight:850!important;line-height:1.15!important;
+}
+.brand:before{
+ content:""!important;position:absolute!important;left:4px!important;top:8px!important;
+ width:48px!important;height:48px!important;display:block!important;border:0!important;border-radius:50%!important;
+ background:linear-gradient(145deg,#087ff0,#0649a1)!important;box-shadow:0 4px 12px #00152d80!important;
+}
+.brand:after{
+ content:"A"!important;position:absolute!important;left:4px!important;top:8px!important;
+ width:48px!important;height:48px!important;display:grid!important;place-items:center!important;
+ color:#fff!important;font-size:29px!important;font-weight:900!important;font-style:italic!important;
+}
+.brand small{display:block!important;margin-top:4px!important;color:#d5e8ff!important;font-size:11px!important;font-weight:600!important}
+.nav{display:flex!important;flex-direction:column!important;gap:0!important;background:transparent!important}
+.nav-group{
+ margin:0 0 11px!important;padding:0 0 10px!important;border:0!important;border-bottom:1px solid #1b568a!important;
+ border-radius:0!important;overflow:visible!important;background:transparent!important;
+}
+.nav-group summary{
+ padding:10px 9px 9px!important;background:transparent!important;color:#a9c9eb!important;
+ font-size:11px!important;font-weight:800!important;letter-spacing:.06em!important;
+}
+.nav-group summary:after{color:#c6ddf5!important}
+.nav-group-items{display:grid!important;gap:2px!important;padding:2px 0!important;background:transparent!important}
+.nav-group-items button,.nav button{
+ display:flex!important;align-items:center!important;gap:12px!important;width:100%!important;
+ min-height:35px!important;padding:7px 10px!important;border:0!important;border-radius:9px!important;
+ background:transparent!important;color:#edf5ff!important;text-align:left!important;
+ font-size:12px!important;font-weight:600!important;line-height:1.25!important;box-shadow:none!important;
+}
+.nav button:before{
+ display:grid!important;place-items:center!important;flex:0 0 19px!important;width:19px!important;height:19px!important;
+ margin:0!important;border:0!important;border-radius:0!important;color:#e8f3ff!important;
+ font-family:"Segoe UI Symbol",sans-serif!important;font-size:18px!important;transform:none!important;box-shadow:none!important;
+}
+.nav button[data-page="dashboard"]:before{content:"▦"!important}
+.nav button[data-page="assistances"]:before{content:"▤"!important}
+.nav button[data-page="map"]:before{content:"♧"!important}
+.nav button[data-page="drivers"]:before{content:"♙"!important}
+.nav button[data-page="lunch"]:before{content:"⚒"!important}
+.nav button[data-page="users"]:before{content:"♢"!important}
+.nav button[data-page="sites"]:before{content:"▤"!important}
+.nav button[data-page="vehicles"]:before{content:"▱"!important}
+.nav button[data-page="kitInventory"]:before{content:"⬡"!important}
+.nav button[data-page="history"]:before{content:"◴"!important}
+.nav button[data-page="reports"]:before{content:"▥"!important}
+.nav button[data-page="settings"]:before{content:"⚙"!important}
+.nav button.active,.nav button:hover,.nav-group-items button.active,.nav-group-items button:hover{
+ background:linear-gradient(90deg,#087ff0,#0065db)!important;color:#fff!important;box-shadow:0 4px 12px #001a3b55!important;
+}
+.nav button.active:after{
+ content:""!important;display:block!important;margin-left:auto!important;flex:0 0 7px!important;
+ width:7px!important;height:7px!important;border-radius:50%!important;background:#fff!important;
+}
+.sidefoot{
+ margin-top:auto!important;padding:10px!important;border:1px solid #15518b!important;
+ border-radius:14px!important;background:linear-gradient(145deg,#073465,#05264d)!important;
+ box-shadow:0 5px 15px #00152d35!important;
+}
+#userLabel{
+ min-height:46px!important;display:flex!important;align-items:center!important;padding:8px 9px 8px 48px!important;
+ position:relative!important;border:1px solid #1a5b98!important;border-radius:10px!important;
+ background:linear-gradient(110deg,#0a4a8c,#073361)!important;color:#fff!important;
+ font-size:11px!important;font-weight:800!important;line-height:1.35!important;
+}
+#userLabel:before{
+ content:"♙"!important;position:absolute!important;left:9px!important;top:8px!important;
+ width:32px!important;height:32px!important;display:grid!important;place-items:center!important;
+ border-radius:50%!important;background:#0879e8!important;color:#fff!important;font-size:20px!important;
+}
+#logout{
+ min-height:34px!important;margin-top:8px!important;padding:7px 10px!important;border:1px solid #1b5b94!important;
+ border-radius:10px!important;background:#07315d!important;color:#fff!important;font-size:11px!important;font-weight:750!important;
+}
+#logout:before{content:"⟳";margin-right:8px;font-size:15px}
+@media(max-width:760px){.sidebar{position:relative!important;height:auto!important;min-height:0!important}.sidefoot{margin-top:12px!important}}
+</style>
+
 </head><body>
 <section id="login" class="login"><div class="login-art"><img src="asistencias-portada.webp" alt="Asistencias: técnico, conductor y seguimiento GPS"></div><div class="loginbox"><h1>Bienvenido</h1><p class="muted">Inicia sesión para acceder al panel de control</p><form id="loginForm"><label class="field">Cédula<input id="cedula" required autocomplete="username"></label><label class="field">Contraseña<input id="password" type="password" required autocomplete="current-password"></label><label class="field">URL base del backend<input id="apiBase" type="text" value="https://asistencias-backend-production-813270db.up.railway.app" readonly disabled tabindex="-1" aria-readonly="true" autocomplete="off" style="pointer-events:none;user-select:none;"></label><button style="width:100%;margin-top:10px">Iniciar sesión</button></form><p id="loginError" class="hint"></p></div></section>
 <div id="shell" class="shell hidden"><aside class="sidebar"><div class="brand">ASISTENCIAS<small>Gestión Operativa</small></div><nav id="nav" class="nav">
