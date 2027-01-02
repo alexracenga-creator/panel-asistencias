@@ -8269,3 +8269,62 @@ html body aside.sidebar nav#nav > details.nav-group[open] > summary::after{
   transform:rotate(180deg)!important;
 }
 </style>
+
+
+<style id="sidebar-layout-and-chevron-polish-v3">
+/* Alinear el menú completo al inicio y eliminar cualquier espacio distribuido */
+html body aside.sidebar{
+  justify-content:flex-start!important;
+  align-content:flex-start!important;
+  row-gap:0!important;
+}
+html body aside.sidebar nav#nav.nav{
+  flex:0 0 auto!important;
+  align-self:stretch!important;
+  height:max-content!important;
+  min-height:0!important;
+  max-height:none!important;
+  margin:0!important;
+}
+html body aside.sidebar nav#nav > details.nav-group{
+  flex:none!important;
+  height:auto!important;
+  min-height:0!important;
+}
+html body aside.sidebar > div.sidefoot{
+  margin:14px 0 0!important;
+  flex:none!important;
+  align-self:stretch!important;
+  position:static!important;
+}
+/* Chevron minimalista: trazo diagonal limpio, sin caracteres de fuente */
+html body aside.sidebar nav#nav > details.nav-group > summary{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  cursor:pointer!important;
+  user-select:none!important;
+  padding:10px 12px 10px 9px!important;
+}
+html body aside.sidebar nav#nav > details.nav-group > summary::after{
+  content:""!important;
+  display:block!important;
+  width:8px!important;
+  height:8px!important;
+  flex:0 0 8px!important;
+  border-right:2px solid #c7def8!important;
+  border-bottom:2px solid #c7def8!important;
+  background:transparent!important;
+  border-radius:1px!important;
+  transform:translateY(-2px) rotate(45deg)!important;
+  transition:transform .18s ease,border-color .18s ease!important;
+  margin-left:10px!important;
+}
+html body aside.sidebar nav#nav > details.nav-group[open] > summary::after{
+  transform:translateY(2px) rotate(225deg)!important;
+  border-color:#fff!important;
+}
+html body aside.sidebar nav#nav > details.nav-group > summary:hover::after{
+  border-color:#fff!important;
+}
+</style>
