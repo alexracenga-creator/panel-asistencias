@@ -561,3 +561,16 @@
   padding-left:11px!important;
   padding-right:11px!important;
 }
+
+
+/* Alineación exacta solicitada: "Conductor" sobre el inicio de los nombres */
+#page-drivers #driversTable .tablewrap table thead tr th:nth-child(2){
+  text-align:left!important;
+  padding-left:0!important;
+  padding-right:0!important;
+  text-indent:0!important;
+}
+#page-drivers #driversTable .tablewrap table tbody tr td:nth-child(2){
+  text-align:left!important;
+  padding-left:0!important;
+}
