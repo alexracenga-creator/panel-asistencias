@@ -5115,7 +5115,7 @@
 <section id="login" class="login"><div class="login-art"><img src="asistencias-portada.webp" alt="Asistencias: técnico, conductor y seguimiento GPS"></div><div class="loginbox"><h1>Bienvenido</h1><p class="muted">Inicia sesión para acceder al panel de control</p><form id="loginForm"><label class="field">Cédula<input id="cedula" required autocomplete="username"></label><label class="field">Contraseña<input id="password" type="password" required autocomplete="current-password"></label><label class="field">URL base del backend<input id="apiBase" type="text" value="https://asistencias-backend-production-813270db.up.railway.app" readonly disabled tabindex="-1" aria-readonly="true" autocomplete="off" style="pointer-events:none;user-select:none;"></label><button style="width:100%;margin-top:10px">Iniciar sesión</button></form><p id="loginError" class="hint"></p></div></section>
 <div id="shell" class="shell hidden"><aside class="sidebar"><div class="brand">ASISTENCIAS<small>Gestión Operativa</small></div><nav id="nav" class="nav">
 <details class="nav-group" open>
-<summary>OPERACIONES</summary>
+<summary><span>OPERACIONES</span><span class="sidebar-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></summary>
 <div class="nav-group-items">
 <button class="active" data-page="dashboard">Dashboard</button>
 <button data-page="assistances">Asistencias</button>
@@ -5125,7 +5125,7 @@
 </div>
 </details>
 <details class="nav-group" open>
-<summary>ADMINISTRACIÓN</summary>
+<summary><span>ADMINISTRACIÓN</span><span class="sidebar-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></summary>
 <div class="nav-group-items">
 <button data-page="users">Usuarios y roles</button>
 <button data-page="sites">Sedes</button>
@@ -8549,63 +8549,33 @@ html body aside.sidebar > nav#nav > details.nav-group[open] > summary::after{
 </style>
 
 
-<style id="sidebar-real-chevron-v7">
-html body aside.sidebar > nav#nav > details.nav-group > summary{
-  display:flex!important;
-  align-items:center!important;
-  justify-content:space-between!important;
-  list-style:none!important;
-  cursor:pointer!important;
+
+
+<style id="sidebar-static-chevron-final-v8">
+html body aside.sidebar nav#nav > details.nav-group > summary{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ width:100%!important;list-style:none!important;cursor:pointer!important;
 }
-html body aside.sidebar > nav#nav > details.nav-group > summary::marker,
-html body aside.sidebar > nav#nav > details.nav-group > summary::-webkit-details-marker{
-  display:none!important;
-  content:none!important;
+html body aside.sidebar nav#nav > details.nav-group > summary::marker,
+html body aside.sidebar nav#nav > details.nav-group > summary::-webkit-details-marker{
+ display:none!important;content:none!important;
 }
-html body aside.sidebar > nav#nav > details.nav-group > summary::before,
-html body aside.sidebar > nav#nav > details.nav-group > summary::after{
-  content:none!important;
-  display:none!important;
+html body aside.sidebar nav#nav > details.nav-group > summary::before,
+html body aside.sidebar nav#nav > details.nav-group > summary::after{
+ display:none!important;content:none!important;
 }
-.sidebar-section-chevron{
-  display:inline-flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  flex:0 0 16px!important;
-  width:16px!important;
-  height:16px!important;
-  margin-left:10px!important;
-  color:#d7eaff!important;
-  transition:transform .18s ease,color .18s ease!important;
+html body aside.sidebar nav#nav > details.nav-group > summary .sidebar-chevron{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ width:16px!important;height:16px!important;flex:0 0 16px!important;
+ margin-left:auto!important;color:#d7eaff!important;
+ transition:transform .18s ease!important;
 }
-.sidebar-section-chevron svg{
-  display:block!important;
-  width:14px!important;
-  height:14px!important;
-  fill:none!important;
-  stroke:currentColor!important;
-  stroke-width:2!important;
-  stroke-linecap:round!important;
-  stroke-linejoin:round!important;
+html body aside.sidebar nav#nav > details.nav-group > summary .sidebar-chevron svg{
+ display:block!important;width:14px!important;height:14px!important;
+ fill:none!important;stroke:currentColor!important;stroke-width:2!important;
+ stroke-linecap:round!important;stroke-linejoin:round!important;
 }
-details.nav-group[open] > summary .sidebar-section-chevron{
-  transform:rotate(180deg)!important;
-  color:#fff!important;
+html body aside.sidebar nav#nav > details.nav-group[open] > summary .sidebar-chevron{
+ transform:rotate(180deg)!important;color:#fff!important;
 }
 </style>
-<script id="sidebar-real-chevron-script-v7">
-(function(){
- function installSectionChevrons(){
-  document.querySelectorAll('aside.sidebar nav#nav > details.nav-group > summary').forEach(function(summary){
-   if(summary.querySelector('.sidebar-section-chevron')) return;
-   var span=document.createElement('span');
-   span.className='sidebar-section-chevron';
-   span.setAttribute('aria-hidden','true');
-   span.innerHTML='<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
-   summary.appendChild(span);
-  });
- }
- if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',installSectionChevrons);
- else installSectionChevrons();
-})();
-</script>
