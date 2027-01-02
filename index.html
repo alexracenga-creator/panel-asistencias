@@ -8417,3 +8417,30 @@ html body aside.sidebar > nav#nav > details.nav-group > summary:hover::after{
   background-color:#104879!important;
 }
 </style>
+
+
+<style id="sidebar-disclosure-marker-fix-v5">
+/* Quitar el marcador nativo de DETAILS para que solo se vea el chevron SVG */
+html body aside.sidebar > nav#nav > details.nav-group > summary{
+  list-style:none!important;
+  display:flex!important;
+}
+html body aside.sidebar > nav#nav > details.nav-group > summary::marker{
+  content:""!important;
+  font-size:0!important;
+  color:transparent!important;
+}
+html body aside.sidebar > nav#nav > details.nav-group > summary::-webkit-details-marker{
+  display:none!important;
+  width:0!important;
+  height:0!important;
+}
+html body aside.sidebar > nav#nav > details.nav-group > summary::after{
+  content:""!important;
+  transform:none!important;
+  rotate:0deg!important;
+}
+html body aside.sidebar > nav#nav > details.nav-group[open] > summary::after{
+  rotate:180deg!important;
+}
+</style>
