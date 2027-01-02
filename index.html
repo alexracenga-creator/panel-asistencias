@@ -5124,7 +5124,7 @@
 <button data-page="lunch">Almuerzos</button>
 </div>
 </details>
-<details class="nav-group">
+<details class="nav-group" open>
 <summary>ADMINISTRACIÓN</summary>
 <div class="nav-group-items">
 <button data-page="users">Usuarios y roles</button>
@@ -8190,5 +8190,27 @@ html body aside.sidebar .sidefoot{
   margin-top:18px!important;
   margin-bottom:0!important;
   flex:0 0 auto!important;
+}
+</style>
+
+<style id="sidebar-admin-open-and-profile-position-final">
+/* Mantener Administración expandida al cargar o recargar el panel */
+html body aside.sidebar nav#nav > details.nav-group:nth-of-type(2){
+  display:block!important;
+}
+html body aside.sidebar nav#nav > details.nav-group:nth-of-type(2) > summary{
+  display:list-item!important;
+}
+/* El perfil debe quedar inmediatamente después de los módulos, no pegado al fondo */
+html body aside.sidebar nav#nav{
+  flex:0 0 auto!important;
+  margin-bottom:0!important;
+}
+html body aside.sidebar > .sidefoot{
+  margin-top:12px!important;
+  margin-bottom:0!important;
+  flex:0 0 auto!important;
+  position:relative!important;
+  top:0!important;
 }
 </style>
