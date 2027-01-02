@@ -584,8 +584,15 @@
 #driversTable .pill.orange{background:#ffedd5!important;color:#9a3412!important;border:1px solid #fdba74!important}
 
 
-/* VEHICULO_VARADO_AMARILLO_INTENSO */
+/* DRIVER_LUNCH_ORANGE_AND_VEHICLE_WARNING_YELLOW_V2 */
 #driversTable .pill.orange{
+  background:#fb923c!important;
+  background-color:#fb923c!important;
+  color:#7c2d12!important;
+  border:1px solid #ea580c!important;
+  box-shadow:0 0 0 1px rgba(234,88,12,.12)!important;
+}
+#driversTable .pill.vehicle-warning{
   background:#ffeb00!important;
   background-color:#ffeb00!important;
   color:#594600!important;
