@@ -8815,14 +8815,14 @@ html body .shell>.sidebar>.brand:before{
 
 
 <style id="sidebar-exact-image-card-v1">
-/* Pastilla de imagen en la parte superior del menú lateral */
-html body .shell > aside.sidebar::before{
+/* Pastilla de imagen en la debajo del bloque de sesión */
+html body .shell > aside.sidebar::after{
   content:"";
   display:block;
   flex:0 0 auto;
   width:calc(100% - 20px);
   aspect-ratio:1 / 1;
-  margin:0 auto 12px;
+  margin:0 auto 0;
   border-radius:14px;
   background-color:#062b57;
   background-image:url("/asistencias-tarjeta.webp");
@@ -8834,9 +8834,9 @@ html body .shell > aside.sidebar::before{
   overflow:hidden;
 }
 @media(max-width:760px){
-  html body .shell > aside.sidebar::before{
+  html body .shell > aside.sidebar::after{
     width:min(100%,260px);
-    margin:0 auto 10px;
+    margin:0 auto 4px;
   }
 }
 </style>
