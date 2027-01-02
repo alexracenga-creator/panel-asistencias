@@ -548,3 +548,16 @@
  .sidebar{position:relative!important;height:auto!important;min-height:0!important}
  .sidefoot{margin-top:12px!important}
 }
+
+
+/* Alinear el encabezado Conductor con los nombres de la segunda columna */
+#driversTable table thead th:nth-child(2){
+  text-align:left!important;
+  padding-left:11px!important;
+  padding-right:11px!important;
+}
+#driversTable table tbody td:nth-child(2){
+  text-align:left!important;
+  padding-left:11px!important;
+  padding-right:11px!important;
+}
