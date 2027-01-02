@@ -582,3 +582,7 @@
 #driversTable .pill.red{background:#fee2e2!important;color:#991b1b!important;border:1px solid #fca5a5!important}
 #driversTable .pill.purple{background:#f3e8ff!important;color:#6b21a8!important;border:1px solid #d8b4fe!important}
 #driversTable .pill.orange{background:#ffedd5!important;color:#9a3412!important;border:1px solid #fdba74!important}
+
+
+/* VEHICULO_VARADO_AMARILLO */
+#driversTable .pill.orange{background:#fef3c7!important;color:#92400e!important;border:1px solid #fcd34d!important}
