@@ -8510,3 +8510,40 @@ html body aside.sidebar > nav#nav > details.nav-group[open] > summary::after{
  transform:rotate(225deg)!important;
 }
 </style>
+
+
+<style id="sidebar-chevron-only-no-button-v6">
+/* Encabezados de sección: solo una flecha, sin caja ni borde */
+html body aside.sidebar > nav#nav > details.nav-group > summary{
+  list-style:none!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+}
+html body aside.sidebar > nav#nav > details.nav-group > summary::marker,
+html body aside.sidebar > nav#nav > details.nav-group > summary::-webkit-details-marker{
+  content:""!important;
+  display:none!important;
+}
+html body aside.sidebar > nav#nav > details.nav-group > summary::after{
+  content:""!important;
+  display:block!important;
+  width:8px!important;
+  height:8px!important;
+  flex:0 0 8px!important;
+  margin:0 5px 4px 10px!important;
+  padding:0!important;
+  border:0!important;
+  border-right:2px solid #d7eaff!important;
+  border-bottom:2px solid #d7eaff!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  transform:rotate(45deg)!important;
+  transition:transform .18s ease!important;
+}
+html body aside.sidebar > nav#nav > details.nav-group[open] > summary::after{
+  transform:rotate(225deg)!important;
+  border-color:#fff!important;
+}
+</style>
