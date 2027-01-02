@@ -8214,3 +8214,58 @@ html body aside.sidebar > .sidefoot{
   top:0!important;
 }
 </style>
+
+
+<style id="sidebar-admin-arrows-and-profile-flow-v2">
+/* El menú ocupa solo la altura de sus opciones; el perfil queda justo debajo */
+html body aside.sidebar nav#nav.nav{
+  display:flex!important;
+  flex:0 0 auto!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+  margin:0!important;
+  padding:0!important;
+}
+html body aside.sidebar nav#nav > details.nav-group{
+  flex:0 0 auto!important;
+  height:auto!important;
+  margin-bottom:10px!important;
+}
+html body aside.sidebar > .sidefoot{
+  display:block!important;
+  flex:0 0 auto!important;
+  position:static!important;
+  inset:auto!important;
+  margin:12px 0 0!important;
+  align-self:stretch!important;
+}
+/* Flecha visible y clicable en los dos encabezados desplegables */
+html body aside.sidebar nav#nav > details.nav-group > summary{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  cursor:pointer!important;
+  list-style:none!important;
+  padding-right:10px!important;
+}
+html body aside.sidebar nav#nav > details.nav-group > summary::-webkit-details-marker{
+  display:none!important;
+}
+html body aside.sidebar nav#nav > details.nav-group > summary::after{
+  content:"⌄"!important;
+  display:inline-block!important;
+  color:#d8eaff!important;
+  font-size:19px!important;
+  font-weight:700!important;
+  line-height:1!important;
+  margin-left:10px!important;
+  transform:rotate(0deg)!important;
+  transition:transform .18s ease!important;
+}
+html body aside.sidebar nav#nav > details.nav-group[open] > summary::after{
+  content:"⌄"!important;
+  transform:rotate(180deg)!important;
+}
+</style>
