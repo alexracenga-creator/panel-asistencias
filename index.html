@@ -5144,26 +5144,31 @@
     <span>Gestión Operativa<br>en Terreno</span>
   </div>
   <svg class="sidebar-brand-art" viewBox="0 0 220 150" role="img" aria-hidden="true">
-    <defs>
-      <linearGradient id="brandSky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#087bdc"/><stop offset="1" stop-color="#03264c"/></linearGradient>
-      <linearGradient id="brandRoad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#22c9ff"/><stop offset="1" stop-color="#0872df"/></linearGradient>
-    </defs>
-    <path d="M0 100 18 83 28 91 42 65 54 84 67 55 80 87 94 72 108 91 121 62 136 87 150 70 164 90 178 59 190 84 205 70 220 86V150H0Z" fill="#0873c8" opacity=".48"/>
-    <path d="M-12 139C28 98 62 107 95 127s74 24 137-34" fill="none" stroke="#0b5aa7" stroke-width="25" stroke-linecap="round"/>
-    <path d="M-12 139C28 98 62 107 95 127s74 24 137-34" fill="none" stroke="url(#brandRoad)" stroke-width="17" stroke-linecap="round"/>
-    <path d="M-12 139C28 98 62 107 95 127s74 24 137-34" fill="none" stroke="#b7f4ff" stroke-width="1.8" stroke-dasharray="9 8"/>
-    <path d="M167 26c-11 0-20 9-20 20 0 15 20 35 20 35s20-20 20-35c0-11-9-20-20-20Z" fill="#20caff" stroke="#d8f8ff" stroke-width="3"/>
-    <circle cx="167" cy="46" r="7" fill="#fff"/>
-    <g transform="translate(35 83)">
-      <rect x="5" y="15" width="91" height="39" rx="8" fill="#f7fbff" stroke="#c7e7ff" stroke-width="2"/>
-      <path d="M68 16 83 2h19l14 14v38H68Z" fill="#fff" stroke="#c7e7ff" stroke-width="2"/>
-      <path d="M85 7h14l10 12H75Z" fill="#8fd7ff"/>
-      <rect x="12" y="23" width="42" height="25" rx="4" fill="#eaf6ff"/>
-      <circle cx="27" cy="55" r="9" fill="#092b50" stroke="#d9efff" stroke-width="3"/>
-      <circle cx="91" cy="55" r="9" fill="#092b50" stroke="#d9efff" stroke-width="3"/>
-      <path d="m30 30 16 16m0-16L30 46" stroke="#0877d8" stroke-width="4" stroke-linecap="round"/>
-    </g>
-  </svg>
+  <defs>
+    <linearGradient id="brandRoad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#28d8ff"/><stop offset="1" stop-color="#0872df"/></linearGradient>
+    <linearGradient id="vanBody" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b9d9ef"/></linearGradient>
+    <filter id="vanGlow"><feGaussianBlur stdDeviation="4"/></filter>
+  </defs>
+  <path d="M0 101 18 82 29 92 43 65 55 85 69 55 82 88 96 71 109 91 124 62 138 88 153 69 167 90 181 60 194 85 207 70 220 87V150H0Z" fill="#0873c8" opacity=".43"/>
+  <path d="M-12 139C28 98 62 107 95 127s74 24 137-34" fill="none" stroke="#13baff" stroke-width="26" opacity=".18" filter="url(#vanGlow)"/>
+  <path d="M-12 139C28 98 62 107 95 127s74 24 137-34" fill="none" stroke="url(#brandRoad)" stroke-width="17" stroke-linecap="round"/>
+  <path d="M-12 139C28 98 62 107 95 127s74 24 137-34" fill="none" stroke="#b7f4ff" stroke-width="1.6" stroke-dasharray="8 9"/>
+  <path d="M169 10c-12 0-21 9-21 21 0 16 21 37 21 37s21-21 21-37c0-12-9-21-21-21Z" fill="#13c9ff" stroke="#e2fbff" stroke-width="3"/>
+  <circle cx="169" cy="31" r="7" fill="#fff"/>
+  <g transform="translate(24 78)">
+    <ellipse cx="67" cy="61" rx="59" ry="7" fill="#001b38" opacity=".45"/>
+    <path d="M9 23Q9 14 19 14h67q7 0 12 7l16 19v17H8V28q0-5 1-5Z" fill="url(#vanBody)" stroke="#8ab9dc" stroke-width="1.8"/>
+    <path d="M84 17h7q5 0 9 6l11 14H81V20q0-3 3-3Z" fill="#c8eaff" stroke="#8ab9dc" stroke-width="1.5"/>
+    <path d="M87 20h4q3 0 6 4l8 10H87Z" fill="#4d9bc9"/>
+    <path d="M14 25h60v27H14Z" fill="#edf8ff"/>
+    <path d="M26 33h29" stroke="#b6d6ed" stroke-width="2"/>
+    <path d="M30 44h18" stroke="#0877d8" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="30" cy="57" r="10" fill="#092b50" stroke="#d8edff" stroke-width="3"/>
+    <circle cx="91" cy="57" r="10" fill="#092b50" stroke="#d8edff" stroke-width="3"/>
+    <circle cx="30" cy="57" r="3.5" fill="#9bc7e5"/><circle cx="91" cy="57" r="3.5" fill="#9bc7e5"/>
+    <path d="m42 28 13 13m0-13L42 41" stroke="#0877d8" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+</svg>
 </div>
 </aside>
 <main class="main"><header class="top"><div class="top-heading"><h2 id="pageTitle">Dashboard operativo</h2><p id="pageSubtitle" class="page-subtitle">Centro de Gestión y Seguimiento de Asistencias</p></div><div class="topright"><span class="status"><i class="dot" id="apiDot"></i><span id="apiStatus">API pendiente</span></span><button id="refresh" class="secondary">Actualizar</button></div></header><div class="content"><div id="notice" class="alert hidden"></div>
