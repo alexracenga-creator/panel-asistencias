@@ -5050,7 +5050,17 @@
  </div>
  
 </section>
-<section id="page-drivers" class="page"><div class="toolbar"><input id="driverQ" placeholder="Buscar conductor"><button id="reloadDrivers" class="secondary">Actualizar conductores</button></div><div id="driversTable"></div></section>
+<section id="page-drivers" class="page">
+ <div class="drivers-page-heading">
+  <div class="drivers-page-title"><span class="drivers-page-icon" aria-hidden="true">♧</span><h3>Conductores</h3></div>
+  <span class="drivers-page-status"><i></i>Consultas finalizadas</span>
+ </div>
+ <div class="drivers-toolbar">
+  <label class="drivers-search"><span aria-hidden="true">⌕</span><input id="driverQ" placeholder="Buscar conductor" aria-label="Buscar conductor"></label>
+  <button id="reloadDrivers" class="secondary drivers-refresh" type="button"><span aria-hidden="true">⟳</span> Actualizar conductores</button>
+ </div>
+ <div id="driversTable" class="drivers-table"></div>
+</section>
 <section id="page-lunch" class="page"><div class="panel"><h3>Almuerzos</h3><div id="lunchTable"></div></div></section>
 
 <section id="page-users" class="page"><div class="toolbar"><input id="userQ" placeholder="Buscar cédula o nombre"><button id="reloadUsers" class="secondary">Consultar usuarios</button><button id="createUser">+ Nuevo usuario</button></div><div id="usersTable"></div></section>
