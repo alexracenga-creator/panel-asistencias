@@ -396,3 +396,57 @@
 .insight-time-row{background:#edf3f9!important;border:1px solid #d9e3ed!important}
 .insight-time-row strong{color:#17324d!important}
 .insight-footnote{color:#60758b!important}
+
+
+/* REDISENO_CONDUCTORES_REFERENCIA_V1 */
+:root{--navy:#062448;--navy2:#0a315d;--blue:#0878ed}
+.shell{grid-template-columns:270px minmax(0,1fr);background:#f5f7fb}
+.sidebar{position:sticky;top:0;height:100vh;min-height:100vh;overflow-y:auto;padding:15px 14px 18px;background:linear-gradient(180deg,#06264b 0%,#031a35 100%);color:#f8fbff;border-right:1px solid #0c3a68}
+.brand{position:relative;margin:0 0 16px;padding:10px 10px 20px 66px;min-height:72px;font-size:20px;line-height:1.1;letter-spacing:.1px;color:#fff}
+.brand:before{content:"A";position:absolute;left:4px;top:7px;width:50px;height:50px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#0d83fa,#0752b7);color:#fff;font-size:31px;font-weight:900;font-style:italic;box-shadow:0 5px 15px #00152d80}
+.brand small{font-size:12px;font-weight:650;color:#c5ddf8;margin-top:5px}
+.nav{gap:3px}
+.nav-group{border:0;border-radius:0;margin:0 0 13px;overflow:visible;border-bottom:1px solid #2470b3;padding-bottom:10px}
+.nav-group summary{padding:12px 10px 9px;background:transparent;color:#a9c9eb;font-size:12px;letter-spacing:.07em}
+.nav-group summary:after{display:none}
+.nav-group-items{gap:3px;padding:2px 0}
+.nav button{display:flex;align-items:center;gap:12px;width:100%;min-height:39px;padding:9px 12px;border-radius:10px;color:#edf5ff;font-size:14px;font-weight:600;transition:background .15s ease,color .15s ease}
+.nav button:before{content:"";width:20px;height:20px;flex:0 0 20px;border:1.7px solid currentColor;border-radius:5px;opacity:.9}
+.nav button[data-page="dashboard"]:before{border-radius:4px;background:linear-gradient(90deg,transparent 42%,currentColor 42% 52%,transparent 52%),linear-gradient(transparent 42%,currentColor 42% 52%,transparent 52%)}
+.nav button[data-page="assistances"]:before{border-radius:4px}
+.nav button[data-page="map"]:before{border-radius:50% 50% 50% 0;transform:rotate(-45deg);width:15px;height:15px;margin:0 3px}
+.nav button[data-page="drivers"]:before{border-radius:50%;box-shadow:inset 0 -7px 0 -4px currentColor}
+.nav button[data-page="lunch"]:before{border-radius:2px}
+.nav button.active,.nav button:hover{background:#0878ed;color:#fff;box-shadow:0 4px 12px #001a3b55}
+.nav button.active:after{content:"";margin-left:auto;width:8px;height:8px;border-radius:50%;background:#fff}
+.sidefoot{margin-top:22px;border:1px solid #14518a;border-radius:15px;padding:13px 10px;background:#062b52}
+.main{min-width:0;background:#f5f7fb}
+.top{min-height:76px;padding:14px 22px;background:#fff;border-bottom:1px solid #dce5f0}
+.top h2{font-size:24px;font-weight:800;color:#0d223d}
+.content{max-width:none;padding:16px 20px}
+#page-drivers{width:100%;max-width:none}
+.drivers-page-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 17px;padding:0 2px}
+.drivers-page-title{display:flex;align-items:center;gap:13px}
+.drivers-page-title h3{margin:0;color:#10243e;font-size:27px;font-weight:800;letter-spacing:-.5px}
+.drivers-page-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:13px;background:#e8f2ff;color:#0873e6;font-size:27px;font-weight:800}
+.drivers-page-status{display:inline-flex;align-items:center;gap:9px;color:#142b47;font-weight:650;font-size:13px}
+.drivers-page-status i{width:10px;height:10px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 3px #dcfce7}
+.drivers-toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 17px}
+.drivers-search{display:flex;align-items:center;gap:9px;width:min(295px,100%);min-height:42px;padding:0 12px;border:1px solid #c9d6e5;border-radius:10px;background:#fff;color:#38516f}
+.drivers-search>span{font-size:22px;line-height:1;color:#173b65}
+.drivers-search input{min-width:0;width:100%;padding:8px 0;border:0!important;outline:0!important;box-shadow:none!important;background:transparent;font-size:13px}
+.drivers-refresh{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border:1px solid #c7dcf6!important;border-radius:10px!important;background:#edf5ff!important;color:#0757b2!important;font-weight:750}
+.drivers-refresh>span{font-size:20px;line-height:1}
+#driversTable .tablewrap{width:100%;overflow:auto;border:1px solid #d6e0ec;border-radius:13px;background:#fff;box-shadow:0 2px 8px #19365b0c}
+#driversTable table{width:100%;min-width:1180px;table-layout:auto;border-collapse:separate;border-spacing:0}
+#driversTable th{position:sticky;top:0;z-index:1;padding:12px 11px;background:#073766!important;color:#fff!important;border-bottom:1px solid #0b477d;font-size:12px;font-weight:800;text-align:center;vertical-align:middle;white-space:nowrap}
+#driversTable td{padding:10px 11px;background:#fff;color:#132943;font-size:12px;font-weight:600;text-align:center;vertical-align:middle;border-bottom:1px solid #e6edf5;white-space:nowrap}
+#driversTable tbody tr:nth-child(even) td{background:#f0f4fa}
+#driversTable tbody tr:hover td{background:#e5f1ff}
+#driversTable tbody tr:last-child td{border-bottom:0}
+#driversTable td:nth-child(2){text-align:left;font-weight:750}
+#driversTable .pill{display:inline-flex;align-items:center;justify-content:center;min-width:90px;padding:5px 10px;border-radius:999px;background:#fee2e2;color:#a51212;font-size:11px;font-weight:850}
+#driversTable .driver-count-button{min-height:32px;padding:6px 10px;border:1px solid #a9bfd8;border-radius:9px;background:#fff;color:#122b49;font-size:11px;font-weight:750;box-shadow:0 1px 2px #102b4910;white-space:nowrap}
+#driversTable .driver-count-button:hover{background:#eaf3ff;border-color:#5b9ce8;color:#0757b2}
+#driversTable td:nth-child(n+7) .driver-count-button{min-width:32px;min-height:28px;padding:3px 8px}
+@media(max-width:760px){.shell{grid-template-columns:1fr}.sidebar{position:relative;height:auto;min-height:0}.nav{max-height:48vh}.drivers-page-heading{align-items:flex-start;flex-direction:column}.drivers-page-title h3{font-size:23px}.drivers-toolbar{align-items:stretch}.drivers-search{width:100%}.drivers-refresh{justify-content:center}}
