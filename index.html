@@ -5138,37 +5138,6 @@
 <div class="sidefoot"><div id="userLabel" class="hint" style="color:#dbe5f6"></div><button id="logout" class="secondary" style="width:100%;margin-top:10px">Cerrar sesión</button></div>
 </details>
 </nav>
-<div class="sidebar-brand-scene" aria-label="Sistema de Asistencias, Gestión Operativa en Terreno">
-  <div class="sidebar-brand-copy">
-    <strong>Sistema de<br>Asistencias</strong>
-    <span>Gestión Operativa<br>en Terreno</span>
-  </div>
-  <svg class="sidebar-brand-art" viewBox="0 0 220 150" role="img" aria-hidden="true">
-<defs>
- <linearGradient id="posterBg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#06386c"/><stop offset=".62" stop-color="#0876c7"/><stop offset="1" stop-color="#031d43"/></linearGradient>
- <linearGradient id="posterRoad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#05d6ff"/><stop offset="1" stop-color="#0875ff"/></linearGradient>
- <linearGradient id="posterVan" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b8d9ed"/></linearGradient>
- <filter id="posterGlow"><feGaussianBlur stdDeviation="3"/></filter>
-</defs>
-<rect x="3" y="3" width="214" height="144" rx="13" fill="url(#posterBg)" stroke="#168ee0" stroke-width="1.5"/>
-<path d="M3 91 17 78 25 86 36 61 45 83 56 55 67 82 78 68 89 88 101 60 112 83 124 65 136 86 148 56 160 81 174 62 186 84 200 67 217 84v63H3Z" fill="#0b4f91" opacity=".8"/>
-<path d="M0 127C38 94 64 106 94 119s65 20 130-30" fill="none" stroke="#00bfff" stroke-width="19" opacity=".2" filter="url(#posterGlow)"/>
-<path d="M0 127C38 94 64 106 94 119s65 20 130-30" fill="none" stroke="url(#posterRoad)" stroke-width="12" stroke-linecap="round"/>
-<path d="M0 127C38 94 64 106 94 119s65 20 130-30" fill="none" stroke="#d5fbff" stroke-width="1.3" stroke-dasharray="7 7"/>
-<path d="M169 16c-10 0-18 8-18 18 0 14 18 31 18 31s18-17 18-31c0-10-8-18-18-18Z" fill="#10d5ff" stroke="#e4fcff" stroke-width="2.5"/>
-<circle cx="169" cy="34" r="6" fill="#fff"/>
-<g transform="translate(24 78)">
- <ellipse cx="58" cy="59" rx="57" ry="6" fill="#001a38" opacity=".55"/>
- <path d="M8 22q0-10 11-10h61q9 0 15 8l15 18v19H7V28q0-6 1-6Z" fill="url(#posterVan)" stroke="#8bc3e8" stroke-width="1.5"/>
- <path d="M79 15h6q5 0 9 6l11 14H78V18q0-3 1-3Z" fill="#8bc9e9" stroke="#79acd0"/>
- <path d="M84 18h4q3 0 6 4l7 9H84Z" fill="#174d75"/>
- <path d="M15 19h57v32H15Z" fill="#f6fbff"/>
- <path d="m32 27 15 15m0-15L32 42" stroke="#0877c9" stroke-width="4" stroke-linecap="round"/>
- <circle cx="28" cy="56" r="9" fill="#092b50" stroke="#dcefff" stroke-width="2.5"/><circle cx="87" cy="56" r="9" fill="#092b50" stroke="#dcefff" stroke-width="2.5"/>
- <circle cx="28" cy="56" r="3" fill="#91bad7"/><circle cx="87" cy="56" r="3" fill="#91bad7"/>
-</g>
-</svg>
-</div>
 </aside>
 <main class="main"><header class="top"><div class="top-heading"><h2 id="pageTitle">Dashboard operativo</h2><p id="pageSubtitle" class="page-subtitle">Centro de Gestión y Seguimiento de Asistencias</p></div><div class="topright"><span class="status"><i class="dot" id="apiDot"></i><span id="apiStatus">API pendiente</span></span><button id="refresh" class="secondary">Actualizar</button></div></header><div class="content"><div id="notice" class="alert hidden"></div>
 <section id="page-dashboard" class="page active"><div class="metrics" id="metrics"></div>
@@ -8841,30 +8810,5 @@ html body .shell>.sidebar>.brand:before{
   background-repeat:no-repeat!important;
   background-position:center!important;
   background-size:29px 29px!important;
-}
-</style>
-<style id="sidebar-brand-scene-v1">
-html body .shell>.sidebar>.sidebar-brand-scene{
-  flex:0 0 auto; margin-top:8px; width:100%; min-height:220px;
-  box-sizing:border-box; overflow:hidden; position:relative; isolation:isolate;
-  display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
-  padding:15px 8px 0; color:#fff; text-align:center;
-  background:linear-gradient(180deg,#06264a 0%,#073d70 58%,#075aa0 100%);
-  border-top:1px solid rgba(100,190,255,.2);
-}
-.sidebar-brand-scene:before{
-  content:""; position:absolute; inset:auto -30px -25px; height:125px; z-index:-1;
-  background:radial-gradient(ellipse at 50% 100%,rgba(0,170,255,.35),transparent 68%);
-}
-.sidebar-brand-copy{display:flex; flex-direction:column; gap:9px; align-items:center}
-.sidebar-brand-copy strong{font-size:19px; line-height:1.08; font-weight:850; letter-spacing:-.35px}
-.sidebar-brand-copy span{font-size:12px; line-height:1.35; font-weight:550; color:#dceeff}
-.sidebar-brand-art{display:block;width:100%;max-width:220px;height:135px;margin-top:0;overflow:visible}
-@media(max-height:760px){
- html body .shell>.sidebar>.sidebar-brand-scene{min-height:160px;padding-top:9px}
- .sidebar-brand-copy{gap:5px}
- .sidebar-brand-copy strong{font-size:16px}
- .sidebar-brand-copy span{font-size:10px}
- .sidebar-brand-art{height:95px}
 }
 </style>
