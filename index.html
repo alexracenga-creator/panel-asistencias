@@ -8444,3 +8444,69 @@ html body aside.sidebar > nav#nav > details.nav-group[open] > summary::after{
   rotate:180deg!important;
 }
 </style>
+
+
+<style id="sidebar-fix-final-flex-and-clean-chevron">
+/* Layout vertical normal: el perfil sigue inmediatamente al menú */
+html body aside.sidebar{
+ display:flex!important;
+ flex-direction:column!important;
+ justify-content:flex-start!important;
+ align-items:stretch!important;
+ gap:0!important;
+ min-height:100vh!important;
+}
+html body aside.sidebar > nav#nav{
+ display:flex!important;
+ flex:0 0 auto!important;
+ flex-direction:column!important;
+ height:auto!important;
+ min-height:0!important;
+ max-height:none!important;
+ overflow:visible!important;
+ margin:0!important;
+ padding:0!important;
+}
+html body aside.sidebar > nav#nav > details.nav-group{
+ flex:0 0 auto!important;
+ height:auto!important;
+ max-height:none!important;
+}
+html body aside.sidebar > .sidefoot{
+ position:static!important;
+ inset:auto!important;
+ flex:0 0 auto!important;
+ margin:12px 0 0!important;
+ align-self:stretch!important;
+}
+/* Un solo chevron sencillo; sin iconos de fuente ni marcador nativo */
+html body aside.sidebar > nav#nav > details.nav-group > summary{
+ display:flex!important;
+ align-items:center!important;
+ justify-content:space-between!important;
+ list-style:none!important;
+ cursor:pointer!important;
+}
+html body aside.sidebar > nav#nav > details.nav-group > summary::marker,
+html body aside.sidebar > nav#nav > details.nav-group > summary::-webkit-details-marker{
+ content:""!important;
+ display:none!important;
+}
+html body aside.sidebar > nav#nav > details.nav-group > summary::after{
+ content:""!important;
+ display:block!important;
+ width:8px!important;
+ height:8px!important;
+ flex:0 0 8px!important;
+ margin:0 4px 4px 10px!important;
+ border-right:2px solid #d7eaff!important;
+ border-bottom:2px solid #d7eaff!important;
+ border-radius:1px!important;
+ background:none!important;
+ transform:rotate(45deg)!important;
+ transition:transform .18s ease!important;
+}
+html body aside.sidebar > nav#nav > details.nav-group[open] > summary::after{
+ transform:rotate(225deg)!important;
+}
+</style>
